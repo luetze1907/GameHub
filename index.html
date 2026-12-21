@@ -438,7 +438,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // 240 Kişilik Dengeli Oyuncu Havuzu
     const CORE_PLAYERS = [
       ["Lionel Messi", "RW", "Inter Miami / Efsane", 95, 55, "İkon"],
       ["Cristiano Ronaldo", "ST", "Al-Nassr / Efsane", 94, 52, "İkon"],
@@ -529,18 +528,20 @@
 
     const $ = (id) => document.getElementById(id);
 
+    // Her sekme için benzersiz ve sabit bir oturum anahtarı
+    let myKey = sessionStorage.getItem("gamehub_client_key");
+    if (!myKey) {
+      myKey = "u_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 10000);
+      sessionStorage.setItem("gamehub_client_key", myKey);
+    }
+
     let me = "";
-    let myKey = "";
     let currentRoomCode = "";
     let isHost = false;
     let unsubRoom = null;
     let timerInterval = null;
     let roomCache = null;
     let viewingPlayerKey = "";
-
-    function safeKey(name) {
-      return name.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Math.floor(Math.random() * 900 + 100);
-    }
 
     function showScreen(screenId) {
       ["loginScreen", "lobbyScreen", "auctionScreen", "simScreen"].forEach((id) => {
@@ -554,7 +555,11 @@
 
     async function addLog(msg) {
       if (!currentRoomCode) return;
-      await push(ref(db, `rooms/${currentRoomCode}/logs`), msg);
+      try {
+        await push(ref(db, `rooms/${currentRoomCode}/logs`), msg);
+      } catch (e) {
+        console.error("Log yazılamadı:", e);
+      }
     }
 
     async function createRoom() {
@@ -567,7 +572,6 @@
       const budget = customB >= 20 ? customB : Number($("budgetSelect").value);
 
       me = nick;
-      myKey = safeKey(nick);
       viewingPlayerKey = myKey;
       currentRoomCode = code;
       isHost = true;
@@ -591,7 +595,7 @@
         simulation: null
       });
 
-      await addLog(`${nick} odayı kurdu (${code}) • Bütçe: ${budget}M€ • 240 oyuncu karıştırıldı.`);
+      await addLog(`${nick} odayı kurdu (${code}) • Bütçe: ${budget}M€`);
       listenRoom(code);
     }
 
@@ -606,19 +610,31 @@
       if (!snap.exists()) return setError("Bu kodda bir oda bulunamadı!");
 
       const data = snap.val();
-      me = nick;
-      myKey = safeKey(nick);
+      const existingPlayers = data.players || {};
+
+      // Aynı nick başka bir kullanıcıda varsa sonuna numara ekle
+      let finalNick = nick;
+      const usedNames = Object.entries(existingPlayers)
+        .filter(([k]) => k !== myKey)
+        .map(([, p]) => p.name.toLowerCase());
+      if (usedNames.includes(finalNick.toLowerCase())) {
+        let n = 2;
+        while (usedNames.includes(`${nick.toLowerCase()} (${n})`)) n++;
+        finalNick = `${nick} (${n})`;
+      }
+
+      me = finalNick;
       viewingPlayerKey = myKey;
       currentRoomCode = code;
-      isHost = false;
+      isHost = (data.host === myKey);
 
       await set(ref(db, `rooms/${code}/players/${myKey}`), {
-        name: nick,
+        name: finalNick,
         cash: data.budget || 150,
-        roster: {}
+        roster: existingPlayers[myKey]?.roster || {}
       });
 
-      await addLog(`${nick} odaya katıldı.`);
+      await addLog(`${finalNick} odaya katıldı.`);
       listenRoom(code);
     }
 
@@ -635,8 +651,12 @@
         $("lobbyBudget").textContent = data.budget + "M€";
 
         const playersObj = data.players || {};
-        $("lobbyPlayers").innerHTML = Object.values(playersObj)
-          .map((p) => `<span class="pill">${p.name} (${p.cash}M€)</span>`)
+        $("lobbyPlayers").innerHTML = Object.entries(playersObj)
+          .map(([k, p]) => {
+            const tag = k === data.host ? " 👑" : "";
+            const self = k === myKey ? " (Sen)" : "";
+            return `<span class="pill">${p.name}${self}${tag} (${p.cash}M€)</span>`;
+          })
           .join("");
 
         $("startAuctionBtn").disabled = !isHost;
@@ -704,7 +724,7 @@
     }
 
     function renderAuction(data) {
-      const deck = data.deck || [];
+      const deck = Array.isArray(data.deck) ? data.deck : Object.values(data.deck || {});
       $("totalRounds").textContent = deck.length;
 
       if (data.status === "finished") {
@@ -714,9 +734,9 @@
         $("pTier").textContent = "-";
         $("pOvr").textContent = "✓";
       } else {
-        const p = deck[data.round];
+        const p = deck[data.round || 0];
         if (p) {
-          $("roundNum").textContent = data.round + 1;
+          $("roundNum").textContent = (data.round || 0) + 1;
           $("pName").textContent = p.name;
           $("pClubPos").textContent = `${p.pos} • ${p.club}`;
           $("pBasePrice").textContent = p.base + "M€";
@@ -776,19 +796,31 @@
     }
 
     async function startAuction() {
-      if (!isHost || !roomCache) return;
-      const freshDeck = shuffleArray(build240Pool());
-      const firstPlayer = freshDeck[0];
-      await update(ref(db, `rooms/${currentRoomCode}`), {
-        status: "auction",
-        round: 0,
-        deck: freshDeck,
-        currentBid: firstPlayer.base,
-        highestBidder: "",
-        highestBidderKey: "",
-        roundEndsAt: Date.now() + 15000
-      });
-      await addLog(`Açık artırma başladı! Tur 1: ${firstPlayer.name} (${firstPlayer.base}M€)`);
+      if (!currentRoomCode) return;
+      const btn = $("startAuctionBtn");
+      btn.disabled = true;
+      btn.textContent = "Başlatılıyor...";
+      try {
+        const freshDeck = shuffleArray(build240Pool());
+        const firstPlayer = freshDeck[0];
+        await update(ref(db, `rooms/${currentRoomCode}`), {
+          status: "auction",
+          round: 0,
+          deck: freshDeck,
+          currentBid: firstPlayer.base,
+          highestBidder: "",
+          highestBidderKey: "",
+          roundEndsAt: Date.now() + 15000
+        });
+        showScreen("auctionScreen");
+        await addLog(`Açık artırma başladı! Tur 1: ${firstPlayer.name} (${firstPlayer.base}M€)`);
+      } catch (err) {
+        console.error("Başlatma hatası:", err);
+        alert("Hata: " + (err?.message || "Açık artırma başlatılamadı."));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Açık Artırmayı Başlat";
+      }
     }
 
     async function placeBid(inc) {
@@ -802,6 +834,9 @@
         return;
       }
 
+      const deck = Array.isArray(roomCache.deck) ? roomCache.deck : Object.values(roomCache.deck || {});
+      const currentP = deck[roomCache.round || 0];
+
       const newEndsAt = Math.max(roomCache.roundEndsAt, Date.now() + 6000);
       await update(ref(db, `rooms/${currentRoomCode}`), {
         currentBid: nextAmount,
@@ -809,17 +844,18 @@
         highestBidderKey: myKey,
         roundEndsAt: newEndsAt
       });
-      await addLog(`${me}, ${roomCache.deck[roomCache.round].name} için ${nextAmount}M€ teklif verdi.`);
+      await addLog(`${me}, ${currentP ? currentP.name : "Oyuncu"} için ${nextAmount}M€ teklif verdi.`);
     }
 
     async function finishRound() {
       if (!isHost || !roomCache || roomCache.status !== "auction") return;
       const data = roomCache;
-      const currentP = data.deck[data.round];
+      const deck = Array.isArray(data.deck) ? data.deck : Object.values(data.deck || {});
+      const currentP = deck[data.round || 0];
 
       await update(ref(db, `rooms/${currentRoomCode}`), { roundEndsAt: 0 });
 
-      if (data.highestBidderKey && data.players[data.highestBidderKey]) {
+      if (currentP && data.highestBidderKey && data.players[data.highestBidderKey]) {
         const winner = data.players[data.highestBidderKey];
         await update(ref(db, `rooms/${currentRoomCode}/players/${data.highestBidderKey}`), {
           cash: winner.cash - data.currentBid
@@ -829,18 +865,18 @@
           paid: data.currentBid
         });
         await addLog(`SATILDI! ${currentP.name}, ${data.currentBid}M€ ile ${winner.name} kadrosuna katıldı.`);
-      } else {
+      } else if (currentP) {
         await addLog(`${currentP.name} satılmadı, sonraki tura geçiliyor.`);
       }
 
-      const nextRound = data.round + 1;
-      if (nextRound >= data.deck.length) {
+      const nextRound = (data.round || 0) + 1;
+      if (nextRound >= deck.length) {
         await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
         await addLog("Açık artırma tamamlandı!");
         return;
       }
 
-      const nextP = data.deck[nextRound];
+      const nextP = deck[nextRound];
       await update(ref(db, `rooms/${currentRoomCode}`), {
         round: nextRound,
         currentBid: nextP.base,
@@ -888,8 +924,8 @@
 
       const stats = {};
       const rostersByKey = {};
-      const playerStats = {}; // key -> { name, team, goals, assists }
-      const csStats = {};     // key -> { label, cs }
+      const playerStats = {};
+      const csStats = {};
 
       entries.forEach(([k, pl]) => {
         const rList = pl.roster ? Object.values(pl.roster) : [];
@@ -961,7 +997,6 @@
         }
       }
 
-      // Kupa Eleme Turu
       const cupMatches = [];
       let cupChampion = null;
       if (cupEnabled) {
