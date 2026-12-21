@@ -19,34 +19,41 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
-    .container { max-width: 1120px; margin: 0 auto; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 18px; }
+    .container { max-width: 1320px; margin: 0 auto; }
 
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
     }
 
     h1 { font-size: 2rem; letter-spacing: -0.5px; }
-    h2 { font-size: 1.25rem; margin-bottom: 12px; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
+    h2 { font-size: 1.2rem; margin-bottom: 10px; }
+    h3 { font-size: 1rem; margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
     .badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent-2);
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
+    .badge.gold {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
 
-    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    @media (max-width: 980px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     input, select {
       background: var(--panel-2);
@@ -54,7 +61,7 @@
       color: var(--text);
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
     }
     input:focus, select:focus { border-color: var(--accent-2); }
@@ -63,11 +70,11 @@
       background: var(--accent);
       color: #06210f;
       border: none;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       transition: transform 0.08s ease, opacity 0.15s ease;
     }
     button:hover { opacity: 0.92; }
@@ -83,42 +90,34 @@
       background: linear-gradient(135deg, #162236, #0f1624);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .ovr-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 10px 14px;
       text-align: center;
-      min-width: 90px;
+      min-width: 84px;
     }
-    .ovr-num { font-size: 2rem; font-weight: 800; color: var(--gold); }
-    .timer-num { font-size: 2.2rem; font-weight: 900; color: var(--accent-2); }
+    .ovr-num { font-size: 1.9rem; font-weight: 800; color: var(--gold); }
+    .timer-num { font-size: 2.1rem; font-weight: 900; color: var(--accent-2); }
     .timer-low { color: var(--danger); }
 
     .bid-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      margin-top: 14px;
+      padding: 14px;
+      margin-top: 12px;
     }
-    .current-price { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .current-price { font-size: 1.7rem; font-weight: 800; color: var(--accent); }
 
-    .roster-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .roster-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
     .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .pill {
       background: #0e1420;
@@ -135,11 +134,62 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-2);
+      border-color: var(--accent-2);
+    }
+
+    .pitch {
+      position: relative;
+      background: linear-gradient(180deg, #124d27 0%, #0f3f20 50%, #124d27 100%);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 360px;
+    }
+    .pitch-row { display: flex; justify-content: space-around; align-items: center; gap: 6px; }
+    .slot {
+      background: rgba(11, 15, 23, 0.78);
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+      min-width: 78px;
+      max-width: 105px;
+      font-size: 0.72rem;
+    }
+    .slot.filled { border: 1px solid var(--gold); background: rgba(11, 15, 23, 0.92); }
+    .slot-pos { color: var(--accent-2); font-weight: 800; font-size: 0.68rem; }
+    .slot-name { font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-ovr { color: var(--gold); font-weight: 800; font-size: 0.72rem; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.86rem; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: center; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-size: 0.76rem; }
+
     .status-dot {
       display: inline-block;
       width: 8px;
@@ -154,13 +204,9 @@
   <div class="container">
     <!-- GİRİŞ EKRANI -->
     <section id="loginScreen" class="card">
-      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-        <div>
-          <span class="badge"><span class="status-dot"></span>CANLI MULTIPLAYER</span>
-          <h1 style="margin-top: 8px;">GameHub by Luetze</h1>
-          <p class="muted">Arkadaşlarla canlı açık artırma, kadro kurma ve futbol modları.</p>
-        </div>
-      </div>
+      <span class="badge"><span class="status-dot"></span>CANLI MULTIPLAYER • 240 OYUNCU</span>
+      <h1 style="margin-top: 8px;">GameHub by Luetze</h1>
+      <p class="muted">Her seferinde karışan 240 kişilik oyuncu havuzu, açık artırma, saha dizilişi ve lig/kupa simülasyonu.</p>
 
       <div class="row" style="margin-top: 16px;">
         <input id="nickInput" type="text" placeholder="Nickini yaz (örn. Luetze)" maxlength="18" />
@@ -169,7 +215,10 @@
           <option value="100">Bütçe: 100M€</option>
           <option value="150" selected>Bütçe: 150M€</option>
           <option value="200">Bütçe: 200M€</option>
+          <option value="250">Bütçe: 250M€</option>
+          <option value="300">Bütçe: 300M€</option>
         </select>
+        <input id="customBudgetInput" type="number" placeholder="Özel M€" min="20" max="1000" style="width: 115px;" />
         <button id="createRoomBtn">Oda Kur & Gir</button>
         <button id="joinRoomBtn" class="secondary">Koda Katıl</button>
       </div>
@@ -178,21 +227,21 @@
 
     <!-- LOBİ EKRANI -->
     <section id="lobbyScreen" class="card hidden">
-      <div class="row" style="justify-content: space-between; margin-bottom: 14px;">
+      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
         <div>
           <span class="badge">ODA KODU: <span id="lobbyRoomCode">-</span></span>
           <h2 style="margin-top: 8px;">GameHub by Luetze — Lobi</h2>
-          <p class="muted">Bütçe: <strong id="lobbyBudget">150M€</strong> • Maksimum 10 kişi</p>
+          <p class="muted">Başlangıç Bütçesi: <strong id="lobbyBudget">150M€</strong> • Maksimum 10 kişi • Havuz: <strong>240 Oyuncu</strong></p>
         </div>
         <button id="leaveBtn" class="secondary">Odadan Çık</button>
       </div>
 
       <div class="row" style="margin-bottom: 14px;">
         <button id="startAuctionBtn">Açık Artırmayı Başlat</button>
-        <span id="hostHint" class="muted">Oda sahibi oyunu başlattığında herkesin ekranı otomatik geçer.</span>
+        <span class="muted">Oda sahibi oyunu başlattığında 240 oyuncu yeni baştan karıştırılır ve herkesin ekranı geçer.</span>
       </div>
 
-      <h3 style="font-size: 0.95rem; margin-bottom: 8px;">Odadaki Oyuncular</h3>
+      <h3 style="font-size: 0.95rem; margin-bottom: 6px;">Odadaki Oyuncular</h3>
       <div id="lobbyPlayers" class="pill-list"></div>
     </section>
 
@@ -201,22 +250,22 @@
       <div class="grid-2">
         <div>
           <div class="card">
-            <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-              <span class="badge">TUR <span id="roundNum">1</span> / <span id="totalRounds">16</span></span>
+            <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+              <span class="badge">TUR <span id="roundNum">1</span> / <span id="totalRounds">240</span></span>
               <div class="row">
                 <span class="muted">SÜRE:</span>
-                <span id="timerDisplay" class="timer-num">12</span>
+                <span id="timerDisplay" class="timer-num">15</span>
               </div>
             </div>
 
             <div class="player-spotlight">
               <div>
                 <div class="muted" id="pClubPos">-</div>
-                <h2 id="pName" style="font-size: 1.7rem; margin: 4px 0;">-</h2>
-                <div class="muted">Başlangıç Fiyatı: <strong id="pBasePrice">-</strong></div>
+                <h2 id="pName" style="font-size: 1.65rem; margin: 4px 0;">-</h2>
+                <div class="muted">Başlangıç: <strong id="pBasePrice">-</strong> • Katman: <strong id="pTier">-</strong></div>
               </div>
               <div class="ovr-box">
-                <div class="muted" style="font-size: 0.72rem;">RATING</div>
+                <div class="muted" style="font-size: 0.7rem;">RATING</div>
                 <div id="pOvr" class="ovr-num">-</div>
               </div>
             </div>
@@ -229,15 +278,33 @@
                 </div>
                 <div style="text-align: right;">
                   <div class="muted">En Yüksek Teklif</div>
-                  <div id="highestBidder" style="font-weight: 700; font-size: 1.05rem;">Henüz yok</div>
+                  <div id="highestBidder" style="font-weight: 700; font-size: 1rem;">Henüz yok</div>
                 </div>
               </div>
 
-              <div class="row" style="margin-top: 14px;">
+              <div class="row" style="margin-top: 12px;">
                 <button class="secondary bid-quick" data-inc="1">+1M€</button>
                 <button class="secondary bid-quick" data-inc="5">+5M€</button>
                 <button class="gold bid-quick" data-inc="10">+10M€</button>
-                <button id="nextRoundBtn" class="danger hidden">Turu Bitir / Sonraki</button>
+                <button id="nextRoundBtn" class="danger hidden">Turu Bitir</button>
+              </div>
+            </div>
+
+            <!-- SİMÜLASYON AYARLARI (HOST) -->
+            <div id="hostSimControls" class="bid-box hidden" style="margin-top: 14px;">
+              <h3>Lig & Kupa Simülasyon Ayarları</h3>
+              <div class="row" style="margin-top: 8px;">
+                <select id="simFormatSelect">
+                  <option value="single">Tek Devre Lig (Herkes 1 Maç)</option>
+                  <option value="double">Çift Devre Lig (İç Saha / Deplasman)</option>
+                  <option value="custom">Özel Hafta Sayısı</option>
+                </select>
+                <input id="customWeeksInput" type="number" placeholder="Hafta (1-10)" min="1" max="10" style="width: 125px;" />
+                <select id="cupModeSelect">
+                  <option value="yes" selected>Kupa Maçları: Evet (Eleme Kupası)</option>
+                  <option value="no">Kupa Maçları: Hayır (Sadece Lig)</option>
+                </select>
+                <button id="simulateBtn" class="gold">Simülasyonu Başlat</button>
               </div>
             </div>
           </div>
@@ -249,8 +316,105 @@
         </div>
 
         <div class="card">
-          <h2>Kadrolar & Bütçeler</h2>
-          <div id="rostersBox"></div>
+          <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+            <h2>Saha Dizilişi & Kadrolar</h2>
+            <span class="badge" id="viewingBudget">Bütçe: 0M€</span>
+          </div>
+
+          <div id="playerTabs" class="tabs"></div>
+
+          <div id="pitchBox" class="pitch">
+            <div class="pitch-row">
+              <div class="slot" data-slot="LW"><div class="slot-pos">LW</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+              <div class="slot" data-slot="ST"><div class="slot-pos">ST</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+              <div class="slot" data-slot="RW"><div class="slot-pos">RW</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+            </div>
+            <div class="pitch-row">
+              <div class="slot" data-slot="CM1"><div class="slot-pos">CM</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+              <div class="slot" data-slot="CM2"><div class="slot-pos">CDM/CM</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+              <div class="slot" data-slot="CM3"><div class="slot-pos">CAM/CM</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+            </div>
+            <div class="pitch-row">
+              <div class="slot" data-slot="LB"><div class="slot-pos">LB</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+              <div class="slot" data-slot="CB1"><div class="slot-pos">CB</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+              <div class="slot" data-slot="CB2"><div class="slot-pos">CB</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+              <div class="slot" data-slot="RB"><div class="slot-pos">RB</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+            </div>
+            <div class="pitch-row">
+              <div class="slot" data-slot="GK"><div class="slot-pos">GK</div><div class="slot-name">Boş</div><div class="slot-ovr">-</div></div>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <div class="muted" style="font-size: 0.8rem; margin-bottom: 4px;">Tüm Oyuncular:</div>
+            <div id="viewingRosterList" class="pill-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SİMÜLASYON / LİG / KUPA / İSTATİSTİK EKRANI -->
+    <section id="simScreen" class="card hidden">
+      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+        <div>
+          <span class="badge gold" id="simSummaryBadge">LİG TAMAMLANDI</span>
+          <h2 style="margin-top: 6px;">GameHub by Luetze — Lig, Kupa & İstatistikler</h2>
+        </div>
+        <button id="backToAuctionBtn" class="secondary">Masaya Dön</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Takım</th>
+            <th>Güç</th>
+            <th>O</th>
+            <th>G</th>
+            <th>B</th>
+            <th>M</th>
+            <th>A</th>
+            <th>Y</th>
+            <th>AV</th>
+            <th>P</th>
+          </tr>
+        </thead>
+        <tbody id="standingsBody"></tbody>
+      </table>
+
+      <div class="grid-3">
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Gol Krallığı</h3>
+          <table>
+            <thead><tr><th>Oyuncu</th><th>Takım</th><th>Gol</th></tr></thead>
+            <tbody id="topScorersBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Asist Krallığı</h3>
+          <table>
+            <thead><tr><th>Oyuncu</th><th>Takım</th><th>Asist</th></tr></thead>
+            <tbody id="topAssistsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Clean Sheet (Gol Yememe)</h3>
+          <table>
+            <thead><tr><th>Kaleci / Takım</th><th>CS</th></tr></thead>
+            <tbody id="topCsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Lig Maç Sonuçları</h3>
+          <div id="leagueMatchesBox" class="log-box" style="max-height: 220px;"></div>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3 id="cupTitle">Kupa Maçları</h3>
+          <div id="cupMatchesBox" class="log-box" style="max-height: 220px;"></div>
         </div>
       </div>
     </section>
@@ -274,24 +438,94 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const PLAYERS_POOL = [
-      { name: "Lionel Messi", pos: "RW/CAM", club: "Inter Miami / Efsane", ovr: 95, base: 55 },
-      { name: "Cristiano Ronaldo", pos: "ST/LW", club: "Al-Nassr / Efsane", ovr: 94, base: 52 },
-      { name: "Kylian Mbappé", pos: "LW/ST", club: "Real Madrid", ovr: 91, base: 42 },
-      { name: "Erling Haaland", pos: "ST", club: "Manchester City", ovr: 91, base: 42 },
-      { name: "Jude Bellingham", pos: "CAM/CM", club: "Real Madrid", ovr: 90, base: 38 },
-      { name: "Kevin De Bruyne", pos: "CM/CAM", club: "Manchester City", ovr: 89, base: 35 },
-      { name: "Rodri", pos: "CDM/CM", club: "Manchester City", ovr: 90, base: 36 },
-      { name: "Vinícius Júnior", pos: "LW", club: "Real Madrid", ovr: 90, base: 38 },
-      { name: "Bukayo Saka", pos: "RW", club: "Arsenal", ovr: 87, base: 28 },
-      { name: "Virgil van Dijk", pos: "CB", club: "Liverpool", ovr: 88, base: 30 },
-      { name: "Arda Güler", pos: "CAM/RW", club: "Real Madrid", ovr: 82, base: 18 },
-      { name: "Kenan Yıldız", pos: "LW/CAM", club: "Juventus", ovr: 81, base: 16 },
-      { name: "Hakan Çalhanoğlu", pos: "CM/CDM", club: "Inter", ovr: 86, base: 25 },
-      { name: "İrfan Can Kahveci", pos: "RW/CM", club: "Fenerbahçe", ovr: 79, base: 12 },
-      { name: "Fred", pos: "CM", club: "Fenerbahçe", ovr: 81, base: 15 },
-      { name: "Mert Hakan Yandaş", pos: "CM", club: "Fenerbahçe", ovr: 60, base: 2 }
+    // 240 Kişilik Dengeli Oyuncu Havuzu
+    const CORE_PLAYERS = [
+      ["Lionel Messi", "RW", "Inter Miami / Efsane", 95, 55, "İkon"],
+      ["Cristiano Ronaldo", "ST", "Al-Nassr / Efsane", 94, 52, "İkon"],
+      ["Diego Maradona", "CAM", "Efsane", 95, 55, "İkon"],
+      ["Pelé", "ST", "Efsane", 95, 55, "İkon"],
+      ["Zinedine Zidane", "CAM", "Efsane", 93, 48, "İkon"],
+      ["Ronaldinho", "LW", "Efsane", 93, 48, "İkon"],
+      ["Ronaldo Nazário", "ST", "Efsane", 94, 52, "İkon"],
+      ["Thierry Henry", "ST", "Efsane", 92, 46, "İkon"],
+      ["Paolo Maldini", "CB", "Efsane", 92, 45, "İkon"],
+      ["Lev Yashin", "GK", "Efsane", 92, 42, "İkon"],
+      ["Kylian Mbappé", "LW", "Real Madrid", 91, 42, "Süperstar"],
+      ["Erling Haaland", "ST", "Manchester City", 91, 42, "Süperstar"],
+      ["Rodri", "CDM", "Manchester City", 90, 36, "Süperstar"],
+      ["Jude Bellingham", "CAM", "Real Madrid", 90, 38, "Süperstar"],
+      ["Vinícius Júnior", "LW", "Real Madrid", 90, 38, "Süperstar"],
+      ["Kevin De Bruyne", "CM", "Manchester City", 89, 34, "Süperstar"],
+      ["Mohamed Salah", "RW", "Liverpool", 89, 34, "Süperstar"],
+      ["Harry Kane", "ST", "Bayern Munich", 89, 34, "Süperstar"],
+      ["Luka Modrić", "CM", "Real Madrid", 88, 30, "Yıldız"],
+      ["Virgil van Dijk", "CB", "Liverpool", 88, 30, "Yıldız"],
+      ["Thibaut Courtois", "GK", "Real Madrid", 89, 32, "Yıldız"],
+      ["Alisson", "GK", "Liverpool", 88, 28, "Yıldız"],
+      ["Bukayo Saka", "RW", "Arsenal", 87, 28, "Yıldız"],
+      ["Martin Ødegaard", "CAM", "Arsenal", 87, 27, "Yıldız"],
+      ["William Saliba", "CB", "Arsenal", 87, 27, "Yıldız"],
+      ["Hakan Çalhanoğlu", "CM", "Inter", 86, 24, "Yıldız"],
+      ["Achraf Hakimi", "RB", "PSG", 85, 22, "Yıldız"],
+      ["Theo Hernández", "LB", "Milan", 85, 22, "Yıldız"],
+      ["Arda Güler", "CAM", "Real Madrid", 82, 16, "Orta"],
+      ["Kenan Yıldız", "LW", "Juventus", 81, 15, "Orta"],
+      ["Fred", "CM", "Fenerbahçe", 81, 14, "Orta"],
+      ["Milan Skriniar", "CB", "Fenerbahçe", 82, 16, "Orta"],
+      ["Ferdi Kadıoğlu", "LB", "Brighton", 80, 13, "Orta"],
+      ["İrfan Can Kahveci", "RW", "Fenerbahçe", 79, 12, "Orta"],
+      ["Kerem Aktürkoğlu", "LW", "Benfica", 80, 13, "Orta"],
+      ["Barış Alper Yılmaz", "RW", "Galatasaray", 78, 11, "Orta"],
+      ["Dominik Livaković", "GK", "Fenerbahçe", 79, 11, "Orta"],
+      ["Davinson Sánchez", "CB", "Galatasaray", 80, 13, "Orta"],
+      ["Mert Müldür", "RB", "Fenerbahçe", 75, 7, "Orta"],
+      ["İsmail Yüksek", "CDM", "Fenerbahçe", 77, 9, "Orta"],
+      ["Samet Akaydin", "CB", "Milli Takım", 68, 3, "Düşük"],
+      ["Serdar Dursun", "ST", "Süper Lig", 71, 4, "Düşük"],
+      ["Taylan Antalyalı", "CM", "Süper Lig", 69, 3, "Düşük"],
+      ["Altay Bayındır", "GK", "Man United", 72, 5, "Düşük"],
+      ["Umut Nayir", "ST", "Süper Lig", 70, 4, "Düşük"],
+      ["Berkan Kutlu", "CM", "Galatasaray", 72, 5, "Düşük"],
+      ["Emre Kılınç", "LW", "Samsunspor", 71, 4, "Düşük"],
+      ["Mert Hakan Yandaş", "CM", "Fenerbahçe", 60, 2, "Geyik"]
     ];
+
+    const EXTRA_FIRST = ["Emre", "Cenk", "Ozan", "Kaan", "Salih", "Orkun", "Yunus", "Burak", "Volkan", "Tuncay", "Nihat", "Semih", "Gökhan", "Caner", "Mehmet", "Tolga", "Sinan", "Yasin", "Uğur", "Deniz", "Kerem", "Berkay", "Baran", "Efe", "Kaya", "Taha", "Arif", "Hüseyin", "Selçuk", "Hamit", "Nuri", "Atiba"];
+    const EXTRA_LAST = ["Mor", "Tosun", "Tufan", "Ayhan", "Özcan", "Kökçü", "Akgün", "Yılmaz", "Demirel", "Şanlı", "Kahveci", "Şentürk", "Gönül", "Erkin", "Topal", "Gümüş", "Öztekin", "Çakır", "Türkel", "Yıldırım", "Demir", "Kaya", "Şahin", "Aydın", "Korkmaz", "Aslan", "Kurt", "Doğan", "Çelik", "Arslan", "Koç", "Yalçın"];
+    const POSITIONS = ["GK", "LB", "CB", "RB", "CDM", "CM", "CAM", "LW", "ST", "RW"];
+    const CLUBS = ["Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor", "Real Madrid", "Barcelona", "Arsenal", "Liverpool", "Inter", "Milan", "Juventus", "Atletico Madrid"];
+
+    function build240Pool() {
+      const list = CORE_PLAYERS.map(([name, pos, club, ovr, base, tier]) => ({ name, pos, club, ovr, base, tier }));
+      let idx = 0;
+      while (list.length < 240) {
+        const f = EXTRA_FIRST[idx % EXTRA_FIRST.length];
+        const l = EXTRA_LAST[(idx * 7 + 3) % EXTRA_LAST.length];
+        const name = `${f} ${l} #${idx + 1}`;
+        const pos = POSITIONS[idx % POSITIONS.length];
+        const club = CLUBS[(idx * 5) % CLUBS.length];
+
+        let ovr, base, tier;
+        const mod = idx % 10;
+        if (mod <= 1) { ovr = 84 + (idx % 4); base = 20 + (ovr - 84) * 3; tier = "Yıldız"; }
+        else if (mod <= 5) { ovr = 75 + (idx % 8); base = 7 + (ovr - 75) * 2; tier = "Orta"; }
+        else if (mod <= 8) { ovr = 66 + (idx % 8); base = 2 + Math.floor((ovr - 66) / 2); tier = "Düşük"; }
+        else { ovr = 58 + (idx % 6); base = 1 + (idx % 3); tier = "Geyik"; }
+
+        list.push({ name, pos, club, ovr, base, tier });
+        idx++;
+      }
+      return list.slice(0, 240);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
     const $ = (id) => document.getElementById(id);
 
@@ -302,13 +536,14 @@
     let unsubRoom = null;
     let timerInterval = null;
     let roomCache = null;
+    let viewingPlayerKey = "";
 
     function safeKey(name) {
       return name.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Math.floor(Math.random() * 900 + 100);
     }
 
     function showScreen(screenId) {
-      ["loginScreen", "lobbyScreen", "auctionScreen"].forEach((id) => {
+      ["loginScreen", "lobbyScreen", "auctionScreen", "simScreen"].forEach((id) => {
         $(id).classList.toggle("hidden", id !== screenId);
       });
     }
@@ -328,32 +563,35 @@
       setError("");
 
       const code = $("roomCodeInput").value.trim().toUpperCase() || String(Math.floor(1000 + Math.random() * 9000));
-      const budget = Number($("budgetSelect").value);
+      const customB = Number($("customBudgetInput").value);
+      const budget = customB >= 20 ? customB : Number($("budgetSelect").value);
 
       me = nick;
       myKey = safeKey(nick);
+      viewingPlayerKey = myKey;
       currentRoomCode = code;
       isHost = true;
 
-      const roomRef = ref(db, `rooms/${code}`);
-      await set(roomRef, {
+      const shuffledDeck = shuffleArray(build240Pool());
+      await set(ref(db, `rooms/${code}`), {
         code,
         host: myKey,
         budget,
         status: "lobby",
         round: 0,
-        deck: [...PLAYERS_POOL].sort(() => Math.random() - 0.5),
+        deck: shuffledDeck,
         currentBid: 0,
         highestBidder: "",
         highestBidderKey: "",
         roundEndsAt: 0,
         players: {
-          [myKey]: { name: nick, cash: budget, roster: [] }
+          [myKey]: { name: nick, cash: budget, roster: {} }
         },
-        logs: {}
+        logs: {},
+        simulation: null
       });
 
-      await addLog(`${nick} odayı kurdu (${code}).`);
+      await addLog(`${nick} odayı kurdu (${code}) • Bütçe: ${budget}M€ • 240 oyuncu karıştırıldı.`);
       listenRoom(code);
     }
 
@@ -370,13 +608,14 @@
       const data = snap.val();
       me = nick;
       myKey = safeKey(nick);
+      viewingPlayerKey = myKey;
       currentRoomCode = code;
       isHost = false;
 
       await set(ref(db, `rooms/${code}/players/${myKey}`), {
         name: nick,
         cash: data.budget || 150,
-        roster: []
+        roster: {}
       });
 
       await addLog(`${nick} odaya katıldı.`);
@@ -395,17 +634,21 @@
         $("lobbyRoomCode").textContent = data.code;
         $("lobbyBudget").textContent = data.budget + "M€";
 
-        const playerList = Object.values(data.players || {});
-        $("lobbyPlayers").innerHTML = playerList
+        const playersObj = data.players || {};
+        $("lobbyPlayers").innerHTML = Object.values(playersObj)
           .map((p) => `<span class="pill">${p.name} (${p.cash}M€)</span>`)
           .join("");
 
         $("startAuctionBtn").disabled = !isHost;
         $("nextRoundBtn").classList.toggle("hidden", !isHost);
+        $("hostSimControls").classList.toggle("hidden", !isHost);
 
         if (data.status === "lobby") {
           showScreen("lobbyScreen");
-        } else if (data.status === "auction" || data.status === "finished") {
+        } else if (data.status === "simulated" && data.simulation) {
+          showScreen("simScreen");
+          renderSimulation(data.simulation);
+        } else {
           showScreen("auctionScreen");
           renderAuction(data);
         }
@@ -424,6 +667,42 @@
       }, 300);
     }
 
+    function assignToFormation(rosterList) {
+      const slots = {
+        GK: null, LB: null, CB1: null, CB2: null, RB: null,
+        CM1: null, CM2: null, CM3: null, LW: null, ST: null, RW: null
+      };
+      const slotPrefs = {
+        GK: ["GK"],
+        LB: ["LB", "RB", "CB1", "CB2"],
+        RB: ["RB", "LB", "CB2", "CB1"],
+        CB: ["CB1", "CB2", "LB", "RB"],
+        CDM: ["CM2", "CM1", "CM3"],
+        CM: ["CM1", "CM2", "CM3"],
+        CAM: ["CM3", "CM1", "CM2", "LW", "RW"],
+        LW: ["LW", "RW", "ST"],
+        RW: ["RW", "LW", "ST"],
+        ST: ["ST", "LW", "RW"]
+      };
+
+      rosterList.forEach((p) => {
+        const prefs = slotPrefs[p.pos] || Object.keys(slots);
+        let placed = false;
+        for (const s of prefs) {
+          if (!slots[s]) {
+            slots[s] = p;
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) {
+          const empty = Object.keys(slots).find((k) => !slots[k]);
+          if (empty) slots[empty] = p;
+        }
+      });
+      return slots;
+    }
+
     function renderAuction(data) {
       const deck = data.deck || [];
       $("totalRounds").textContent = deck.length;
@@ -431,7 +710,8 @@
       if (data.status === "finished") {
         $("timerDisplay").textContent = "BİTTİ";
         $("pName").textContent = "Açık Artırma Tamamlandı";
-        $("pClubPos").textContent = "Kadrolar hazır!";
+        $("pClubPos").textContent = "Lig ve kupa simülasyonunu başlatabilirsin.";
+        $("pTier").textContent = "-";
         $("pOvr").textContent = "✓";
       } else {
         const p = deck[data.round];
@@ -440,6 +720,7 @@
           $("pName").textContent = p.name;
           $("pClubPos").textContent = `${p.pos} • ${p.club}`;
           $("pBasePrice").textContent = p.base + "M€";
+          $("pTier").textContent = p.tier || "-";
           $("pOvr").textContent = p.ovr;
         }
       }
@@ -447,24 +728,48 @@
       $("currentBid").textContent = (data.currentBid || 0) + "M€";
       $("highestBidder").textContent = data.highestBidder || "Henüz yok";
 
-      const rostersHtml = Object.values(data.players || {})
-        .map((pl) => {
-          const items = pl.roster ? Object.values(pl.roster) : [];
-          return `
-            <div class="roster-card">
-              <div class="roster-header">
-                <span>${pl.name}</span>
-                <span style="color: var(--accent);">${pl.cash}M€</span>
-              </div>
-              <div class="muted">Oyuncu: ${items.length}</div>
-              <div class="pill-list">
-                ${items.map((r) => `<span class="pill">${r.name} (${r.ovr}) • ${r.paid}M€</span>`).join("") || '<span class="muted">Henüz oyuncu yok</span>'}
-              </div>
-            </div>
-          `;
+      const playersObj = data.players || {};
+      if (!playersObj[viewingPlayerKey]) viewingPlayerKey = Object.keys(playersObj)[0];
+
+      $("playerTabs").innerHTML = Object.entries(playersObj)
+        .map(([k, pl]) => {
+          const label = k === myKey ? `${pl.name} (Sen)` : pl.name;
+          const active = k === viewingPlayerKey ? "active" : "";
+          return `<button class="tab-btn ${active}" data-key="${k}">${label}</button>`;
         })
         .join("");
-      $("rostersBox").innerHTML = rostersHtml;
+
+      $("playerTabs").querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          viewingPlayerKey = btn.dataset.key;
+          renderAuction(roomCache);
+        });
+      });
+
+      const target = playersObj[viewingPlayerKey];
+      if (target) {
+        $("viewingBudget").textContent = `Bütçe: ${target.cash}M€`;
+        const rosterArr = target.roster ? Object.values(target.roster) : [];
+        const slots = assignToFormation(rosterArr);
+
+        document.querySelectorAll("#pitchBox .slot").forEach((el) => {
+          const key = el.dataset.slot;
+          const player = slots[key];
+          if (player) {
+            el.classList.add("filled");
+            el.querySelector(".slot-name").textContent = player.name.split(" ").slice(-1)[0];
+            el.querySelector(".slot-ovr").textContent = `${player.ovr} OVR`;
+          } else {
+            el.classList.remove("filled");
+            el.querySelector(".slot-name").textContent = "Boş";
+            el.querySelector(".slot-ovr").textContent = "-";
+          }
+        });
+
+        $("viewingRosterList").innerHTML = rosterArr.length
+          ? rosterArr.map((r) => `<span class="pill">${r.pos} • ${r.name} (${r.ovr})</span>`).join("")
+          : '<span class="muted">Henüz oyuncu yok.</span>';
+      }
 
       const logs = data.logs ? Object.values(data.logs).reverse().slice(0, 20) : [];
       $("logBox").innerHTML = logs.map((m) => `<div>• ${m}</div>`).join("");
@@ -472,10 +777,12 @@
 
     async function startAuction() {
       if (!isHost || !roomCache) return;
-      const firstPlayer = roomCache.deck[0];
+      const freshDeck = shuffleArray(build240Pool());
+      const firstPlayer = freshDeck[0];
       await update(ref(db, `rooms/${currentRoomCode}`), {
         status: "auction",
         round: 0,
+        deck: freshDeck,
         currentBid: firstPlayer.base,
         highestBidder: "",
         highestBidderKey: "",
@@ -510,14 +817,12 @@
       const data = roomCache;
       const currentP = data.deck[data.round];
 
-      // Çift tetiklenmeyi önlemek için roundEndsAt'i sıfırla
       await update(ref(db, `rooms/${currentRoomCode}`), { roundEndsAt: 0 });
 
       if (data.highestBidderKey && data.players[data.highestBidderKey]) {
         const winner = data.players[data.highestBidderKey];
-        const newCash = winner.cash - data.currentBid;
         await update(ref(db, `rooms/${currentRoomCode}/players/${data.highestBidderKey}`), {
-          cash: newCash
+          cash: winner.cash - data.currentBid
         });
         await push(ref(db, `rooms/${currentRoomCode}/players/${data.highestBidderKey}/roster`), {
           ...currentP,
@@ -531,7 +836,7 @@
       const nextRound = data.round + 1;
       if (nextRound >= data.deck.length) {
         await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
-        await addLog("Açık artırma tamamlandı! Kadrolar hazır.");
+        await addLog("Açık artırma tamamlandı!");
         return;
       }
 
@@ -546,6 +851,227 @@
       await addLog(`Tur ${nextRound + 1}: ${nextP.name} (${nextP.base}M€)`);
     }
 
+    function calcTeamPower(rosterObj) {
+      const list = rosterObj ? Object.values(rosterObj) : [];
+      if (!list.length) return 55;
+      const avg = list.reduce((s, p) => s + p.ovr, 0) / list.length;
+      const countBonus = Math.min(list.length, 11) * 1.1;
+      return Math.round(avg * 0.7 + countBonus + (list.some((p) => p.pos === "GK") ? 3 : -2));
+    }
+
+    function pickWeightedPlayer(rosterList, weightsByPos) {
+      if (!rosterList.length) return null;
+      const weighted = rosterList.map((p) => {
+        const posMult = weightsByPos[p.pos] || 1;
+        return { p, w: Math.max(1, (p.ovr - 50) * posMult) };
+      });
+      const total = weighted.reduce((acc, item) => acc + item.w, 0);
+      let r = Math.random() * total;
+      for (const item of weighted) {
+        r -= item.w;
+        if (r <= 0) return item.p;
+      }
+      return weighted[0].p;
+    }
+
+    async function runSimulation() {
+      if (!isHost || !roomCache) return;
+      const entries = Object.entries(roomCache.players || {});
+      if (entries.length < 2) {
+        alert("Simülasyon için en az 2 oyuncu lazım!");
+        return;
+      }
+
+      const format = $("simFormatSelect").value;
+      const customWeeks = Math.max(1, Math.min(10, Number($("customWeeksInput").value) || 1));
+      const cupEnabled = $("cupModeSelect").value === "yes";
+
+      const stats = {};
+      const rostersByKey = {};
+      const playerStats = {}; // key -> { name, team, goals, assists }
+      const csStats = {};     // key -> { label, cs }
+
+      entries.forEach(([k, pl]) => {
+        const rList = pl.roster ? Object.values(pl.roster) : [];
+        rostersByKey[k] = rList;
+        stats[k] = {
+          name: pl.name,
+          power: calcTeamPower(pl.roster),
+          p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
+        };
+        const gk = rList.find((x) => x.pos === "GK");
+        csStats[k] = {
+          label: gk ? `${gk.name} (${pl.name})` : `${pl.name} (Kalecisiz)`,
+          cs: 0
+        };
+        rList.forEach((plItem) => {
+          const pKey = `${k}_${plItem.name}`;
+          playerStats[pKey] = { name: plItem.name, team: pl.name, goals: 0, assists: 0 };
+        });
+      });
+
+      function recordGoalEvents(scorerKey, assisterKey, concededKey, goalsScored) {
+        const scorerList = rostersByKey[scorerKey] || [];
+        for (let g = 0; g < goalsScored; g++) {
+          const scorer = pickWeightedPlayer(scorerList, { ST: 3.2, LW: 2.5, RW: 2.5, CAM: 2.0, CM: 1.2, CDM: 0.7, LB: 0.5, RB: 0.5, CB: 0.4, GK: 0.05 });
+          if (scorer) {
+            const sKey = `${scorerKey}_${scorer.name}`;
+            if (playerStats[sKey]) playerStats[sKey].goals++;
+
+            const others = scorerList.filter((x) => x.name !== scorer.name);
+            const assister = pickWeightedPlayer(others.length ? others : scorerList, { CAM: 2.6, CM: 2.4, LW: 2.0, RW: 2.0, LB: 1.3, RB: 1.3, CDM: 1.2, ST: 1.0, CB: 0.4, GK: 0.05 });
+            if (assister && Math.random() < 0.78) {
+              const aKey = `${scorerKey}_${assister.name}`;
+              if (playerStats[aKey]) playerStats[aKey].assists++;
+            }
+          }
+        }
+        if (goalsScored === 0 && csStats[concededKey]) {
+          csStats[concededKey].cs++;
+        }
+      }
+
+      const roundsToPlay = format === "double" ? 2 : (format === "custom" ? customWeeks : 1);
+      const leagueMatches = [];
+
+      for (let r = 0; r < roundsToPlay; r++) {
+        for (let i = 0; i < entries.length; i++) {
+          for (let j = i + 1; j < entries.length; j++) {
+            const [k1, k2] = (r % 2 === 1) ? [entries[j][0], entries[i][0]] : [entries[i][0], entries[j][0]];
+            const t1 = stats[k1];
+            const t2 = stats[k2];
+
+            const diff = (t1.power - t2.power) / 14;
+            const g1 = Math.max(0, Math.round(Math.random() * 3 + diff));
+            const g2 = Math.max(0, Math.round(Math.random() * 3 - diff));
+
+            t1.p++; t2.p++;
+            t1.gf += g1; t1.ga += g2;
+            t2.gf += g2; t2.ga += g1;
+
+            if (g1 > g2) { t1.w++; t2.l++; t1.pts += 3; }
+            else if (g2 > g1) { t2.w++; t1.l++; t2.pts += 3; }
+            else { t1.d++; t2.d++; t1.pts += 1; t2.pts += 1; }
+
+            recordGoalEvents(k1, k2, k2, g1);
+            recordGoalEvents(k2, k1, k1, g2);
+
+            leagueMatches.push(`Hafta ${r + 1}: ${t1.name} ${g1} - ${g2} ${t2.name}`);
+          }
+        }
+      }
+
+      // Kupa Eleme Turu
+      const cupMatches = [];
+      let cupChampion = null;
+      if (cupEnabled) {
+        let contenders = shuffleArray(entries.map(([k]) => k));
+        let stage = 1;
+        while (contenders.length > 1) {
+          const nextContenders = [];
+          const stageName = contenders.length === 2 ? "FİNAL" : (contenders.length === 4 ? "YARI FİNAL" : `KUPA TUR ${stage}`);
+
+          if (contenders.length % 2 === 1) {
+            const byeKey = contenders.pop();
+            nextContenders.push(byeKey);
+            cupMatches.push(`${stageName}: ${stats[byeKey].name} kura ile direkt üst tura geçti.`);
+          }
+
+          for (let i = 0; i < contenders.length; i += 2) {
+            const kA = contenders[i];
+            const kB = contenders[i + 1];
+            const tA = stats[kA];
+            const tB = stats[kB];
+            const diff = (tA.power - tB.power) / 14;
+            let gA = Math.max(0, Math.round(Math.random() * 3 + diff));
+            let gB = Math.max(0, Math.round(Math.random() * 3 - diff));
+            let penNote = "";
+
+            if (gA === gB) {
+              if (Math.random() < 0.5 + diff * 0.2) { gA++; penNote = " (u/p)"; }
+              else { gB++; penNote = " (u/p)"; }
+            }
+
+            recordGoalEvents(kA, kB, kB, gA);
+            recordGoalEvents(kB, kA, kA, gB);
+
+            if (gA > gB) {
+              nextContenders.push(kA);
+              cupMatches.push(`${stageName}: ${tA.name} ${gA} - ${gB} ${tB.name}${penNote} → ${tA.name} tur atladı`);
+            } else {
+              nextContenders.push(kB);
+              cupMatches.push(`${stageName}: ${tA.name} ${gA} - ${gB} ${tB.name}${penNote} → ${tB.name} tur atladı`);
+            }
+          }
+          contenders = nextContenders;
+          stage++;
+        }
+        cupChampion = stats[contenders[0]]?.name || null;
+      }
+
+      const table = Object.values(stats).sort((a, b) => (b.pts - a.pts) || ((b.gf - b.ga) - (a.gf - a.ga)));
+      const scorers = Object.values(playerStats).filter((x) => x.goals > 0).sort((a, b) => b.goals - a.goals).slice(0, 8);
+      const assists = Object.values(playerStats).filter((x) => x.assists > 0).sort((a, b) => b.assists - a.assists).slice(0, 8);
+      const cleanSheets = Object.values(csStats).sort((a, b) => b.cs - a.cs).slice(0, 8);
+
+      await update(ref(db, `rooms/${currentRoomCode}`), {
+        status: "simulated",
+        simulation: {
+          table,
+          leagueMatches,
+          cupEnabled,
+          cupMatches,
+          cupChampion,
+          scorers,
+          assists,
+          cleanSheets
+        }
+      });
+    }
+
+    function renderSimulation(sim) {
+      const champText = sim.cupChampion ? ` • KUPA ŞAMPİYONU: ${sim.cupChampion}` : "";
+      $("simSummaryBadge").textContent = `LİG ŞAMPİYONU: ${sim.table?.[0]?.name || "-"}${champText}`;
+
+      $("standingsBody").innerHTML = (sim.table || [])
+        .map((t) => `
+          <tr>
+            <td><strong>${t.name}</strong></td>
+            <td>${t.power}</td>
+            <td>${t.p}</td>
+            <td>${t.w}</td>
+            <td>${t.d}</td>
+            <td>${t.l}</td>
+            <td>${t.gf}</td>
+            <td>${t.ga}</td>
+            <td>${t.gf - t.ga}</td>
+            <td><strong style="color: var(--accent);">${t.pts}</strong></td>
+          </tr>
+        `)
+        .join("");
+
+      $("topScorersBody").innerHTML = (sim.scorers || []).length
+        ? sim.scorers.map((s) => `<tr><td>${s.name}</td><td>${s.team}</td><td><strong>${s.goals}</strong></td></tr>`).join("")
+        : '<tr><td colspan="3" class="muted">Gol kaydı yok</td></tr>';
+
+      $("topAssistsBody").innerHTML = (sim.assists || []).length
+        ? sim.assists.map((a) => `<tr><td>${a.name}</td><td>${a.team}</td><td><strong>${a.assists}</strong></td></tr>`).join("")
+        : '<tr><td colspan="3" class="muted">Asist kaydı yok</td></tr>';
+
+      $("topCsBody").innerHTML = (sim.cleanSheets || []).length
+        ? sim.cleanSheets.map((c) => `<tr><td>${c.label}</td><td><strong>${c.cs}</strong></td></tr>`).join("")
+        : '<tr><td colspan="2" class="muted">CS kaydı yok</td></tr>';
+
+      $("leagueMatchesBox").innerHTML = (sim.leagueMatches || [])
+        .map((m) => `<div>• ${m}</div>`)
+        .join("");
+
+      $("cupTitle").textContent = sim.cupEnabled ? "Kupa Maç Sonuçları" : "Kupa Maçları (Kapalı)";
+      $("cupMatchesBox").innerHTML = sim.cupEnabled && (sim.cupMatches || []).length
+        ? sim.cupMatches.map((m) => `<div>• ${m}</div>`).join("")
+        : '<div class="muted">Bu simülasyonda kupa maçları oynanmadı.</div>';
+    }
+
     $("createRoomBtn").addEventListener("click", createRoom);
     $("joinRoomBtn").addEventListener("click", joinRoom);
     $("leaveBtn").addEventListener("click", () => {
@@ -555,6 +1081,14 @@
     });
     $("startAuctionBtn").addEventListener("click", startAuction);
     $("nextRoundBtn").addEventListener("click", finishRound);
+    $("simulateBtn").addEventListener("click", runSimulation);
+    $("backToAuctionBtn").addEventListener("click", async () => {
+      if (isHost) {
+        await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
+      } else {
+        showScreen("auctionScreen");
+      }
+    });
 
     document.querySelectorAll(".bid-quick").forEach((btn) => {
       btn.addEventListener("click", () => placeBid(Number(btn.dataset.inc)));
