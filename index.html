@@ -202,11 +202,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- GİRİŞ EKRANI -->
     <section id="loginScreen" class="card">
-      <span class="badge"><span class="status-dot"></span>CANLI MULTIPLAYER • 240 OYUNCU</span>
+      <span class="badge"><span class="status-dot"></span>CANLI MULTIPLAYER • 240 GERÇEK FUTBOLCU</span>
       <h1 style="margin-top: 8px;">GameHub by Luetze</h1>
-      <p class="muted">Her seferinde karışan 240 kişilik oyuncu havuzu, açık artırma, saha dizilişi ve lig/kupa simülasyonu.</p>
+      <p class="muted">Her seferinde karışan 240 gerçek futbolculuk havuz, açık artırma, saha dizilişi ve lig/kupa simülasyonu.</p>
 
       <div class="row" style="margin-top: 16px;">
         <input id="nickInput" type="text" placeholder="Nickini yaz (örn. Luetze)" maxlength="18" />
@@ -225,27 +224,25 @@
       <p id="loginError" class="muted" style="color: var(--danger); margin-top: 10px;"></p>
     </section>
 
-    <!-- LOBİ EKRANI -->
     <section id="lobbyScreen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
         <div>
           <span class="badge">ODA KODU: <span id="lobbyRoomCode">-</span></span>
           <h2 style="margin-top: 8px;">GameHub by Luetze — Lobi</h2>
-          <p class="muted">Başlangıç Bütçesi: <strong id="lobbyBudget">150M€</strong> • Maksimum 10 kişi • Havuz: <strong>240 Oyuncu</strong></p>
+          <p class="muted">Başlangıç Bütçesi: <strong id="lobbyBudget">150M€</strong> • Maksimum 10 kişi • Havuz: <strong>240 Gerçek Futbolcu</strong></p>
         </div>
         <button id="leaveBtn" class="secondary">Odadan Çık</button>
       </div>
 
       <div class="row" style="margin-bottom: 14px;">
         <button id="startAuctionBtn">Açık Artırmayı Başlat</button>
-        <span class="muted">Oda sahibi oyunu başlattığında 240 oyuncu yeni baştan karıştırılır ve herkesin ekranı geçer.</span>
+        <span id="lobbyStatusText" class="muted">Oda sahibi oyunu başlattığında 240 futbolcu yeni baştan karıştırılır ve herkesin ekranı geçer.</span>
       </div>
 
       <h3 style="font-size: 0.95rem; margin-bottom: 6px;">Odadaki Oyuncular</h3>
       <div id="lobbyPlayers" class="pill-list"></div>
     </section>
 
-    <!-- AÇIK ARTIRMA EKRANI -->
     <section id="auctionScreen" class="hidden">
       <div class="grid-2">
         <div>
@@ -290,7 +287,6 @@
               </div>
             </div>
 
-            <!-- SİMÜLASYON AYARLARI (HOST) -->
             <div id="hostSimControls" class="bid-box hidden" style="margin-top: 14px;">
               <h3>Lig & Kupa Simülasyon Ayarları</h3>
               <div class="row" style="margin-top: 8px;">
@@ -353,7 +349,6 @@
       </div>
     </section>
 
-    <!-- SİMÜLASYON / LİG / KUPA / İSTATİSTİK EKRANI -->
     <section id="simScreen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
         <div>
@@ -438,9 +433,10 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const CORE_PLAYERS = [
-      ["Lionel Messi", "RW", "Inter Miami / Efsane", 95, 55, "İkon"],
-      ["Cristiano Ronaldo", "ST", "Al-Nassr / Efsane", 94, 52, "İkon"],
+    // 240 Gerçek Futbolcu Havuzu [İsim, Mevki, Kulüp, Rating, TabanFiyat, Katman]
+    const REAL_PLAYERS_240 = [
+      ["Lionel Messi", "RW", "Inter Miami", 95, 55, "İkon"],
+      ["Cristiano Ronaldo", "ST", "Al-Nassr", 94, 52, "İkon"],
       ["Diego Maradona", "CAM", "Efsane", 95, 55, "İkon"],
       ["Pelé", "ST", "Efsane", 95, 55, "İkon"],
       ["Zinedine Zidane", "CAM", "Efsane", 93, 48, "İkon"],
@@ -449,6 +445,17 @@
       ["Thierry Henry", "ST", "Efsane", 92, 46, "İkon"],
       ["Paolo Maldini", "CB", "Efsane", 92, 45, "İkon"],
       ["Lev Yashin", "GK", "Efsane", 92, 42, "İkon"],
+      ["Alex de Souza", "CAM", "Fenerbahçe Efsanesi", 90, 38, "İkon"],
+      ["Ariel Ortega", "CAM", "Efsane", 87, 26, "İkon"],
+      ["Stephen Appiah", "CM", "Efsane", 86, 24, "İkon"],
+      ["Mehmet Aurélio", "CDM", "Efsane", 85, 22, "İkon"],
+      ["Gheorghe Hagi", "CAM", "Efsane", 90, 36, "İkon"],
+      ["Roberto Carlos", "LB", "Efsane", 91, 40, "İkon"],
+      ["Cafu", "RB", "Efsane", 90, 36, "İkon"],
+      ["Andrés Iniesta", "CM", "Efsane", 91, 40, "İkon"],
+      ["Xavi Hernández", "CM", "Efsane", 90, 38, "İkon"],
+      ["Kaká", "CAM", "Efsane", 90, 36, "İkon"],
+
       ["Kylian Mbappé", "LW", "Real Madrid", 91, 42, "Süperstar"],
       ["Erling Haaland", "ST", "Manchester City", 91, 42, "Süperstar"],
       ["Rodri", "CDM", "Manchester City", 90, 36, "Süperstar"],
@@ -457,16 +464,50 @@
       ["Kevin De Bruyne", "CM", "Manchester City", 89, 34, "Süperstar"],
       ["Mohamed Salah", "RW", "Liverpool", 89, 34, "Süperstar"],
       ["Harry Kane", "ST", "Bayern Munich", 89, 34, "Süperstar"],
-      ["Luka Modrić", "CM", "Real Madrid", 88, 30, "Yıldız"],
-      ["Virgil van Dijk", "CB", "Liverpool", 88, 30, "Yıldız"],
-      ["Thibaut Courtois", "GK", "Real Madrid", 89, 32, "Yıldız"],
-      ["Alisson", "GK", "Liverpool", 88, 28, "Yıldız"],
-      ["Bukayo Saka", "RW", "Arsenal", 87, 28, "Yıldız"],
-      ["Martin Ødegaard", "CAM", "Arsenal", 87, 27, "Yıldız"],
-      ["William Saliba", "CB", "Arsenal", 87, 27, "Yıldız"],
+      ["Thibaut Courtois", "GK", "Real Madrid", 89, 32, "Süperstar"],
+      ["Luka Modrić", "CM", "Real Madrid", 88, 30, "Süperstar"],
+      ["Virgil van Dijk", "CB", "Liverpool", 88, 30, "Süperstar"],
+      ["Alisson Becker", "GK", "Liverpool", 88, 28, "Süperstar"],
+      ["Bukayo Saka", "RW", "Arsenal", 87, 28, "Süperstar"],
+      ["Martin Ødegaard", "CAM", "Arsenal", 87, 27, "Süperstar"],
+      ["William Saliba", "CB", "Arsenal", 87, 27, "Süperstar"],
+      ["Florian Wirtz", "CAM", "Bayer Leverkusen", 87, 27, "Süperstar"],
+      ["Jamal Musiala", "CAM", "Bayern Munich", 87, 27, "Süperstar"],
+      ["Cole Palmer", "CAM", "Chelsea", 86, 25, "Süperstar"],
+      ["Lautaro Martínez", "ST", "Inter", 88, 30, "Süperstar"],
+      ["Federico Valverde", "CM", "Real Madrid", 88, 30, "Süperstar"],
+
       ["Hakan Çalhanoğlu", "CM", "Inter", 86, 24, "Yıldız"],
       ["Achraf Hakimi", "RB", "PSG", 85, 22, "Yıldız"],
       ["Theo Hernández", "LB", "Milan", 85, 22, "Yıldız"],
+      ["Antonio Rüdiger", "CB", "Real Madrid", 86, 24, "Yıldız"],
+      ["Ruben Dias", "CB", "Manchester City", 87, 26, "Yıldız"],
+      ["Declan Rice", "CDM", "Arsenal", 86, 24, "Yıldız"],
+      ["Pedri", "CM", "Barcelona", 86, 24, "Yıldız"],
+      ["Gavi", "CM", "Barcelona", 83, 18, "Yıldız"],
+      ["Lamine Yamal", "RW", "Barcelona", 86, 25, "Yıldız"],
+      ["Rafael Leão", "LW", "Milan", 85, 22, "Yıldız"],
+      ["Victor Osimhen", "ST", "Napoli / Süper Lig", 87, 27, "Yıldız"],
+      ["Khvicha Kvaratskhelia", "LW", "Napoli", 85, 22, "Yıldız"],
+      ["Nicolo Barella", "CM", "Inter", 86, 24, "Yıldız"],
+      ["Alessandro Bastoni", "CB", "Inter", 86, 24, "Yıldız"],
+      ["Gianluigi Donnarumma", "GK", "PSG", 87, 25, "Yıldız"],
+      ["Josko Gvardiol", "CB", "Manchester City", 84, 20, "Yıldız"],
+      ["Alexander Isak", "ST", "Newcastle", 85, 22, "Yıldız"],
+      ["Bruno Fernandes", "CAM", "Man United", 86, 24, "Yıldız"],
+      ["Son Heung-min", "LW", "Tottenham", 85, 22, "Yıldız"],
+      ["Enzo Fernández", "CM", "Chelsea", 83, 18, "Yıldız"],
+      ["Moises Caicedo", "CDM", "Chelsea", 83, 18, "Yıldız"],
+      ["Alexis Mac Allister", "CM", "Liverpool", 85, 22, "Yıldız"],
+      ["Trent Alexander-Arnold", "RB", "Liverpool", 86, 24, "Yıldız"],
+      ["Andrew Robertson", "LB", "Liverpool", 83, 18, "Yıldız"],
+      [" Marquinhos", "CB", "PSG", 85, 22, "Yıldız"],
+      ["Ousmane Dembélé", "RW", "PSG", 84, 20, "Yıldız"],
+      ["Bernardo Silva", "CAM", "Manchester City", 86, 24, "Yıldız"],
+      ["Phil Foden", "CAM", "Manchester City", 87, 27, "Yıldız"],
+      ["Antoine Griezmann", "CAM", "Atletico Madrid", 87, 26, "Yıldız"],
+      ["Jan Oblak", "GK", "Atletico Madrid", 87, 25, "Yıldız"],
+
       ["Arda Güler", "CAM", "Real Madrid", 82, 16, "Orta"],
       ["Kenan Yıldız", "LW", "Juventus", 81, 15, "Orta"],
       ["Fred", "CM", "Fenerbahçe", 81, 14, "Orta"],
@@ -475,46 +516,261 @@
       ["İrfan Can Kahveci", "RW", "Fenerbahçe", 79, 12, "Orta"],
       ["Kerem Aktürkoğlu", "LW", "Benfica", 80, 13, "Orta"],
       ["Barış Alper Yılmaz", "RW", "Galatasaray", 78, 11, "Orta"],
+      ["Orkun Kökçü", "CM", "Benfica", 81, 14, "Orta"],
       ["Dominik Livaković", "GK", "Fenerbahçe", 79, 11, "Orta"],
       ["Davinson Sánchez", "CB", "Galatasaray", 80, 13, "Orta"],
       ["Mert Müldür", "RB", "Fenerbahçe", 75, 7, "Orta"],
       ["İsmail Yüksek", "CDM", "Fenerbahçe", 77, 9, "Orta"],
+      ["Jayden Oosterwolde", "LB", "Fenerbahçe", 76, 8, "Orta"],
+      ["Çağlar Söyüncü", "CB", "Fenerbahçe", 77, 9, "Orta"],
+      ["Cengiz Ünder", "RW", "Fenerbahçe", 76, 8, "Orta"],
+      ["Yunus Akgün", "RW", "Galatasaray", 76, 8, "Orta"],
+      ["Kaan Ayhan", "CDM", "Galatasaray", 75, 7, "Orta"],
+      ["Abdülkerim Bardakcı", "CB", "Galatasaray", 76, 8, "Orta"],
+      ["Gabriel Sara", "CM", "Galatasaray", 80, 13, "Orta"],
+      ["Lucas Torreira", "CDM", "Galatasaray", 81, 14, "Orta"],
+      ["Rafa Silva", "CAM", "Beşiktaş", 82, 15, "Orta"],
+      ["Gedson Fernandes", "CM", "Beşiktaş", 79, 11, "Orta"],
+      ["Mert Günok", "GK", "Beşiktaş", 76, 8, "Orta"],
+      ["Uğurcan Çakır", "GK", "Trabzonspor", 78, 10, "Orta"],
+      ["Edin Višća", "RW", "Trabzonspor", 76, 8, "Orta"],
+      ["Simon Banza", "ST", "Trabzonspor", 77, 9, "Orta"],
+      ["Dusan Tadić", "LW", "Fenerbahçe", 81, 14, "Orta"],
+      ["Edin Džeko", "ST", "Fenerbahçe", 80, 13, "Orta"],
+      ["Sofyan Amrabat", "CDM", "Fenerbahçe", 79, 11, "Orta"],
+      ["Allan Saint-Maximin", "LW", "Fenerbahçe", 79, 12, "Orta"],
+      ["Youssef En-Nesyri", "ST", "Fenerbahçe", 80, 13, "Orta"],
+      ["Rodrigo Becão", "CB", "Fenerbahçe", 77, 9, "Orta"],
+      ["İrfan Can Eğribayat", "GK", "Fenerbahçe", 73, 5, "Orta"],
+      ["Salih Uçan", "CM", "Beşiktaş", 74, 6, "Orta"],
+      ["Semih Kılıçsoy", "ST", "Beşiktaş", 75, 7, "Orta"],
+      ["Arthur Masuaku", "LB", "Beşiktaş", 74, 6, "Orta"],
+      ["Jonas Svensson", "RB", "Beşiktaş", 73, 5, "Orta"],
+      ["Eren Elmalı", "LB", "Trabzonspor", 74, 6, "Orta"],
+      ["Okay Yokuşlu", "CDM", "Trabzonspor", 74, 6, "Orta"],
+
+      ["Tuncay Şanlı", "LW", "Efsane", 83, 17, "Orta"],
+      ["Volkan Demirel", "GK", "Efsane", 82, 15, "Orta"],
+      ["Gökhan Gönül", "RB", "Efsane", 81, 14, "Orta"],
+      ["Caner Erkin", "LB", "Efsane", 79, 11, "Orta"],
+      ["Emre Belözoğlu", "CM", "Efsane", 84, 19, "Orta"],
+      ["Nihat Kahveci", "ST", "Efsane", 83, 17, "Orta"],
+      ["Burak Yılmaz", "ST", "Efsane", 80, 12, "Orta"],
+      ["Selçuk İnan", "CM", "Efsane", 79, 11, "Orta"],
+      ["Hamit Altıntop", "CM", "Efsane", 78, 10, "Orta"],
+      ["Nuri Şahin", "CM", "Efsane", 80, 12, "Orta"],
+      ["Atiba Hutchinson", "CDM", "Efsane", 79, 11, "Orta"],
+      ["Ricardo Quaresma", "RW", "Efsane", 82, 15, "Orta"],
+      ["Guti Hernández", "CAM", "Efsane", 83, 16, "Orta"],
+      ["Diego Lugano", "CB", "Efsane", 81, 14, "Orta"],
+      ["Fabio Luciano", "CB", "Efsane", 80, 12, "Orta"],
+      ["Moussa Sow", "ST", "Efsane", 80, 12, "Orta"],
+      ["Emmanuel Emenike", "ST", "Efsane", 77, 9, "Orta"],
+      ["Josef de Souza", "CDM", "Efsane", 78, 10, "Orta"],
+      ["Valérien Ismaël", "CB", "Efsane", 74, 6, "Orta"],
+      ["Mehmet Topal", "CDM", "Efsane", 76, 8, "Orta"],
+
       ["Samet Akaydin", "CB", "Milli Takım", 68, 3, "Düşük"],
       ["Serdar Dursun", "ST", "Süper Lig", 71, 4, "Düşük"],
       ["Taylan Antalyalı", "CM", "Süper Lig", 69, 3, "Düşük"],
-      ["Altay Bayındır", "GK", "Man United", 72, 5, "Düşük"],
-      ["Umut Nayir", "ST", "Süper Lig", 70, 4, "Düşük"],
+      ["Altay Bayındır", "GK", "Manchester United", 72, 5, "Düşük"],
+      ["Umut Nayir", "ST", "Konyaspor", 70, 4, "Düşük"],
       ["Berkan Kutlu", "CM", "Galatasaray", 72, 5, "Düşük"],
       ["Emre Kılınç", "LW", "Samsunspor", 71, 4, "Düşük"],
-      ["Mert Hakan Yandaş", "CM", "Fenerbahçe", 60, 2, "Geyik"]
+      ["Cenk Tosun", "ST", "Fenerbahçe", 73, 5, "Düşük"],
+      ["Ozan Tufan", "CM", "Trabzonspor", 72, 5, "Düşük"],
+      ["Yusuf Yazıcı", "CAM", "Olympiacos", 74, 6, "Düşük"],
+      ["Enes Ünal", "ST", "Bournemouth", 75, 7, "Düşük"],
+      ["Zeki Çelik", "RB", "Roma", 74, 6, "Düşük"],
+      ["Rıdvan Yılmaz", "LB", "Rangers", 73, 5, "Düşük"],
+      ["Doğan Alemdar", "GK", "Rennes", 69, 3, "Düşük"],
+      ["Ersin Destanoğlu", "GK", "Beşiktaş", 70, 4, "Düşük"],
+      ["Aykut Demir", "CB", "Süper Lig", 66, 2, "Düşük"],
+      ["Hasan Ali Kaldırım", "LB", "Süper Lig", 68, 3, "Düşük"],
+      ["Şener Özbayraklı", "RB", "Süper Lig", 67, 2, "Düşük"],
+      ["Alper Potuk", "CM", "Süper Lig", 68, 3, "Düşük"],
+      ["Aatıf Chahechouhe", "LW", "Süper Lig", 70, 4, "Düşük"],
+
+      ["Mert Hakan Yandaş", "CM", "Fenerbahçe", 60, 2, "Geyik"],
+      ["Semih Şentürk", "ST", "Efsane Nöbetçi", 74, 6, "Geyik"],
+      ["Sabri Sarıoğlu", "RB", "Efsane", 65, 2, "Geyik"],
+      ["Kazım Kazım", "RW", "Süper Lig", 64, 2, "Geyik"],
+      ["Colin Kâzım-Richards", "ST", "Süper Lig", 63, 2, "Geyik"],
+      ["Bülent Uygun", "ST", "Süper Lig", 61, 1, "Geyik"],
+      ["Rıdvan Dilmen", "CAM", "Efsane", 85, 22, "İkon"],
+      ["Oğuz Çetin", "CM", "Efsane", 82, 15, "Orta"],
+      ["Hakan Şükür", "ST", "Efsane", 85, 22, "Yıldız"],
+      ["Arif Erdem", "ST", "Efsane", 78, 10, "Orta"],
+      ["Ümit Davala", "RB", "Efsane", 77, 9, "Orta"],
+      ["Ergün Penbe", "LB", "Efsane", 78, 10, "Orta"],
+      ["Bülent Korkmaz", "CB", "Efsane", 81, 14, "Orta"],
+      ["Rüştü Reçber", "GK", "Efsane", 85, 22, "Yıldız"],
+      ["İlhan Mansız", "ST", "Efsane", 79, 11, "Orta"],
+      ["Yıldıray Baştürk", "CAM", "Efsane", 82, 15, "Orta"],
+      ["Tugay Kerimoğlu", "CM", "Efsane", 81, 14, "Orta"],
+      ["Muzzy İzzet", "RW", "Efsane", 78, 10, "Orta"],
+      ["Fatih Tekke", "ST", "Efsane", 79, 11, "Orta"],
+      ["Gökdeniz Karadeniz", "CAM", "Efsane", 80, 12, "Orta"],
+
+      ["Dani Carvajal", "RB", "Real Madrid", 86, 24, "Yıldız"],
+      ["Aurélien Tchouaméni", "CDM", "Real Madrid", 84, 20, "Yıldız"],
+      ["Eduardo Camavinga", "CM", "Real Madrid", 83, 18, "Yıldız"],
+      ["Rodrygo", "RW", "Real Madrid", 86, 24, "Yıldız"],
+      ["Éder Militão", "CB", "Real Madrid", 85, 22, "Yıldız"],
+      ["Ferland Mendy", "LB", "Real Madrid", 81, 14, "Orta"],
+      ["Brahim Díaz", "CAM", "Real Madrid", 82, 16, "Orta"],
+      ["Jules Koundé", "RB", "Barcelona", 85, 22, "Yıldız"],
+      ["Ronald Araújo", "CB", "Barcelona", 85, 22, "Yıldız"],
+      ["Pau Cubarsí", "CB", "Barcelona", 80, 13, "Orta"],
+      ["Alejandro Balde", "LB", "Barcelona", 82, 16, "Orta"],
+      ["Frenkie de Jong", "CM", "Barcelona", 85, 22, "Yıldız"],
+      ["Dani Olmo", "CAM", "Barcelona", 85, 22, "Yıldız"],
+      ["Raphinha", "LW", "Barcelona", 86, 24, "Yıldız"],
+      ["Robert Lewandowski", "ST", "Barcelona", 88, 28, "Yıldız"],
+      ["Marc-André ter Stegen", "GK", "Barcelona", 87, 25, "Yıldız"],
+      ["Gabriel Magalhães", "CB", "Arsenal", 85, 22, "Yıldız"],
+      ["Ben White", "RB", "Arsenal", 83, 18, "Orta"],
+      ["Riccardo Calafiori", "LB", "Arsenal", 80, 13, "Orta"],
+      ["Kai Havertz", "ST", "Arsenal", 83, 18, "Orta"],
+
+      ["Luis Díaz", "LW", "Liverpool", 84, 20, "Yıldız"],
+      ["Dominik Szoboszlai", "CAM", "Liverpool", 82, 16, "Orta"],
+      ["Ryan Gravenberch", "CM", "Liverpool", 81, 14, "Orta"],
+      ["Ibrahima Konaté", "CB", "Liverpool", 83, 18, "Orta"],
+      ["Diogo Jota", "ST", "Liverpool", 82, 15, "Orta"],
+      ["Darwin Núñez", "ST", "Liverpool", 80, 13, "Orta"],
+      ["Josué Kimmich", "CDM", "Bayern Munich", 86, 24, "Yıldız"],
+      ["Leroy Sané", "RW", "Bayern Munich", 83, 18, "Orta"],
+      ["Kingsley Coman", "LW", "Bayern Munich", 82, 15, "Orta"],
+      ["Dayot Upamecano", "CB", "Bayern Munich", 82, 15, "Orta"],
+      ["Min-jae Kim", "CB", "Bayern Munich", 83, 18, "Orta"],
+      ["Leon Goretzka", "CM", "Bayern Munich", 81, 14, "Orta"],
+      ["Matthijs de Ligt", "CB", "Manchester United", 83, 18, "Orta"],
+      ["Lisandro Martínez", "CB", "Manchester United", 82, 16, "Orta"],
+      ["Kobbie Mainoo", "CM", "Manchester United", 78, 10, "Orta"],
+      ["Amad Diallo", "RW", "Manchester United", 77, 9, "Orta"],
+      ["Alejandro Garnacho", "LW", "Manchester United", 78, 10, "Orta"],
+      ["Rasmus Højlund", "ST", "Manchester United", 78, 10, "Orta"],
+      ["André Onana", "GK", "Manchester United", 82, 15, "Orta"],
+      ["Denzel Dumfries", "RB", "Inter", 82, 15, "Orta"],
+
+      ["Federico Dimarco", "LB", "Inter", 84, 20, "Yıldız"],
+      ["Marcus Thuram", "ST", "Inter", 84, 20, "Yıldız"],
+      ["Henrikh Mkhitaryan", "CM", "Inter", 81, 14, "Orta"],
+      ["Yann Sommer", "GK", "Inter", 84, 19, "Yıldız"],
+      ["Mike Maignan", "GK", "Milan", 87, 25, "Yıldız"],
+      ["Christian Pulisic", "RW", "Milan", 83, 18, "Orta"],
+      ["Tijjani Reijnders", "CM", "Milan", 83, 18, "Orta"],
+      ["Fikayo Tomori", "CB", "Milan", 81, 14, "Orta"],
+      ["Dušan Vlahović", "ST", "Juventus", 83, 18, "Orta"],
+      ["Gleison Bremer", "CB", "Juventus", 84, 20, "Yıldız"],
+      ["Manuel Locatelli", "CDM", "Juventus", 79, 11, "Orta"],
+      ["Michele Di Gregorio", "GK", "Juventus", 80, 12, "Orta"],
+      ["Julián Álvarez", "ST", "Atletico Madrid", 85, 22, "Yıldız"],
+      ["Rodrigo De Paul", "CM", "Atletico Madrid", 82, 15, "Orta"],
+      ["Conor Gallagher", "CM", "Atletico Madrid", 80, 13, "Orta"],
+      ["Robin Le Normand", "CB", "Atletico Madrid", 80, 13, "Orta"],
+      ["Bradley Barcola", "LW", "PSG", 82, 16, "Orta"],
+      ["Vitinha", "CM", "PSG", 84, 20, "Yıldız"],
+      ["João Neves", "CDM", "PSG", 81, 14, "Orta"],
+      ["Nuno Mendes", "LB", "PSG", 82, 16, "Orta"],
+
+      ["Granit Xhaka", "CDM", "Bayer Leverkusen", 84, 19, "Yıldız"],
+      ["Alejandro Grimaldo", "LB", "Bayer Leverkusen", 85, 22, "Yıldız"],
+      ["Jeremie Frimpong", "RB", "Bayer Leverkusen", 84, 20, "Yıldız"],
+      ["Jonathan Tah", "CB", "Bayer Leverkusen", 83, 18, "Orta"],
+      ["Victor Boniface", "ST", "Bayer Leverkusen", 81, 14, "Orta"],
+      ["Exequiel Palacios", "CM", "Bayer Leverkusen", 81, 14, "Orta"],
+      ["Emiliano Martínez", "GK", "Aston Villa", 86, 23, "Yıldız"],
+      ["Ollie Watkins", "ST", "Aston Villa", 83, 18, "Orta"],
+      ["Morgan Rogers", "CAM", "Aston Villa", 79, 11, "Orta"],
+      ["Youri Tielemans", "CM", "Aston Villa", 81, 14, "Orta"],
+      ["Ezri Konsa", "CB", "Aston Villa", 81, 14, "Orta"],
+      ["Pedro Neto", "RW", "Chelsea", 80, 13, "Orta"],
+      ["Nicolas Jackson", "ST", "Chelsea", 79, 11, "Orta"],
+      ["Levi Colwill", "CB", "Chelsea", 79, 11, "Orta"],
+      ["Malo Gusto", "RB", "Chelsea", 79, 11, "Orta"],
+      ["Robert Sánchez", "GK", "Chelsea", 77, 9, "Orta"],
+      ["James Maddison", "CAM", "Tottenham", 82, 16, "Orta"],
+      ["Dominic Solanke", "ST", "Tottenham", 81, 14, "Orta"],
+      ["Micky van de Ven", "CB", "Tottenham", 81, 14, "Orta"],
+      ["Pedro Porro", "RB", "Tottenham", 81, 14, "Orta"],
+
+      ["Cristian Romero", "CB", "Tottenham", 84, 20, "Yıldız"],
+      ["Guglielmo Vicario", "GK", "Tottenham", 82, 15, "Orta"],
+      ["Bruno Guimarães", "CM", "Newcastle", 85, 22, "Yıldız"],
+      ["Sandro Tonali", "CDM", "Newcastle", 83, 18, "Orta"],
+      ["Anthony Gordon", "LW", "Newcastle", 82, 16, "Orta"],
+      ["Nick Pope", "GK", "Newcastle", 82, 15, "Orta"],
+      ["Kaoru Mitoma", "LW", "Brighton", 80, 13, "Orta"],
+      ["Yankuba Minteh", "RW", "Brighton", 76, 8, "Orta"],
+      ["Bart Verbruggen", "GK", "Brighton", 77, 9, "Orta"],
+      ["Jarrod Bowen", "RW", "West Ham", 82, 16, "Orta"],
+      ["Mohammed Kudus", "CAM", "West Ham", 82, 16, "Orta"],
+      ["Edson Álvarez", "CDM", "West Ham", 80, 13, "Orta"],
+      ["Lucas Paquetá", "CAM", "West Ham", 81, 14, "Orta"],
+      ["Alphonse Areola", "GK", "West Ham", 78, 10, "Orta"],
+      ["Takefusa Kubo", "RW", "Real Sociedad", 81, 14, "Orta"],
+      ["Martín Zubimendi", "CDM", "Real Sociedad", 83, 18, "Orta"],
+      ["Álex Remiro", "GK", "Real Sociedad", 82, 15, "Orta"],
+      ["Nico Williams", "LW", "Athletic Bilbao", 84, 20, "Yıldız"],
+      ["Oihan Sancet", "CAM", "Athletic Bilbao", 81, 14, "Orta"],
+      ["Unai Simón", "GK", "Athletic Bilbao", 84, 19, "Yıldız"],
+
+      ["Paulo Dybala", "CAM", "Roma", 84, 20, "Yıldız"],
+      ["Artem Dovbyk", "ST", "Roma", 82, 15, "Orta"],
+      ["Gianluca Mancini", "CB", "Roma", 81, 14, "Orta"],
+      ["Lorenzo Pellegrini", "CM", "Roma", 80, 13, "Orta"],
+      ["Mile Svilar", "GK", "Roma", 79, 11, "Orta"],
+      ["Romelu Lukaku", "ST", "Napoli", 83, 18, "Orta"],
+      ["Scott McTominay", "CM", "Napoli", 81, 14, "Orta"],
+      ["Stanislav Lobotka", "CDM", "Napoli", 82, 15, "Orta"],
+      ["Giovanni Di Lorenzo", "RB", "Napoli", 81, 14, "Orta"],
+      ["Alex Meret", "GK", "Napoli", 79, 11, "Orta"],
+      ["Ademola Lookman", "LW", "Atalanta", 83, 18, "Orta"],
+      ["Charles De Ketelaere", "CAM", "Atalanta", 80, 13, "Orta"],
+      ["Éderson", "CM", "Atalanta", 82, 15, "Orta"],
+      ["Marco Carnesecchi", "GK", "Atalanta", 79, 11, "Orta"],
+      ["Serhou Guirassy", "ST", "Borussia Dortmund", 84, 20, "Yıldız"],
+      ["Julian Brandt", "CAM", "Borussia Dortmund", 82, 15, "Orta"],
+      ["Nico Schlotterbeck", "CB", "Borussia Dortmund", 82, 15, "Orta"],
+      ["Gregor Kobel", "GK", "Borussia Dortmund", 86, 23, "Yıldız"],
+      ["Xavi Simons", "CAM", "RB Leipzig", 83, 18, "Orta"],
+      ["Loïs Openda", "ST", "RB Leipzig", 82, 15, "Orta"],
+
+      ["Benjamin Šeško", "ST", "RB Leipzig", 79, 11, "Orta"],
+      ["David Raum", "LB", "RB Leipzig", 79, 11, "Orta"],
+      ["Péter Gulácsi", "GK", "RB Leipzig", 80, 12, "Orta"],
+      ["Omar Marmoush", "ST", "Manchester City", 82, 16, "Orta"],
+      ["Hugo Ekitike", "ST", "Eintracht Frankfurt", 79, 11, "Orta"],
+      ["Kevin Trapp", "GK", "Eintracht Frankfurt", 80, 12, "Orta"],
+      ["Jonathan David", "ST", "Lille", 80, 13, "Orta"],
+      ["Lucas Chevalier", "GK", "Lille", 80, 12, "Orta"],
+      ["Mason Greenwood", "RW", "Marsilya", 80, 13, "Orta"],
+      ["Pierre-Emile Højbjerg", "CDM", "Marsilya", 80, 13, "Orta"],
+      ["Gerónimo Rulli", "GK", "Marsilya", 79, 11, "Orta"],
+      ["Takumi Minamino", "CAM", "Monaco", 78, 10, "Orta"],
+      ["Denis Zakaria", "CDM", "Monaco", 79, 11, "Orta"],
+      ["Aleksandr Golovin", "LW", "Monaco", 79, 11, "Orta"],
+      ["Radosław Majecki", "GK", "Monaco", 75, 7, "Orta"],
+      ["Santiago Giménez", "ST", "Milan", 80, 13, "Orta"],
+      ["Dávid Hancko", "CB", "Feyenoord", 80, 13, "Orta"],
+      ["Lutsharel Geertruida", "RB", "RB Leipzig", 79, 11, "Orta"],
+      ["Joey Veerman", "CM", "PSV", 79, 11, "Orta"],
+      ["Luuk de Jong", "ST", "PSV", 77, 9, "Orta"]
     ];
 
-    const EXTRA_FIRST = ["Emre", "Cenk", "Ozan", "Kaan", "Salih", "Orkun", "Yunus", "Burak", "Volkan", "Tuncay", "Nihat", "Semih", "Gökhan", "Caner", "Mehmet", "Tolga", "Sinan", "Yasin", "Uğur", "Deniz", "Kerem", "Berkay", "Baran", "Efe", "Kaya", "Taha", "Arif", "Hüseyin", "Selçuk", "Hamit", "Nuri", "Atiba"];
-    const EXTRA_LAST = ["Mor", "Tosun", "Tufan", "Ayhan", "Özcan", "Kökçü", "Akgün", "Yılmaz", "Demirel", "Şanlı", "Kahveci", "Şentürk", "Gönül", "Erkin", "Topal", "Gümüş", "Öztekin", "Çakır", "Türkel", "Yıldırım", "Demir", "Kaya", "Şahin", "Aydın", "Korkmaz", "Aslan", "Kurt", "Doğan", "Çelik", "Arslan", "Koç", "Yalçın"];
-    const POSITIONS = ["GK", "LB", "CB", "RB", "CDM", "CM", "CAM", "LW", "ST", "RW"];
-    const CLUBS = ["Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor", "Real Madrid", "Barcelona", "Arsenal", "Liverpool", "Inter", "Milan", "Juventus", "Atletico Madrid"];
-
     function build240Pool() {
-      const list = CORE_PLAYERS.map(([name, pos, club, ovr, base, tier]) => ({ name, pos, club, ovr, base, tier }));
-      let idx = 0;
-      while (list.length < 240) {
-        const f = EXTRA_FIRST[idx % EXTRA_FIRST.length];
-        const l = EXTRA_LAST[(idx * 7 + 3) % EXTRA_LAST.length];
-        const name = `${f} ${l} #${idx + 1}`;
-        const pos = POSITIONS[idx % POSITIONS.length];
-        const club = CLUBS[(idx * 5) % CLUBS.length];
-
-        let ovr, base, tier;
-        const mod = idx % 10;
-        if (mod <= 1) { ovr = 84 + (idx % 4); base = 20 + (ovr - 84) * 3; tier = "Yıldız"; }
-        else if (mod <= 5) { ovr = 75 + (idx % 8); base = 7 + (ovr - 75) * 2; tier = "Orta"; }
-        else if (mod <= 8) { ovr = 66 + (idx % 8); base = 2 + Math.floor((ovr - 66) / 2); tier = "Düşük"; }
-        else { ovr = 58 + (idx % 6); base = 1 + (idx % 3); tier = "Geyik"; }
-
-        list.push({ name, pos, club, ovr, base, tier });
-        idx++;
+      const seen = new Set();
+      const uniqueList = [];
+      for (const item of REAL_PLAYERS_240) {
+        const [name, pos, club, ovr, base, tier] = item;
+        if (!seen.has(name)) {
+          seen.add(name);
+          uniqueList.push({ name, pos, club, ovr, base, tier });
+        }
       }
-      return list.slice(0, 240);
+      return uniqueList.slice(0, 240);
     }
 
     function shuffleArray(arr) {
@@ -528,7 +784,6 @@
 
     const $ = (id) => document.getElementById(id);
 
-    // Her sekme için benzersiz ve sabit bir oturum anahtarı
     let myKey = sessionStorage.getItem("gamehub_client_key");
     if (!myKey) {
       myKey = "u_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 10000);
@@ -595,7 +850,7 @@
         simulation: null
       });
 
-      await addLog(`${nick} odayı kurdu (${code}) • Bütçe: ${budget}M€`);
+      await addLog(`${nick} odayı kurdu (${code}) • Bütçe: ${budget}M€ • 240 gerçek futbolcu karıştırıldı.`);
       listenRoom(code);
     }
 
@@ -612,7 +867,6 @@
       const data = snap.val();
       const existingPlayers = data.players || {};
 
-      // Aynı nick başka bir kullanıcıda varsa sonuna numara ekle
       let finalNick = nick;
       const usedNames = Object.entries(existingPlayers)
         .filter(([k]) => k !== myKey)
@@ -660,6 +914,9 @@
           .join("");
 
         $("startAuctionBtn").disabled = !isHost;
+        $("lobbyStatusText").textContent = isHost
+          ? "Oda sahibisin; Açık Artırmayı Başlat diyebilirsin."
+          : "Oda sahibinin oyunu başlatması bekleniyor...";
         $("nextRoundBtn").classList.toggle("hidden", !isHost);
         $("hostSimControls").classList.toggle("hidden", !isHost);
 
