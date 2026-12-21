@@ -140,6 +140,14 @@
       flex-direction: column;
       gap: 6px;
     }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 6px;
+    }
   </style>
 </head>
 <body>
@@ -148,15 +156,15 @@
     <section id="loginScreen" class="card">
       <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
         <div>
-          <span class="badge">FUTBOL GECESİ MERKEZİ</span>
+          <span class="badge"><span class="status-dot"></span>CANLI MULTIPLAYER</span>
           <h1 style="margin-top: 8px;">GameHub by Luetze</h1>
-          <p class="muted">Arkadaşlarla açık artırma, kadro kurma ve futbol modları.</p>
+          <p class="muted">Arkadaşlarla canlı açık artırma, kadro kurma ve futbol modları.</p>
         </div>
       </div>
 
       <div class="row" style="margin-top: 16px;">
         <input id="nickInput" type="text" placeholder="Nickini yaz (örn. Luetze)" maxlength="18" />
-        <input id="roomCodeInput" type="text" placeholder="Oda Kodu (örn. 1907)" maxlength="8" style="width: 160px;" />
+        <input id="roomCodeInput" type="text" placeholder="Oda Kodu (örn. 1907)" maxlength="8" style="width: 170px;" />
         <select id="budgetSelect">
           <option value="100">Bütçe: 100M€</option>
           <option value="150" selected>Bütçe: 150M€</option>
@@ -165,24 +173,26 @@
         <button id="createRoomBtn">Oda Kur & Gir</button>
         <button id="joinRoomBtn" class="secondary">Koda Katıl</button>
       </div>
+      <p id="loginError" class="muted" style="color: var(--danger); margin-top: 10px;"></p>
     </section>
 
     <!-- LOBİ EKRANI -->
     <section id="lobbyScreen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 14px;">
         <div>
-          <span class="badge">ODA: <span id="lobbyRoomCode">-</span></span>
+          <span class="badge">ODA KODU: <span id="lobbyRoomCode">-</span></span>
           <h2 style="margin-top: 8px;">GameHub by Luetze — Lobi</h2>
           <p class="muted">Bütçe: <strong id="lobbyBudget">150M€</strong> • Maksimum 10 kişi</p>
         </div>
-        <button id="leaveBtn" class="secondary">Çıkış</button>
+        <button id="leaveBtn" class="secondary">Odadan Çık</button>
       </div>
 
       <div class="row" style="margin-bottom: 14px;">
-        <button id="addBotBtn" class="secondary">+ Test Botu Ekle</button>
         <button id="startAuctionBtn">Açık Artırmayı Başlat</button>
+        <span id="hostHint" class="muted">Oda sahibi oyunu başlattığında herkesin ekranı otomatik geçer.</span>
       </div>
 
+      <h3 style="font-size: 0.95rem; margin-bottom: 8px;">Odadaki Oyuncular</h3>
       <div id="lobbyPlayers" class="pill-list"></div>
     </section>
 
@@ -192,7 +202,7 @@
         <div>
           <div class="card">
             <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-              <span class="badge">TUR <span id="roundNum">1</span> / <span id="totalRounds">12</span></span>
+              <span class="badge">TUR <span id="roundNum">1</span> / <span id="totalRounds">16</span></span>
               <div class="row">
                 <span class="muted">SÜRE:</span>
                 <span id="timerDisplay" class="timer-num">12</span>
@@ -227,7 +237,7 @@
                 <button class="secondary bid-quick" data-inc="1">+1M€</button>
                 <button class="secondary bid-quick" data-inc="5">+5M€</button>
                 <button class="gold bid-quick" data-inc="10">+10M€</button>
-                <button id="passBtn" class="danger">Pas</button>
+                <button id="nextRoundBtn" class="danger hidden">Turu Bitir / Sonraki</button>
               </div>
             </div>
           </div>
@@ -246,7 +256,24 @@
     </section>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, get, update, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3yOh55sWLZTFTilhm9pyztrCDrP0MW00",
+      authDomain: "gamehub-7e54d.firebaseapp.com",
+      databaseURL: "https://gamehub-7e54d-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "gamehub-7e54d",
+      storageBucket: "gamehub-7e54d.firebasestorage.app",
+      messagingSenderId: "15457784492",
+      appId: "1:15457784492:web:f2ea4d8b22b694a13c8509",
+      measurementId: "G-LXZW7WQR1Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
     const PLAYERS_POOL = [
       { name: "Lionel Messi", pos: "RW/CAM", club: "Inter Miami / Efsane", ovr: 95, base: 55 },
       { name: "Cristiano Ronaldo", pos: "ST/LW", club: "Al-Nassr / Efsane", ovr: 94, base: 52 },
@@ -266,28 +293,18 @@
       { name: "Mert Hakan Yandaş", pos: "CM", club: "Fenerbahçe", ovr: 60, base: 2 }
     ];
 
-    const BOT_NAMES = ["bugi", "gofret", "Kaptan", "Şef", "Çilingir", "Maestro", "Panter", "Joker", "Duvar"];
-
-    const state = {
-      roomCode: "",
-      budget: 150,
-      me: "",
-      players: [],
-      deck: [],
-      round: 0,
-      currentPlayer: null,
-      currentBid: 0,
-      highestBidder: null,
-      timer: 12,
-      interval: null
-    };
-
     const $ = (id) => document.getElementById(id);
 
-    function log(msg) {
-      const div = document.createElement("div");
-      div.textContent = "• " + msg;
-      $("logBox").prepend(div);
+    let me = "";
+    let myKey = "";
+    let currentRoomCode = "";
+    let isHost = false;
+    let unsubRoom = null;
+    let timerInterval = null;
+    let roomCache = null;
+
+    function safeKey(name) {
+      return name.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Math.floor(Math.random() * 900 + 100);
     }
 
     function showScreen(screenId) {
@@ -296,173 +313,251 @@
       });
     }
 
-    function enterRoom(isCreate) {
-      const nick = $("nickInput").value.trim() || "Oyuncu1";
-      let code = $("roomCodeInput").value.trim().toUpperCase();
-      if (!code) code = String(Math.floor(1000 + Math.random() * 9000));
+    function setError(msg) {
+      $("loginError").textContent = msg || "";
+    }
 
-      state.me = nick;
-      state.roomCode = code;
-      state.budget = Number($("budgetSelect").value);
-      state.players = [{ name: nick, cash: state.budget, roster: [], passed: false }];
+    async function addLog(msg) {
+      if (!currentRoomCode) return;
+      await push(ref(db, `rooms/${currentRoomCode}/logs`), msg);
+    }
 
-      if (isCreate) {
-        addBot();
-        addBot();
+    async function createRoom() {
+      const nick = $("nickInput").value.trim();
+      if (!nick) return setError("Önce bir nick yaz kingo!");
+      setError("");
+
+      const code = $("roomCodeInput").value.trim().toUpperCase() || String(Math.floor(1000 + Math.random() * 9000));
+      const budget = Number($("budgetSelect").value);
+
+      me = nick;
+      myKey = safeKey(nick);
+      currentRoomCode = code;
+      isHost = true;
+
+      const roomRef = ref(db, `rooms/${code}`);
+      await set(roomRef, {
+        code,
+        host: myKey,
+        budget,
+        status: "lobby",
+        round: 0,
+        deck: [...PLAYERS_POOL].sort(() => Math.random() - 0.5),
+        currentBid: 0,
+        highestBidder: "",
+        highestBidderKey: "",
+        roundEndsAt: 0,
+        players: {
+          [myKey]: { name: nick, cash: budget, roster: [] }
+        },
+        logs: {}
+      });
+
+      await addLog(`${nick} odayı kurdu (${code}).`);
+      listenRoom(code);
+    }
+
+    async function joinRoom() {
+      const nick = $("nickInput").value.trim();
+      const code = $("roomCodeInput").value.trim().toUpperCase();
+      if (!nick) return setError("Önce bir nick yaz kingo!");
+      if (!code) return setError("Katılmak için oda kodunu yaz!");
+      setError("");
+
+      const snap = await get(ref(db, `rooms/${code}`));
+      if (!snap.exists()) return setError("Bu kodda bir oda bulunamadı!");
+
+      const data = snap.val();
+      me = nick;
+      myKey = safeKey(nick);
+      currentRoomCode = code;
+      isHost = false;
+
+      await set(ref(db, `rooms/${code}/players/${myKey}`), {
+        name: nick,
+        cash: data.budget || 150,
+        roster: []
+      });
+
+      await addLog(`${nick} odaya katıldı.`);
+      listenRoom(code);
+    }
+
+    function listenRoom(code) {
+      if (unsubRoom) unsubRoom();
+      const roomRef = ref(db, `rooms/${code}`);
+      unsubRoom = onValue(roomRef, (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.val();
+        roomCache = data;
+        isHost = (data.host === myKey);
+
+        $("lobbyRoomCode").textContent = data.code;
+        $("lobbyBudget").textContent = data.budget + "M€";
+
+        const playerList = Object.values(data.players || {});
+        $("lobbyPlayers").innerHTML = playerList
+          .map((p) => `<span class="pill">${p.name} (${p.cash}M€)</span>`)
+          .join("");
+
+        $("startAuctionBtn").disabled = !isHost;
+        $("nextRoundBtn").classList.toggle("hidden", !isHost);
+
+        if (data.status === "lobby") {
+          showScreen("lobbyScreen");
+        } else if (data.status === "auction" || data.status === "finished") {
+          showScreen("auctionScreen");
+          renderAuction(data);
+        }
+      });
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!roomCache || roomCache.status !== "auction") return;
+        const left = Math.max(0, Math.ceil((roomCache.roundEndsAt - Date.now()) / 1000));
+        $("timerDisplay").textContent = left;
+        $("timerDisplay").classList.toggle("timer-low", left <= 3);
+
+        if (isHost && left === 0 && roomCache.roundEndsAt > 0) {
+          finishRound();
+        }
+      }, 300);
+    }
+
+    function renderAuction(data) {
+      const deck = data.deck || [];
+      $("totalRounds").textContent = deck.length;
+
+      if (data.status === "finished") {
+        $("timerDisplay").textContent = "BİTTİ";
+        $("pName").textContent = "Açık Artırma Tamamlandı";
+        $("pClubPos").textContent = "Kadrolar hazır!";
+        $("pOvr").textContent = "✓";
+      } else {
+        const p = deck[data.round];
+        if (p) {
+          $("roundNum").textContent = data.round + 1;
+          $("pName").textContent = p.name;
+          $("pClubPos").textContent = `${p.pos} • ${p.club}`;
+          $("pBasePrice").textContent = p.base + "M€";
+          $("pOvr").textContent = p.ovr;
+        }
       }
 
-      $("lobbyRoomCode").textContent = state.roomCode;
-      $("lobbyBudget").textContent = state.budget + "M€";
-      renderLobby();
-      showScreen("lobbyScreen");
-    }
+      $("currentBid").textContent = (data.currentBid || 0) + "M€";
+      $("highestBidder").textContent = data.highestBidder || "Henüz yok";
 
-    function addBot() {
-      if (state.players.length >= 10) return;
-      const used = new Set(state.players.map((p) => p.name));
-      const available = BOT_NAMES.filter((n) => !used.has(n));
-      const name = available[0] || ("Bot_" + (state.players.length + 1));
-      state.players.push({ name, cash: state.budget, roster: [], passed: false });
-      renderLobby();
-    }
-
-    function renderLobby() {
-      $("lobbyPlayers").innerHTML = state.players
-        .map((p) => `<span class="pill">${p.name} (${p.cash}M€)</span>`)
+      const rostersHtml = Object.values(data.players || {})
+        .map((pl) => {
+          const items = pl.roster ? Object.values(pl.roster) : [];
+          return `
+            <div class="roster-card">
+              <div class="roster-header">
+                <span>${pl.name}</span>
+                <span style="color: var(--accent);">${pl.cash}M€</span>
+              </div>
+              <div class="muted">Oyuncu: ${items.length}</div>
+              <div class="pill-list">
+                ${items.map((r) => `<span class="pill">${r.name} (${r.ovr}) • ${r.paid}M€</span>`).join("") || '<span class="muted">Henüz oyuncu yok</span>'}
+              </div>
+            </div>
+          `;
+        })
         .join("");
+      $("rostersBox").innerHTML = rostersHtml;
+
+      const logs = data.logs ? Object.values(data.logs).reverse().slice(0, 20) : [];
+      $("logBox").innerHTML = logs.map((m) => `<div>• ${m}</div>`).join("");
     }
 
-    function startAuction() {
-      state.deck = [...PLAYERS_POOL].sort(() => Math.random() - 0.5);
-      state.round = 0;
-      $("totalRounds").textContent = state.deck.length;
-      showScreen("auctionScreen");
-      renderRosters();
-      nextRound();
+    async function startAuction() {
+      if (!isHost || !roomCache) return;
+      const firstPlayer = roomCache.deck[0];
+      await update(ref(db, `rooms/${currentRoomCode}`), {
+        status: "auction",
+        round: 0,
+        currentBid: firstPlayer.base,
+        highestBidder: "",
+        highestBidderKey: "",
+        roundEndsAt: Date.now() + 15000
+      });
+      await addLog(`Açık artırma başladı! Tur 1: ${firstPlayer.name} (${firstPlayer.base}M€)`);
     }
 
-    function nextRound() {
-      clearInterval(state.interval);
-      if (state.round >= state.deck.length) {
-        log("Açık artırma tamamlandı! Kadrolar hazır.");
-        $("timerDisplay").textContent = "BİTTİ";
+    async function placeBid(inc) {
+      if (!roomCache || roomCache.status !== "auction") return;
+      const meData = roomCache.players && roomCache.players[myKey];
+      if (!meData) return;
+
+      const nextAmount = roomCache.highestBidder ? roomCache.currentBid + inc : roomCache.currentBid;
+      if (meData.cash < nextAmount) {
+        alert("Bütçen yetmiyor!");
         return;
       }
 
-      const p = state.deck[state.round];
-      state.currentPlayer = p;
-      state.currentBid = p.base;
-      state.highestBidder = null;
-      state.timer = 12;
-      state.players.forEach((pl) => (pl.passed = false));
-
-      $("roundNum").textContent = state.round + 1;
-      $("pName").textContent = p.name;
-      $("pClubPos").textContent = `${p.pos} • ${p.club}`;
-      $("pBasePrice").textContent = p.base + "M€";
-      $("pOvr").textContent = p.ovr;
-      $("currentBid").textContent = state.currentBid + "M€";
-      $("highestBidder").textContent = "Henüz yok";
-      updateTimerUI();
-      log(`Tur ${state.round + 1}: ${p.name} (${p.ovr} OVR) ${p.base}M€ taban fiyatla satışta!`);
-
-      state.interval = setInterval(() => {
-        state.timer -= 1;
-        updateTimerUI();
-
-        // Basit bot teklif mantığı
-        if (state.timer > 2 && Math.random() < 0.28) {
-          const bots = state.players.filter((pl) => pl.name !== state.me && pl.name !== state.highestBidder);
-          if (bots.length) {
-            const bot = bots[Math.floor(Math.random() * bots.length)];
-            const nextVal = state.highestBidder ? state.currentBid + 2 : state.currentBid;
-            if (bot.cash >= nextVal) {
-              placeBid(bot.name, nextVal);
-            }
-          }
-        }
-
-        if (state.timer <= 0) {
-          clearInterval(state.interval);
-          finishRound();
-        }
-      }, 1000);
+      const newEndsAt = Math.max(roomCache.roundEndsAt, Date.now() + 6000);
+      await update(ref(db, `rooms/${currentRoomCode}`), {
+        currentBid: nextAmount,
+        highestBidder: me,
+        highestBidderKey: myKey,
+        roundEndsAt: newEndsAt
+      });
+      await addLog(`${me}, ${roomCache.deck[roomCache.round].name} için ${nextAmount}M€ teklif verdi.`);
     }
 
-    function updateTimerUI() {
-      $("timerDisplay").textContent = state.timer;
-      $("timerDisplay").classList.toggle("timer-low", state.timer <= 3);
-    }
+    async function finishRound() {
+      if (!isHost || !roomCache || roomCache.status !== "auction") return;
+      const data = roomCache;
+      const currentP = data.deck[data.round];
 
-    function placeBid(bidderName, amount) {
-      const bidder = state.players.find((p) => p.name === bidderName);
-      if (!bidder || bidder.cash < amount) return;
-      if (state.highestBidder && amount <= state.currentBid) return;
+      // Çift tetiklenmeyi önlemek için roundEndsAt'i sıfırla
+      await update(ref(db, `rooms/${currentRoomCode}`), { roundEndsAt: 0 });
 
-      state.currentBid = amount;
-      state.highestBidder = bidderName;
-      $("currentBid").textContent = state.currentBid + "M€";
-      $("highestBidder").textContent = bidderName;
-
-      if (state.timer < 5) {
-        state.timer = 5;
-        updateTimerUI();
-      }
-      log(`${bidderName}, ${state.currentPlayer.name} için ${amount}M€ teklif verdi.`);
-    }
-
-    function finishRound() {
-      const p = state.currentPlayer;
-      if (state.highestBidder) {
-        const winner = state.players.find((pl) => pl.name === state.highestBidder);
-        winner.cash -= state.currentBid;
-        winner.roster.push({ ...p, paid: state.currentBid });
-        log(`SATILDI! ${p.name}, ${state.currentBid}M€ karşılığında ${winner.name} kadrosuna katıldı.`);
+      if (data.highestBidderKey && data.players[data.highestBidderKey]) {
+        const winner = data.players[data.highestBidderKey];
+        const newCash = winner.cash - data.currentBid;
+        await update(ref(db, `rooms/${currentRoomCode}/players/${data.highestBidderKey}`), {
+          cash: newCash
+        });
+        await push(ref(db, `rooms/${currentRoomCode}/players/${data.highestBidderKey}/roster`), {
+          ...currentP,
+          paid: data.currentBid
+        });
+        await addLog(`SATILDI! ${currentP.name}, ${data.currentBid}M€ ile ${winner.name} kadrosuna katıldı.`);
       } else {
-        log(`${p.name} satılmadı, tur geçildi.`);
+        await addLog(`${currentP.name} satılmadı, sonraki tura geçiliyor.`);
       }
 
-      renderRosters();
-      state.round += 1;
-      setTimeout(nextRound, 1400);
+      const nextRound = data.round + 1;
+      if (nextRound >= data.deck.length) {
+        await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
+        await addLog("Açık artırma tamamlandı! Kadrolar hazır.");
+        return;
+      }
+
+      const nextP = data.deck[nextRound];
+      await update(ref(db, `rooms/${currentRoomCode}`), {
+        round: nextRound,
+        currentBid: nextP.base,
+        highestBidder: "",
+        highestBidderKey: "",
+        roundEndsAt: Date.now() + 15000
+      });
+      await addLog(`Tur ${nextRound + 1}: ${nextP.name} (${nextP.base}M€)`);
     }
 
-    function renderRosters() {
-      $("rostersBox").innerHTML = state.players
-        .map((pl) => `
-          <div class="roster-card">
-            <div class="roster-header">
-              <span>${pl.name}</span>
-              <span style="color: var(--accent);">${pl.cash}M€</span>
-            </div>
-            <div class="muted">Oyuncu: ${pl.roster.length}</div>
-            <div class="pill-list">
-              ${pl.roster.map((r) => `<span class="pill">${r.name} (${r.ovr}) • ${r.paid}M€</span>`).join("") || '<span class="muted">Henüz oyuncu yok</span>'}
-            </div>
-          </div>
-        `)
-        .join("");
-    }
-
-    $("createRoomBtn").addEventListener("click", () => enterRoom(true));
-    $("joinRoomBtn").addEventListener("click", () => enterRoom(false));
+    $("createRoomBtn").addEventListener("click", createRoom);
+    $("joinRoomBtn").addEventListener("click", joinRoom);
     $("leaveBtn").addEventListener("click", () => {
-      clearInterval(state.interval);
+      if (unsubRoom) unsubRoom();
+      if (timerInterval) clearInterval(timerInterval);
       showScreen("loginScreen");
     });
-    $("addBotBtn").addEventListener("click", addBot);
     $("startAuctionBtn").addEventListener("click", startAuction);
+    $("nextRoundBtn").addEventListener("click", finishRound);
 
     document.querySelectorAll(".bid-quick").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const inc = Number(btn.dataset.inc);
-        const nextAmount = state.highestBidder ? state.currentBid + inc : state.currentBid;
-        placeBid(state.me, nextAmount);
-      });
-    });
-
-    $("passBtn").addEventListener("click", () => {
-      log(`${state.me} bu oyuncuyu pas geçti.`);
+      btn.addEventListener("click", () => placeBid(Number(btn.dataset.inc)));
     });
   </script>
 </body>
