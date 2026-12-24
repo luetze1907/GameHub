@@ -134,7 +134,6 @@
     .slot-name { font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .slot-ovr { color: var(--gold); font-weight: 800; font-size: 0.66rem; }
 
-    /* FM Tarzı 2D Mini Saha */
     .fm-pitch-wrap { background: #0a361b; border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 12px; padding: 8px; text-align: center; }
     .fm-squad-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; max-height: 320px; overflow-y: auto; font-size: 0.78rem; }
     .fm-squad-item { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -163,7 +162,6 @@
     </div>
   </header>
 
-  <!-- 1. GİRİŞ EKRANI -->
   <section id="landingScreen" class="hero">
     <div class="hero-title">GAMEHUB</div>
     <div class="hero-sub">GameHub by Luetze</div>
@@ -171,7 +169,6 @@
   </section>
 
   <main class="container">
-    <!-- 2. OYUN MERKEZİ -->
     <section id="hubScreen" class="card hidden">
       <span class="badge">OYUN MERKEZİ</span>
       <h2 style="margin-top: 8px; font-size: 1.45rem;">Oyun Modunu Seç</h2>
@@ -180,7 +177,7 @@
           <div>
             <span class="badge">AKTİF</span>
             <h3 style="margin-top: 8px; font-size: 1.15rem;">Açık Artırma & FM Mini Sim</h3>
-            <p class="muted" style="margin-top: 4px;">Ayarlanabilir havuz (60/120/180/240), draft süresi, turnuva modu ve oklu 2D pozisyon simülasyonu.</p>
+            <p class="muted" style="margin-top: 4px;">Güncel / Efsane / Karışık havuz seçimi, ayarlanabilir kurallar ve oklu 2D pozisyon simülasyonu.</p>
           </div>
           <button id="openAuctionLoginBtn">Moda Gir ▸</button>
         </div>
@@ -195,7 +192,6 @@
       </div>
     </section>
 
-    <!-- 3. ODA KUR / KATIL -->
     <section id="loginScreen" class="card hidden">
       <div class="row" style="justify-content: space-between;">
         <div><span class="badge">AÇIK ARTIRMA</span><h2 style="margin-top: 6px;">Oda Kur veya Katıl</h2></div>
@@ -210,7 +206,6 @@
       <p id="loginError" class="muted" style="color: var(--danger); margin-top: 8px;"></p>
     </section>
 
-    <!-- 4. LOBİ & ODA SAHİBİ AYARLARI -->
     <section id="lobbyScreen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
         <div>
@@ -221,6 +216,14 @@
       </div>
 
       <div class="settings-grid">
+        <div class="setting-item">
+          <label>Oyuncu Havuzu Tipi</label>
+          <select id="settingPoolMode">
+            <option value="mixed" selected>Karışık (Güncel + Efsane)</option>
+            <option value="current">Güncel Oyuncular</option>
+            <option value="legends">Efsane Oyuncular</option>
+          </select>
+        </div>
         <div class="setting-item">
           <label>Başlangıç Bütçesi</label>
           <select id="settingBudget">
@@ -262,14 +265,13 @@
 
       <div class="row" style="margin-top: 14px;">
         <button id="startAuctionBtn">Açık Artırmayı Başlat</button>
-        <span id="lobbyStatusText" class="muted">Oda sahibi kuralları ayarlayıp başlatabilir.</span>
+        <span id="lobbyStatusText" class="muted">Oda sahibi havuz tipini ve kuralları seçip başlatabilir.</span>
       </div>
 
       <h3 style="margin-top: 14px;">Odadaki Oyuncular</h3>
       <div id="lobbyPlayers" class="pill-list"></div>
     </section>
 
-    <!-- 5. AÇIK ARTIRMA EKRANI -->
     <section id="auctionScreen" class="hidden">
       <div class="grid-2">
         <div>
@@ -277,6 +279,7 @@
             <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
               <div class="row">
                 <span class="badge">TUR <span id="roundNum">1</span> / <span id="totalRounds">-</span></span>
+                <span id="poolModeBadge" class="badge blue">KARIŞIK</span>
                 <span id="lowCostBadge" class="badge gold hidden">DÜŞÜK MALİYETLİ TUR</span>
               </div>
               <div class="row"><span class="muted">SÜRE:</span><span id="timerDisplay" class="timer-num">15</span></div>
@@ -333,7 +336,6 @@
       </div>
     </section>
 
-    <!-- 6. FM TARZI 2D SİMÜLASYON & KADROLAR -->
     <section id="simScreen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
         <div>
@@ -357,13 +359,11 @@
       </div>
 
       <div class="sim-stage">
-        <!-- Sol: Ev Sahibi Kadro -->
         <div class="fm-squad-box">
           <h3 id="homeSquadTitle" style="color: var(--accent);">Ev Sahibi</h3>
           <div id="homeSquadList"></div>
         </div>
 
-        <!-- Orta: FM Tarzı 2D SVG Saha + Oklar -->
         <div class="fm-pitch-wrap">
           <svg id="fmSvg" viewBox="0 0 600 340" style="width: 100%; height: auto; display: block;">
             <rect x="0" y="0" width="600" height="340" fill="#0f4d27" rx="8" />
@@ -387,7 +387,6 @@
           <div id="liveStatsBars" style="margin-top: 8px; padding: 0 6px;"></div>
         </div>
 
-        <!-- Sağ: Deplasman Kadro -->
         <div class="fm-squad-box">
           <h3 id="awaySquadTitle" style="color: var(--accent-2);">Deplasman</h3>
           <div id="awaySquadList"></div>
@@ -432,9 +431,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const BASE_POOL = [
-      { name: "Lionel Messi", positions: ["RW", "CAM", "ST"], club: "Inter Miami", ovr: 94, base: 52, tier: "İkon" },
-      { name: "Cristiano Ronaldo", positions: ["ST", "LW"], club: "Al-Nassr", ovr: 93, base: 50, tier: "İkon" },
+    const CURRENT_PLAYERS = [
       { name: "Kylian Mbappé", positions: ["ST", "LW"], club: "Real Madrid", ovr: 92, base: 46, tier: "Süperstar" },
       { name: "Erling Haaland", positions: ["ST"], club: "Man City", ovr: 92, base: 45, tier: "Süperstar" },
       { name: "Lamine Yamal", positions: ["RW", "CAM"], club: "Barcelona", ovr: 90, base: 40, tier: "Süperstar" },
@@ -492,42 +489,160 @@
       { name: "Umut Nayir", positions: ["ST"], club: "Konyaspor", ovr: 70, base: 3, tier: "Düşük" },
       { name: "Emre Kılınç", positions: ["LW", "RW", "CM"], club: "Samsunspor", ovr: 71, base: 3, tier: "Düşük" },
       { name: "Ozan Tufan", positions: ["CM", "CDM", "RB"], club: "Trabzonspor", ovr: 72, base: 4, tier: "Düşük" },
-      { name: "Altay Bayındır", positions: ["GK"], club: "Man United", ovr: 72, base: 4, tier: "Düşük" }
+      { name: "Altay Bayındır", positions: ["GK"], club: "Man United", ovr: 72, base: 4, tier: "Düşük" },
+      { name: "Ersin Destanoğlu", positions: ["GK"], club: "Beşiktaş", ovr: 70, base: 3, tier: "Düşük" },
+      { name: "Rıdvan Yılmaz", positions: ["LB", "LW"], club: "Rangers", ovr: 73, base: 4, tier: "Düşük" }
     ];
 
-    const EXTRA_REAL_NAMES = [
-      "Dani Carvajal","Aurélien Tchouaméni","Eduardo Camavinga","Rodrygo","Éder Militão","Ferland Mendy","Brahim Díaz","Jules Koundé","Ronald Araújo","Pau Cubarsí",
-      "Alejandro Balde","Frenkie de Jong","Dani Olmo","Robert Lewandowski","Marc-André ter Stegen","Gabriel Magalhães","Ben White","Riccardo Calafiori","Kai Havertz","Luis Díaz",
-      "Dominik Szoboszlai","Ryan Gravenberch","Ibrahima Konaté","Diogo Jota","Darwin Núñez","Joshua Kimmich","Leroy Sané","Kingsley Coman","Dayot Upamecano","Min-jae Kim",
-      "Leon Goretzka","Matthijs de Ligt","Lisandro Martínez","Kobbie Mainoo","Amad Diallo","Alejandro Garnacho","Rasmus Højlund","André Onana","Denzel Dumfries","Federico Dimarco",
-      "Marcus Thuram","Henrikh Mkhitaryan","Yann Sommer","Mike Maignan","Christian Pulisic","Tijjani Reijnders","Fikayo Tomori","Gleison Bremer","Manuel Locatelli","Michele Di Gregorio",
-      "Rodrigo De Paul","Conor Gallagher","Robin Le Normand","Bradley Barcola","Vitinha","João Neves","Nuno Mendes","Granit Xhaka","Alejandro Grimaldo","Jeremie Frimpong",
-      "Jonathan Tah","Victor Boniface","Exequiel Palacios","Emiliano Martínez","Ollie Watkins","Morgan Rogers","Youri Tielemans","Ezri Konsa","Pedro Neto","Nicolas Jackson",
-      "Levi Colwill","Malo Gusto","Robert Sánchez","James Maddison","Dominic Solanke","Micky van de Ven","Pedro Porro","Cristian Romero","Guglielmo Vicario","Bruno Guimarães",
-      "Sandro Tonali","Anthony Gordon","Nick Pope","Kaoru Mitoma","Yankuba Minteh","Bart Verbruggen","Jarrod Bowen","Mohammed Kudus","Edson Álvarez","Lucas Paquetá",
-      "Alphonse Areola","Takefusa Kubo","Martín Zubimendi","Álex Remiro","Oihan Sancet","Unai Simón","Paulo Dybala","Artem Dovbyk","Gianluca Mancini","Lorenzo Pellegrini",
-      "Mile Svilar","Scott McTominay","Stanislav Lobotka","Giovanni Di Lorenzo","Alex Meret","Ademola Lookman","Charles De Ketelaere","Éderson","Marco Carnesecchi","Serhou Guirassy",
-      "Julian Brandt","Nico Schlotterbeck","Gregor Kobel","Xavi Simons","Loïs Openda","Benjamin Šeško","David Raum","Péter Gulácsi","Omar Marmoush","Hugo Ekitike",
-      "Kevin Trapp","Jonathan David","Lucas Chevalier","Pierre-Emile Højbjerg","Gerónimo Rulli","Takumi Minamino","Denis Zakaria","Aleksandr Golovin","Santiago Giménez","Dávid Hancko",
-      "Lutsharel Geertruida","Joey Veerman","Luuk de Jong","Tuncay Şanlı","Volkan Demirel","Gökhan Gönül","Caner Erkin","Emre Belözoğlu","Nihat Kahveci","Burak Yılmaz",
-      "Selçuk İnan","Hamit Altıntop","Nuri Şahin","Atiba Hutchinson","Ricardo Quaresma","Guti Hernández","Diego Lugano","Moussa Sow","Alex de Souza","Ariel Ortega",
-      "Stephen Appiah","Mehmet Aurélio","Gheorghe Hagi","Roberto Carlos","Cafu","Andrés Iniesta","Xavi Hernández","Kaká","Zinedine Zidane","Ronaldinho",
-      "Ronaldo Nazário","Thierry Henry","Paolo Maldini","Lev Yashin","Diego Maradona","Pelé","Cenk Tosun","Rıdvan Yılmaz","Zeki Çelik","Kaan Ayhan",
-      "Ersin Destanoğlu","Yusuf Yazıcı","Enes Ünal","Salih Uçan","Semih Kılıçsoy","Gedson Fernandes","Rafa Silva","Edin Višća","Simon Banza","Okay Yokuşlu"
+    const LEGEND_PLAYERS = [
+      // Süper İkonlar & Dünya Efsaneleri
+      { name: "Lionel Messi", positions: ["RW", "CAM", "ST"], club: "İkon", ovr: 95, base: 54, tier: "İkon" },
+      { name: "Cristiano Ronaldo", positions: ["ST", "LW"], club: "İkon", ovr: 94, base: 52, tier: "İkon" },
+      { name: "Diego Maradona", positions: ["CAM", "RW"], club: "İkon", ovr: 95, base: 55, tier: "İkon" },
+      { name: "Pelé", positions: ["ST", "CAM"], club: "İkon", ovr: 95, base: 55, tier: "İkon" },
+      { name: "Johan Cruyff", positions: ["CAM", "ST", "LW"], club: "İkon", ovr: 94, base: 52, tier: "İkon" },
+      { name: "Zinedine Zidane", positions: ["CAM", "CM"], club: "İkon", ovr: 93, base: 48, tier: "İkon" },
+      { name: "Ronaldinho", positions: ["LW", "CAM"], club: "İkon", ovr: 93, base: 48, tier: "İkon" },
+      { name: "Ronaldo Nazário", positions: ["ST"], club: "İkon", ovr: 94, base: 52, tier: "İkon" },
+      { name: "Franz Beckenbauer", positions: ["CB", "CDM"], club: "İkon", ovr: 93, base: 48, tier: "İkon" },
+      { name: "Paolo Maldini", positions: ["CB", "LB"], club: "İkon", ovr: 92, base: 45, tier: "İkon" },
+      { name: "Lev Yashin", positions: ["GK"], club: "İkon", ovr: 92, base: 42, tier: "İkon" },
+      { name: "Thierry Henry", positions: ["ST", "LW"], club: "İkon", ovr: 92, base: 46, tier: "İkon" },
+      { name: "Marco van Basten", positions: ["ST"], club: "İkon", ovr: 92, base: 45, tier: "İkon" },
+      { name: "Michel Platini", positions: ["CAM", "CM"], club: "İkon", ovr: 92, base: 44, tier: "İkon" },
+      { name: "Roberto Carlos", positions: ["LB", "LM"], club: "İkon", ovr: 91, base: 40, tier: "İkon" },
+      { name: "Cafu", positions: ["RB", "RM"], club: "İkon", ovr: 90, base: 36, tier: "İkon" },
+      { name: "Andrés Iniesta", positions: ["CM", "CAM"], club: "İkon", ovr: 91, base: 40, tier: "İkon" },
+      { name: "Xavi Hernández", positions: ["CM", "CDM"], club: "İkon", ovr: 90, base: 38, tier: "İkon" },
+      { name: "Kaká", positions: ["CAM", "CM"], club: "İkon", ovr: 90, base: 36, tier: "İkon" },
+      { name: "Gianluigi Buffon", positions: ["GK"], club: "İkon", ovr: 91, base: 38, tier: "İkon" },
+      { name: "Andrea Pirlo", positions: ["CDM", "CM"], club: "Efsane", ovr: 90, base: 36, tier: "İkon" },
+      { name: "Lothar Matthäus", positions: ["CM", "CDM", "CB"], club: "Efsane", ovr: 91, base: 39, tier: "İkon" },
+      { name: "Franco Baresi", positions: ["CB"], club: "Efsane", ovr: 91, base: 38, tier: "İkon" },
+      { name: "Ruud Gullit", positions: ["CAM", "CM", "ST"], club: "Efsane", ovr: 91, base: 40, tier: "İkon" },
+      { name: "Eusébio", positions: ["ST", "CAM"], club: "Efsane", ovr: 91, base: 39, tier: "İkon" },
+      { name: "Gerd Müller", positions: ["ST"], club: "Efsane", ovr: 91, base: 39, tier: "İkon" },
+      { name: "Zico", positions: ["CAM", "CM"], club: "Efsane", ovr: 90, base: 36, tier: "İkon" },
+      { name: "Romário", positions: ["ST"], club: "Efsane", ovr: 90, base: 36, tier: "İkon" },
+      { name: "Rivaldo", positions: ["CAM", "LW", "ST"], club: "Efsane", ovr: 90, base: 35, tier: "İkon" },
+      { name: "Roberto Baggio", positions: ["CAM", "ST"], club: "Efsane", ovr: 90, base: 36, tier: "İkon" },
+
+      // Fenerbahçe & Türk Futbolu Efsaneleri
+      { name: "Alex de Souza", positions: ["CAM", "CM"], club: "Fenerbahçe Efsanesi", ovr: 90, base: 38, tier: "İkon" },
+      { name: "Lefter Küçükandonyadis", positions: ["ST", "CAM", "LW"], club: "Fenerbahçe Efsanesi", ovr: 89, base: 34, tier: "İkon" },
+      { name: "Gheorghe Hagi", positions: ["CAM", "CM"], club: "Galatasaray Efsanesi", ovr: 90, base: 36, tier: "İkon" },
+      { name: "Metin Oktay", positions: ["ST"], club: "Galatasaray Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
+      { name: "Rıdvan Dilmen", positions: ["CAM", "RW"], club: "Fenerbahçe Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
+      { name: "Can Bartu", positions: ["CAM", "RW"], club: "Fenerbahçe Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
+      { name: "Sergen Yalçın", positions: ["CAM", "CM"], club: "Beşiktaş Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
+      { name: "Rüştü Reçber", positions: ["GK"], club: "Türk Efsane", ovr: 85, base: 22, tier: "Efsane" },
+      { name: "Hakan Şükür", positions: ["ST"], club: "Türk Efsane", ovr: 85, base: 22, tier: "Efsane" },
+      { name: "Emre Belözoğlu", positions: ["CM", "CDM"], club: "Türk Efsane", ovr: 84, base: 19, tier: "Efsane" },
+      { name: "Nihat Kahveci", positions: ["ST", "RW"], club: "Türk Efsane", ovr: 83, base: 17, tier: "Efsane" },
+      { name: "Tuncay Şanlı", positions: ["LW", "ST", "CAM"], club: "Fenerbahçe Efsanesi", ovr: 83, base: 17, tier: "Efsane" },
+      { name: "Volkan Demirel", positions: ["GK"], club: "Fenerbahçe Efsanesi", ovr: 82, base: 15, tier: "Efsane" },
+      { name: "Gökhan Gönül", positions: ["RB"], club: "Fenerbahçe Efsanesi", ovr: 81, base: 14, tier: "Efsane" },
+      { name: "Diego Lugano", positions: ["CB"], club: "Fenerbahçe Efsanesi", ovr: 82, base: 15, tier: "Efsane" },
+      { name: "Stephen Appiah", positions: ["CM", "CDM"], club: "Fenerbahçe Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
+      { name: "Mehmet Aurélio", positions: ["CDM", "CM"], club: "Fenerbahçe Efsanesi", ovr: 85, base: 22, tier: "Efsane" },
+      { name: "Ariel Ortega", positions: ["CAM", "RW"], club: "Fenerbahçe Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
+      { name: "Moussa Sow", positions: ["ST", "LW"], club: "Fenerbahçe Efsanesi", ovr: 80, base: 12, tier: "Efsane" },
+      { name: "Pierre van Hooijdonk", positions: ["ST"], club: "Fenerbahçe Efsanesi", ovr: 83, base: 17, tier: "Efsane" },
+      { name: "Nicolas Anelka", positions: ["ST", "RW"], club: "Fenerbahçe Efsanesi", ovr: 84, base: 19, tier: "Efsane" },
+      { name: "Bülent Korkmaz", positions: ["CB"], club: "Galatasaray Efsanesi", ovr: 81, base: 14, tier: "Efsane" },
+      { name: "Tugay Kerimoğlu", positions: ["CDM", "CM"], club: "Türk Efsane", ovr: 82, base: 15, tier: "Efsane" },
+      { name: "Yıldıray Baştürk", positions: ["CAM", "CM"], club: "Türk Efsane", ovr: 82, base: 15, tier: "Efsane" },
+      { name: "İlhan Mansız", positions: ["ST", "RW"], club: "Beşiktaş Efsanesi", ovr: 79, base: 11, tier: "Efsane" },
+      { name: "Ricardo Quaresma", positions: ["RW", "LW"], club: "Beşiktaş Efsanesi", ovr: 82, base: 15, tier: "Efsane" },
+      { name: "Guti Hernández", positions: ["CAM", "CM"], club: "Beşiktaş Efsanesi", ovr: 83, base: 16, tier: "Efsane" },
+      { name: "Atiba Hutchinson", positions: ["CDM", "CM"], club: "Beşiktaş Efsanesi", ovr: 79, base: 11, tier: "Efsane" },
+      { name: "Burak Yılmaz", positions: ["ST"], club: "Türk Efsane", ovr: 80, base: 12, tier: "Efsane" },
+      { name: "Selçuk İnan", positions: ["CM", "CDM"], club: "Türk Efsane", ovr: 79, base: 11, tier: "Efsane" },
+
+      // Modern & 2000'ler Dünya Efsaneleri
+      { name: "Steven Gerrard", positions: ["CM", "CDM", "CAM"], club: "Liverpool Efsanesi", ovr: 89, base: 33, tier: "Efsane" },
+      { name: "Frank Lampard", positions: ["CM", "CAM"], club: "Chelsea Efsanesi", ovr: 89, base: 33, tier: "Efsane" },
+      { name: "Paul Scholes", positions: ["CM", "CDM"], club: "Man Utd Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
+      { name: "David Beckham", positions: ["RM", "RW", "CM"], club: "Efsane", ovr: 87, base: 27, tier: "Efsane" },
+      { name: "Patrick Vieira", positions: ["CDM", "CM"], club: "Arsenal Efsanesi", ovr: 89, base: 32, tier: "Efsane" },
+      { name: "Didier Drogba", positions: ["ST"], club: "Chelsea Efsanesi", ovr: 89, base: 33, tier: "Efsane" },
+      { name: "Samuel Eto'o", positions: ["ST", "RW"], club: "Efsane", ovr: 89, base: 32, tier: "Efsane" },
+      { name: "Andriy Shevchenko", positions: ["ST"], club: "Milan Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
+      { name: "Gabriel Batistuta", positions: ["ST"], club: "Efsane", ovr: 88, base: 30, tier: "Efsane" },
+      { name: "Wayne Rooney", positions: ["ST", "CAM", "LW"], club: "Man Utd Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
+      { name: "Alessandro Del Piero", positions: ["CAM", "ST", "LW"], club: "Juventus Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
+      { name: "Francesco Totti", positions: ["CAM", "ST"], club: "Roma Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
+      { name: "Raúl González", positions: ["ST", "CAM"], club: "Real Madrid Efsanesi", ovr: 88, base: 29, tier: "Efsane" },
+      { name: "Iker Casillas", positions: ["GK"], club: "Real Madrid Efsanesi", ovr: 89, base: 30, tier: "Efsane" },
+      { name: "Oliver Kahn", positions: ["GK"], club: "Bayern Efsanesi", ovr: 89, base: 30, tier: "Efsane" },
+      { name: "Peter Schmeichel", positions: ["GK"], club: "Man Utd Efsanesi", ovr: 88, base: 28, tier: "Efsane" },
+      { name: "Edwin van der Sar", positions: ["GK"], club: "Efsane", ovr: 87, base: 25, tier: "Efsane" },
+      { name: "Carles Puyol", positions: ["CB", "RB"], club: "Barcelona Efsanesi", ovr: 88, base: 28, tier: "Efsane" },
+      { name: "Fabio Cannavaro", positions: ["CB"], club: "Efsane", ovr: 89, base: 31, tier: "Efsane" },
+      { name: "Alessandro Nesta", positions: ["CB"], club: "Milan Efsanesi", ovr: 89, base: 31, tier: "Efsane" },
+      { name: "Sergio Ramos", positions: ["CB", "RB"], club: "Real Madrid Efsanesi", ovr: 89, base: 31, tier: "Efsane" },
+      { name: "Rio Ferdinand", positions: ["CB"], club: "Man Utd Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
+      { name: "John Terry", positions: ["CB"], club: "Chelsea Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
+      { name: "Nemanja Vidić", positions: ["CB"], club: "Man Utd Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
+      { name: "Philipp Lahm", positions: ["RB", "LB", "CDM"], club: "Bayern Efsanesi", ovr: 88, base: 28, tier: "Efsane" },
+      { name: "Javier Zanetti", positions: ["RB", "CDM", "LB"], club: "Inter Efsanesi", ovr: 88, base: 28, tier: "Efsane" },
+      { name: "Ashley Cole", positions: ["LB"], club: "Chelsea Efsanesi", ovr: 86, base: 23, tier: "Efsane" },
+      { name: "Marcelo", positions: ["LB", "LM"], club: "Real Madrid Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
+      { name: "Dani Alves", positions: ["RB", "RM"], club: "Barcelona Efsanesi", ovr: 87, base: 25, tier: "Efsane" },
+      { name: "Clarence Seedorf", positions: ["CM", "CAM", "CDM"], club: "Efsane", ovr: 87, base: 26, tier: "Efsane" },
+      { name: "Claude Makélélé", positions: ["CDM"], club: "Efsane", ovr: 86, base: 23, tier: "Efsane" },
+      { name: "Gennaro Gattuso", positions: ["CDM", "CM"], club: "Milan Efsanesi", ovr: 85, base: 21, tier: "Efsane" },
+      { name: "Yaya Touré", positions: ["CM", "CDM", "CAM"], club: "Man City Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
+      { name: "Wesley Sneijder", positions: ["CAM", "CM"], club: "Efsane", ovr: 86, base: 24, tier: "Efsane" },
+      { name: "Arjen Robben", positions: ["RW", "RM"], club: "Bayern Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
+      { name: "Franck Ribéry", positions: ["LW", "LM"], club: "Bayern Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
+      { name: "Zlatan Ibrahimović", positions: ["ST"], club: "Efsane", ovr: 89, base: 33, tier: "Efsane" },
+      { name: "Luis Suárez", positions: ["ST"], club: "Efsane", ovr: 88, base: 30, tier: "Efsane" },
+      { name: "Karim Benzema", positions: ["ST", "CAM"], club: "Real Madrid Efsanesi", ovr: 88, base: 29, tier: "Efsane" },
+      { name: "Sergio Agüero", positions: ["ST"], club: "Man City Efsanesi", ovr: 87, base: 27, tier: "Efsane" },
+
+      // Düşük Maliyetli / Fırsat Efsaneleri (Bütçe dengeleyici turlar için)
+      { name: "Caner Erkin", positions: ["LB", "LW"], club: "Türk Efsane", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Nuri Şahin", positions: ["CM", "CDM"], club: "Türk Efsane", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Mehmet Topal", positions: ["CDM", "CB"], club: "Türk Efsane", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Hamit Altıntop", positions: ["CM", "RB", "RM"], club: "Türk Efsane", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Semih Şentürk", positions: ["ST"], club: "Fenerbahçe Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Sabri Sarıoğlu", positions: ["RB", "RM"], club: "Galatasaray Efsanesi", ovr: 70, base: 2, tier: "Geyik" },
+      { name: "Hasan Şaş", positions: ["RW", "LW", "CAM"], club: "Galatasaray Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Ümit Davala", positions: ["RB", "CM", "RM"], club: "Galatasaray Efsanesi", ovr: 73, base: 3, tier: "Düşük" },
+      { name: "Ergün Penbe", positions: ["LB", "LM"], club: "Galatasaray Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Arif Erdem", positions: ["ST", "RW"], club: "Galatasaray Efsanesi", ovr: 73, base: 3, tier: "Düşük" },
+      { name: "Fatih Tekke", positions: ["ST"], club: "Trabzonspor Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Gökdeniz Karadeniz", positions: ["CAM", "LW", "RW"], club: "Trabzonspor Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
+      { name: "Muzzy İzzet", positions: ["CM", "RW"], club: "Türk Efsane", ovr: 73, base: 3, tier: "Düşük" },
+      { name: "Alpay Özalan", positions: ["CB"], club: "Türk Efsane", ovr: 73, base: 3, tier: "Düşük" },
+      { name: "Ümit Özat", positions: ["LB", "CB", "CDM"], club: "Fenerbahçe Efsanesi", ovr: 72, base: 3, tier: "Düşük" },
+      { name: "Tümer Metin", positions: ["CAM", "CM"], club: "Türk Efsane", ovr: 73, base: 3, tier: "Düşük" },
+      { name: "Serhat Akın", positions: ["ST", "RW"], club: "Fenerbahçe Efsanesi", ovr: 72, base: 3, tier: "Düşük" },
+      { name: "Yusuf Şimşek", positions: ["CAM", "CM"], club: "Türk Efsane", ovr: 72, base: 2, tier: "Düşük" },
+      { name: "İbrahim Üzülmez", positions: ["LB"], club: "Beşiktaş Efsanesi", ovr: 71, base: 2, tier: "Düşük" },
+      { name: "Kazım Kazım", positions: ["RW", "ST"], club: "Süper Lig Efsanesi", ovr: 68, base: 1, tier: "Geyik" }
     ];
 
-    const POS_LIST = [["ST"],["LW","RW"],["RW","ST"],["CAM","CM"],["CM","CDM"],["CDM","CM"],["LB","CB"],["RB","CB"],["CB"],["GK"]];
-
-    function getFull240Pool() {
-      const list = [...BASE_POOL];
-      EXTRA_REAL_NAMES.forEach((name, idx) => {
-        if (list.length >= 240 || list.some((x) => x.name === name)) return;
-        const pos = POS_LIST[idx % POS_LIST.length];
-        const ovr = idx % 8 === 0 ? 85 : (idx % 5 === 0 ? 81 : (idx % 4 === 0 ? 74 : 78));
-        const base = ovr >= 84 ? 22 : (ovr >= 80 ? 13 : (ovr <= 74 ? 4 : 9));
-        const tier = ovr >= 84 ? "Yıldız" : (ovr <= 74 ? "Düşük" : "Orta");
-        list.push({ name, positions: pos, club: "Avrupa / Efsane", ovr, base, tier });
-      });
+    function expandPool(sourceList, targetCount) {
+      const list = [...sourceList];
+      const posCycles = [["ST","LW"],["RW","CAM"],["CM","CDM"],["CB","LB"],["RB","CB"],["GK"]];
+      let i = 0;
+      while (list.length < targetCount) {
+        const baseItem = sourceList[i % sourceList.length];
+        const variantNum = Math.floor(i / sourceList.length) + 2;
+        const ovrAdj = Math.max(66, Math.min(92, baseItem.ovr - ((variantNum - 1) * 3)));
+        const priceAdj = ovrAdj <= 73 ? 3 : Math.max(4, Math.round(baseItem.base * 0.75));
+        list.push({
+          ...baseItem,
+          name: `${baseItem.name} (${variantNum})`,
+          positions: posCycles[i % posCycles.length],
+          ovr: ovrAdj,
+          base: priceAdj,
+          tier: priceAdj <= 4 ? "Düşük" : baseItem.tier
+        });
+        i++;
+      }
       return list;
     }
 
@@ -547,10 +662,15 @@
       return a;
     }
 
-    function buildDeck(targetSize) {
-      const pool = getFull240Pool();
-      const high = shuffle(pool.filter((p) => p.base > 4));
-      const low = shuffle(pool.filter((p) => p.base <= 4));
+    function buildDeck(poolMode, targetSize) {
+      let baseSource;
+      if (poolMode === "current") baseSource = CURRENT_PLAYERS;
+      else if (poolMode === "legends") baseSource = LEGEND_PLAYERS;
+      else baseSource = [...CURRENT_PLAYERS, ...LEGEND_PLAYERS];
+
+      const full = expandPool(baseSource, Math.max(targetSize, 240));
+      const high = shuffle(full.filter((p) => p.base > 4));
+      const low = shuffle(full.filter((p) => p.base <= 4));
       const deck = [];
       let li = 0, hi = 0;
       while (deck.length < targetSize && (hi < high.length || li < low.length)) {
@@ -575,6 +695,12 @@
     let me = "", currentRoomCode = "", isHost = false, unsubRoom = null, timerInterval = null, liveInterval = null, roomCache = null;
     let viewingPlayerKey = "", selectedRosterIdx = null, lastBidSignature = "", simSpeed = 1;
 
+    function poolModeLabel(mode) {
+      if (mode === "current") return "GÜNCEL OYUNCULAR";
+      if (mode === "legends") return "EFSANE OYUNCULAR";
+      return "KARIŞIK HAVUZ";
+    }
+
     function showToast(msg, isGoal = false) {
       const el = $("toastBanner");
       el.textContent = msg;
@@ -596,11 +722,12 @@
 
     async function syncSettings() {
       if (!isHost || !currentRoomCode) return;
+      const poolMode = $("settingPoolMode").value;
       const budget = Number($("settingBudget").value);
       const poolSize = Number($("settingPoolSize").value);
       const duration = Number($("settingDuration").value);
       const format = $("settingFormat").value;
-      await update(ref(db, `rooms/${currentRoomCode}/settings`), { budget, poolSize, duration, format });
+      await update(ref(db, `rooms/${currentRoomCode}/settings`), { poolMode, budget, poolSize, duration, format });
     }
 
     async function createRoom() {
@@ -610,10 +737,10 @@
       const code = $("roomCodeInput").value.trim().toUpperCase() || String(Math.floor(1000 + Math.random() * 9000));
       me = nick; viewingPlayerKey = myKey; currentRoomCode = code; isHost = true;
 
-      const settings = { budget: 150, poolSize: 120, duration: 15, format: "both" };
+      const settings = { poolMode: "mixed", budget: 150, poolSize: 120, duration: 15, format: "both" };
       await set(ref(db, `rooms/${code}`), {
         code, host: myKey, status: "lobby", round: 0, settings,
-        deck: buildDeck(settings.poolSize),
+        deck: buildDeck(settings.poolMode, settings.poolSize),
         currentBid: 0, highestBidder: "", highestBidderKey: "", roundEndsAt: 0,
         players: { [myKey]: { name: nick, cash: settings.budget, roster: {}, formation: "433", lineup: {} } },
         logs: {}, simulation: null
@@ -659,12 +786,14 @@
         $("onlineCount").textContent = Object.keys(playersObj).length || 1;
         $("lobbyRoomCode").textContent = data.code;
 
-        const st = data.settings || { budget: 150, poolSize: 120, duration: 15, format: "both" };
+        const st = data.settings || { poolMode: "mixed", budget: 150, poolSize: 120, duration: 15, format: "both" };
+        $("settingPoolMode").value = st.poolMode || "mixed";
         $("settingBudget").value = st.budget;
         $("settingPoolSize").value = st.poolSize;
         $("settingDuration").value = st.duration;
         $("settingFormat").value = st.format;
-        ["settingBudget", "settingPoolSize", "settingDuration", "settingFormat"].forEach((id) => $(id).disabled = !isHost);
+        ["settingPoolMode", "settingBudget", "settingPoolSize", "settingDuration", "settingFormat"].forEach((id) => $(id).disabled = !isHost);
+        $("poolModeBadge").textContent = poolModeLabel(st.poolMode || "mixed");
 
         $("lobbyPlayers").innerHTML = Object.entries(playersObj)
           .map(([k, p]) => `<span class="pill">${p.name}${k === myKey ? " (Sen)" : ""}${k === data.host ? " 👑" : ""} (${p.cash}M€)</span>`).join("");
@@ -766,20 +895,17 @@
 
     async function startAuction() {
       if (!currentRoomCode || !roomCache) return;
-      const st = roomCache.settings || { budget: 150, poolSize: 120, duration: 15 };
-      const freshDeck = buildDeck(st.poolSize);
+      const st = roomCache.settings || { poolMode: "mixed", budget: 150, poolSize: 120, duration: 15 };
+      const freshDeck = buildDeck(st.poolMode || "mixed", st.poolSize);
       const firstPlayer = freshDeck[0];
-      // Tüm oyuncuların bütçesini ayardaki bütçeye eşitle
       const updates = {
         status: "auction", round: 0, deck: freshDeck,
         currentBid: firstPlayer.base, highestBidder: "", highestBidderKey: "",
         roundEndsAt: Date.now() + (st.duration * 1000)
       };
-      Object.keys(roomCache.players || {}).forEach((k) => {
-        updates[`players/${k}/cash`] = st.budget;
-      });
+      Object.keys(roomCache.players || {}).forEach((k) => { updates[`players/${k}/cash`] = st.budget; });
       await update(ref(db, `rooms/${currentRoomCode}`), updates);
-      await addLog(`Açık artırma başladı! (${st.poolSize} oyuncu • ${st.duration} sn)`);
+      await addLog(`Açık artırma başladı! (${poolModeLabel(st.poolMode)} • ${st.poolSize} oyuncu • ${st.duration} sn)`);
     }
 
     async function placeBid(inc) {
@@ -962,7 +1088,7 @@
     $("simulateBtn").addEventListener("click", runSimulation);
     $("replayLiveBtn").addEventListener("click", () => roomCache?.simulation?.featuredMatch && playLiveFM(roomCache.simulation.featuredMatch));
     $("backToAuctionBtn").addEventListener("click", async () => { if (isHost) await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" }); else showScreen("auctionScreen"); });
-    ["settingBudget", "settingPoolSize", "settingDuration", "settingFormat"].forEach((id) => $(id).addEventListener("change", syncSettings));
+    ["settingPoolMode", "settingBudget", "settingPoolSize", "settingDuration", "settingFormat"].forEach((id) => $(id).addEventListener("change", syncSettings));
     $("formationSelect").addEventListener("change", async (e) => { if (viewingPlayerKey === myKey && currentRoomCode) await update(ref(db, `rooms/${currentRoomCode}/players/${myKey}`), { formation: e.target.value, lineup: {} }); });
     document.querySelectorAll(".bid-quick").forEach((btn) => btn.addEventListener("click", () => placeBid(Number(btn.dataset.inc))));
     document.querySelectorAll(".speed-btn").forEach((btn) => {
