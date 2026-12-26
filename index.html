@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg: #071310;
-      --bg-2: #0a1b17;
       --panel: #0e1e1a;
       --panel-2: #132822;
       --border: #1e3f35;
@@ -19,7 +18,6 @@
       --gold: #f59e0b;
       --danger: #ef4444;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body {
       background:
@@ -31,102 +29,88 @@
       color: var(--text);
       min-height: 100vh;
     }
-
     .hidden { display: none !important; }
 
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 28px;
-      border-bottom: 1px solid rgba(34, 229, 139, 0.14);
-      background: rgba(7, 19, 16, 0.88);
-      backdrop-filter: blur(8px);
-      position: sticky; top: 0; z-index: 40;
+      padding: 14px 26px; border-bottom: 1px solid rgba(34, 229, 139, 0.14);
+      background: rgba(7, 19, 16, 0.88); backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 50;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.5px; font-size: 1.05rem; cursor: pointer; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); display: inline-block; }
-    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
-    .online-pill { color: var(--accent); background: rgba(34, 229, 139, 0.1); border: 1px solid rgba(34, 229, 139, 0.28); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.5px; cursor: pointer; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 14px; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .online-pill { color: var(--accent); background: rgba(34, 229, 139, 0.1); border: 1px solid rgba(34, 229, 139, 0.28); padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; }
 
     .hero { min-height: calc(100vh - 60px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-    .hero-title { font-size: clamp(3rem, 8vw, 5.4rem); font-weight: 900; letter-spacing: -1.5px; color: #e9fff5; text-shadow: 0 0 36px rgba(34, 229, 139, 0.45), 0 0 12px rgba(34, 229, 139, 0.35); line-height: 1; }
+    .hero-title { font-size: clamp(3rem, 8vw, 5.4rem); font-weight: 900; letter-spacing: -1.5px; color: #e9fff5; text-shadow: 0 0 36px rgba(34, 229, 139, 0.45); line-height: 1; }
     .hero-sub { margin-top: 10px; font-size: 1.25rem; font-weight: 600; color: #c8f0df; }
     .hero-play-btn {
-      margin-top: 30px; padding: 15px 44px; font-size: 1.1rem; font-weight: 900; letter-spacing: 1px;
-      border-radius: 12px; border: none; color: var(--accent-dark);
-      background: linear-gradient(135deg, #2ef298, #14c975);
-      box-shadow: 0 0 28px rgba(34, 229, 139, 0.42);
-      cursor: pointer; transition: transform 0.12s ease;
+      margin-top: 30px; padding: 15px 44px; font-size: 1.1rem; font-weight: 900; border-radius: 12px; border: none;
+      color: var(--accent-dark); background: linear-gradient(135deg, #2ef298, #14c975);
+      box-shadow: 0 0 28px rgba(34, 229, 139, 0.42); cursor: pointer;
     }
-    .hero-play-btn:hover { transform: translateY(-2px); }
 
-    .container { max-width: 1380px; margin: 0 auto; padding: 18px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 18px; }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     h2 { font-size: 1.15rem; margin-bottom: 8px; }
     h3 { font-size: 0.96rem; margin-bottom: 8px; }
-    .muted { color: var(--muted); font-size: 0.86rem; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(34, 229, 139, 0.12); color: var(--accent); border: 1px solid rgba(34, 229, 139, 0.3); }
     .badge.gold { background: rgba(245, 158, 11, 0.14); color: var(--gold); border-color: rgba(245, 158, 11, 0.35); }
     .badge.blue { background: rgba(56, 189, 248, 0.14); color: var(--accent-2); border-color: rgba(56, 189, 248, 0.3); }
+    .badge.red { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-    .sim-stage { display: grid; grid-template-columns: 230px 1fr 230px; gap: 14px; align-items: start; margin-top: 10px; }
-    @media (max-width: 1080px) { .sim-stage { grid-template-columns: 1fr; } }
+    .box-layout { display: grid; grid-template-columns: 1fr 310px; gap: 16px; align-items: start; }
+    .sim-stage { display: grid; grid-template-columns: 220px 1fr 220px; gap: 14px; align-items: start; margin-top: 10px; }
+    @media (max-width: 1080px) { .sim-stage, .box-layout { grid-template-columns: 1fr; } }
     @media (max-width: 980px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     input, select { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 10px; font-size: 0.9rem; outline: none; }
-    input:focus, select:focus { border-color: var(--accent); }
-
-    button { background: var(--accent); color: var(--accent-dark); border: none; padding: 9px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.88rem; }
+    button { background: var(--accent); color: var(--accent-dark); border: none; padding: 9px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.88rem; transition: transform 0.08s ease; }
     button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.97); }
     button.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
     button.gold { background: var(--gold); color: #1f1300; }
     button.danger { background: var(--danger); color: #fff; }
     button.active-speed { background: var(--accent); color: var(--accent-dark); }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
-    .setting-item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
-    .setting-item label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 14px; }
+    .hub-card { background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid rgba(34, 229, 139, 0.35); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 
-    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
-    .hub-card { background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .hub-card.active { border-color: rgba(34, 229, 139, 0.5); box-shadow: 0 0 24px rgba(34, 229, 139, 0.12); }
+    .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-top: 10px; }
+    .setting-item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
+    .setting-item label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
 
     .toast-banner {
       position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
       background: linear-gradient(135deg, #22e58b, #0fa361); color: #031f12;
       font-weight: 900; font-size: 1rem; padding: 11px 24px; border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 22px rgba(34, 229, 139, 0.5);
-      z-index: 100;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 22px rgba(34, 229, 139, 0.5); z-index: 120;
     }
     .toast-banner.goal { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #261400; font-size: 1.15rem; }
 
+    /* Açık Artırma */
     .player-spotlight { background: linear-gradient(135deg, #132c25, #0c1b17); border: 1px solid rgba(34, 229, 139, 0.28); border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .ovr-box { background: var(--panel); border: 1px solid var(--gold); border-radius: 12px; padding: 10px 14px; text-align: center; min-width: 82px; }
     .ovr-num { font-size: 1.9rem; font-weight: 900; color: var(--gold); }
     .timer-num { font-size: 2.1rem; font-weight: 900; color: var(--accent); }
     .timer-low { color: var(--danger); }
-
     .bid-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; }
     .current-price { font-size: 1.8rem; font-weight: 900; color: var(--accent); }
-
     .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .pill { background: #0a1714; border: 1px solid var(--border); padding: 4px 8px; border-radius: 8px; font-size: 0.77rem; cursor: pointer; }
     .pill.selected { border-color: var(--gold); background: rgba(245, 158, 11, 0.16); color: #ffe7b3; }
-
     .log-box { max-height: 165px; overflow-y: auto; background: #081310; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.82rem; display: flex; flex-direction: column; gap: 5px; }
-
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .tab-btn { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: rgba(34, 229, 139, 0.16); color: var(--accent); border-color: var(--accent); }
 
-    .pitch {
-      background: linear-gradient(180deg, #115129 0%, #0d4020 50%, #115129 100%);
-      border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 12px; padding: 12px 8px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 350px;
-    }
+    .pitch { background: linear-gradient(180deg, #115129 0%, #0d4020 50%, #115129 100%); border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 12px; padding: 12px 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 340px; }
     .pitch-row { display: flex; justify-content: space-around; align-items: center; gap: 6px; }
     .slot { background: rgba(7, 19, 16, 0.82); border: 1px dashed rgba(255, 255, 255, 0.35); border-radius: 8px; padding: 5px 6px; text-align: center; min-width: 68px; max-width: 100px; font-size: 0.68rem; cursor: pointer; }
     .slot.filled { border: 1px solid var(--gold); background: rgba(7, 19, 16, 0.94); }
@@ -148,6 +132,34 @@
     .stat-bar { height: 7px; border-radius: 999px; background: #1d3a31; overflow: hidden; display: flex; }
     .stat-bar-home { background: var(--accent); height: 100%; }
     .stat-bar-away { background: var(--accent-2); height: 100%; }
+
+    /* 3 2 1 Oyunu */
+    .club-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; margin-top: 10px; }
+    .club-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 10px 8px; text-align: center; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .club-btn.picked { border-color: var(--accent); background: rgba(34, 229, 139, 0.18); }
+    .countdown-big { font-size: clamp(4rem, 12vw, 7rem); font-weight: 900; color: var(--gold); text-shadow: 0 0 36px rgba(245, 158, 11, 0.65); text-align: center; padding: 20px 0; }
+
+    /* Kapalı Kutular (Efektli) */
+    .mystery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 9px; margin-top: 10px; }
+    .m-box {
+      height: 76px; border-radius: 12px; border: 1px solid var(--border);
+      background: linear-gradient(145deg, #16332b, #0c1f1a);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.2rem; color: var(--accent); cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .m-box:hover { transform: translateY(-3px) scale(1.03); border-color: var(--accent); box-shadow: 0 0 18px rgba(34, 229, 139, 0.35); }
+    .m-box.opened {
+      background: #0a1714; color: var(--text); font-size: 0.66rem; padding: 4px; text-align: center; cursor: default;
+      animation: flipReveal 0.38s ease;
+    }
+    .m-box.opened.gold-card { border-color: var(--gold); box-shadow: 0 0 22px rgba(245, 158, 11, 0.45); background: linear-gradient(145deg, #2b2108, #12100a); }
+    @keyframes flipReveal {
+      0% { transform: rotateY(90deg) scale(0.85); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+    .box-squad-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+    .box-squad-card.turn-active { border-color: var(--gold); box-shadow: 0 0 14px rgba(245, 158, 11, 0.25); }
   </style>
 </head>
 <body>
@@ -156,12 +168,12 @@
   <header class="topbar">
     <div class="brand" id="brandHomeBtn"><span class="brand-dot"></span><span>GAMEHUB</span></div>
     <div class="nav-links">
-      <span class="online-pill">● ÇEVRİMİÇİ: <span id="onlineCount">1</span> OYUNCU</span>
-      <span>AÇIK ARTIRMA</span>
-      <span>DRAFT</span>
+      <span class="online-pill">● <span id="onlineCount">1</span> OYUNCU</span>
+      <span style="cursor:pointer;" id="navHubBtn">OYUNLAR</span>
     </div>
   </header>
 
+  <!-- 1. GİRİŞ -->
   <section id="landingScreen" class="hero">
     <div class="hero-title">GAMEHUB</div>
     <div class="hero-sub">GameHub by Luetze</div>
@@ -169,33 +181,45 @@
   </section>
 
   <main class="container">
+    <!-- 2. OYUN SEÇİM MERKEZİ -->
     <section id="hubScreen" class="card hidden">
       <span class="badge">OYUN MERKEZİ</span>
       <h2 style="margin-top: 8px; font-size: 1.45rem;">Oyun Modunu Seç</h2>
       <div class="hub-grid">
-        <div class="hub-card active">
+        <div class="hub-card">
           <div>
-            <span class="badge">AKTİF</span>
-            <h3 style="margin-top: 8px; font-size: 1.15rem;">Açık Artırma & FM Mini Sim</h3>
-            <p class="muted" style="margin-top: 4px;">Güncel / Efsane / Karışık havuz seçimi, ayarlanabilir kurallar ve oklu 2D pozisyon simülasyonu.</p>
+            <span class="badge">ONLINE • FİREBASE</span>
+            <h3 style="margin-top: 8px; font-size: 1.15rem;">Açık Artırma & FM 2D Sim</h3>
+            <p class="muted" style="margin-top: 4px;">Güncel / Efsane / Karışık havuz, alternatif mevkiler, +5 sn gerilim, 4 diziliş ve oklu 2D maç motoru.</p>
           </div>
           <button id="openAuctionLoginBtn">Moda Gir ▸</button>
         </div>
+
         <div class="hub-card">
-          <div><span class="badge blue">YAKINDA</span><h3 style="margin-top: 8px;">Draft Modu</h3><p class="muted">Sıralı draft ile kadro kurma.</p></div>
-          <button class="secondary" disabled>Yakında</button>
+          <div>
+            <span class="badge blue">AKTİF • HIZLI</span>
+            <h3 style="margin-top: 8px; font-size: 1.15rem;">3 2 1 (Ortak Futbolcu)</h3>
+            <p class="muted" style="margin-top: 4px;">Lig butonları, kulüp seçimi, büyük 3-2-1 geri sayımı, ortak futbolcu yarışı ve bilinmezse en popüler isim.</p>
+          </div>
+          <button id="open321Btn" class="gold">Moda Gir ▸</button>
         </div>
+
         <div class="hub-card">
-          <div><span class="badge gold">YAKINDA</span><h3 style="margin-top: 8px;">Futbol Trivia</h3><p class="muted">Ortak futbolcu ve tahmin yarışması.</p></div>
-          <button class="secondary" disabled>Yakında</button>
+          <div>
+            <span class="badge gold">DISCORD EKRAN PAYLAŞIMI</span>
+            <h3 style="margin-top: 8px; font-size: 1.15rem;">Kapalı Kutular</h3>
+            <p class="muted" style="margin-top: 4px;">60 kutuluk yılan draft (efektli), 2. part soru kutuları, istatistik yarışı, 2 blok hakkı ve 3-2-1 / 4-3-2-1 puanlama.</p>
+          </div>
+          <button id="openBoxesBtn">Moda Gir ▸</button>
         </div>
       </div>
     </section>
 
+    <!-- 3. AÇIK ARTIRMA: ODA KUR / KATIL -->
     <section id="loginScreen" class="card hidden">
       <div class="row" style="justify-content: space-between;">
         <div><span class="badge">AÇIK ARTIRMA</span><h2 style="margin-top: 6px;">Oda Kur veya Katıl</h2></div>
-        <button id="backToHubBtn" class="secondary">← Oyunlar</button>
+        <button class="secondary backHubBtn">← Oyunlar</button>
       </div>
       <div class="row" style="margin-top: 12px;">
         <input id="nickInput" type="text" placeholder="Nickini yaz (örn. Luetze)" maxlength="18" />
@@ -206,72 +230,28 @@
       <p id="loginError" class="muted" style="color: var(--danger); margin-top: 8px;"></p>
     </section>
 
+    <!-- 4. AÇIK ARTIRMA: LOBİ -->
     <section id="lobbyScreen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
-        <div>
-          <span class="badge">ODA KODU: <span id="lobbyRoomCode">-</span></span>
-          <h2 style="margin-top: 6px;">Lobi & Oyun Kuralları</h2>
-        </div>
-        <button id="leaveBtn" class="secondary">Odadan Çık</button>
+        <div><span class="badge">ODA: <span id="lobbyRoomCode">-</span></span><h2 style="margin-top: 6px;">Lobi & Oyun Kuralları</h2></div>
+        <button id="leaveBtn" class="secondary">Çık</button>
       </div>
-
       <div class="settings-grid">
-        <div class="setting-item">
-          <label>Oyuncu Havuzu Tipi</label>
-          <select id="settingPoolMode">
-            <option value="mixed" selected>Karışık (Güncel + Efsane)</option>
-            <option value="current">Güncel Oyuncular</option>
-            <option value="legends">Efsane Oyuncular</option>
-          </select>
-        </div>
-        <div class="setting-item">
-          <label>Başlangıç Bütçesi</label>
-          <select id="settingBudget">
-            <option value="100">100M€</option>
-            <option value="150" selected>150M€</option>
-            <option value="200">200M€</option>
-            <option value="250">250M€</option>
-            <option value="300">300M€</option>
-          </select>
-        </div>
-        <div class="setting-item">
-          <label>Oyuncu Havuzu Boyutu</label>
-          <select id="settingPoolSize">
-            <option value="60">60 Oyuncu (Hızlı)</option>
-            <option value="120" selected>120 Oyuncu (Dengeli)</option>
-            <option value="180">180 Oyuncu (Geniş)</option>
-            <option value="240">240 Oyuncu (Tam Havuz)</option>
-          </select>
-        </div>
-        <div class="setting-item">
-          <label>Draft / Tur Süresi</label>
-          <select id="settingDuration">
-            <option value="10">10 Saniye</option>
-            <option value="15" selected>15 Saniye</option>
-            <option value="20">20 Saniye</option>
-            <option value="30">30 Saniye</option>
-          </select>
-        </div>
-        <div class="setting-item">
-          <label>Turnuva / Simülasyon Modu</label>
-          <select id="settingFormat">
-            <option value="single">Tek Devre Lig</option>
-            <option value="double">Çift Devre Lig</option>
-            <option value="cup">Eleme Kupası</option>
-            <option value="both" selected>Lig + Kupa</option>
-          </select>
-        </div>
+        <div class="setting-item"><label>Oyuncu Havuzu</label><select id="settingPoolMode"><option value="mixed" selected>Karışık</option><option value="current">Güncel</option><option value="legends">Efsane (120 Tekil)</option></select></div>
+        <div class="setting-item"><label>Bütçe</label><select id="settingBudget"><option value="100">100M€</option><option value="150" selected>150M€</option><option value="200">200M€</option><option value="250">250M€</option><option value="300">300M€</option></select></div>
+        <div class="setting-item"><label>Havuz Boyutu</label><select id="settingPoolSize"><option value="60">60</option><option value="120" selected>120</option><option value="180">180</option><option value="240">240</option></select></div>
+        <div class="setting-item"><label>Tur Süresi</label><select id="settingDuration"><option value="10">10 sn</option><option value="15" selected>15 sn</option><option value="20">20 sn</option><option value="30">30 sn</option></select></div>
+        <div class="setting-item"><label>Turnuva Modu</label><select id="settingFormat"><option value="single">Tek Devre Lig</option><option value="double">Çift Devre Lig</option><option value="cup">Eleme Kupası</option><option value="both" selected>Lig + Kupa</option></select></div>
       </div>
-
       <div class="row" style="margin-top: 14px;">
         <button id="startAuctionBtn">Açık Artırmayı Başlat</button>
-        <span id="lobbyStatusText" class="muted">Oda sahibi havuz tipini ve kuralları seçip başlatabilir.</span>
+        <span class="muted">Her 5–6 seçimde 1 düşük maliyetli oyuncu gelir.</span>
       </div>
-
       <h3 style="margin-top: 14px;">Odadaki Oyuncular</h3>
       <div id="lobbyPlayers" class="pill-list"></div>
     </section>
 
+    <!-- 5. AÇIK ARTIRMA: OYUN -->
     <section id="auctionScreen" class="hidden">
       <div class="grid-2">
         <div>
@@ -280,135 +260,197 @@
               <div class="row">
                 <span class="badge">TUR <span id="roundNum">1</span> / <span id="totalRounds">-</span></span>
                 <span id="poolModeBadge" class="badge blue">KARIŞIK</span>
-                <span id="lowCostBadge" class="badge gold hidden">DÜŞÜK MALİYETLİ TUR</span>
+                <span id="lowCostBadge" class="badge gold hidden">DÜŞÜK MALİYET</span>
               </div>
               <div class="row"><span class="muted">SÜRE:</span><span id="timerDisplay" class="timer-num">15</span></div>
             </div>
-
             <div class="player-spotlight">
-              <div>
-                <div class="muted" id="pClubPos">-</div>
-                <h2 id="pName" style="font-size: 1.7rem; margin: 4px 0;">-</h2>
-                <div class="muted">Başlangıç: <strong id="pBasePrice">-</strong> • Katman: <strong id="pTier">-</strong></div>
-              </div>
-              <div class="ovr-box"><div class="muted" style="font-size: 0.7rem;">RATING</div><div id="pOvr" class="ovr-num">-</div></div>
+              <div><div class="muted" id="pClubPos">-</div><h2 id="pName" style="font-size: 1.65rem; margin: 4px 0;">-</h2><div class="muted">Taban: <strong id="pBasePrice">-</strong> • <strong id="pTier">-</strong></div></div>
+              <div class="ovr-box"><div class="muted" style="font-size: 0.7rem;">OVR</div><div id="pOvr" class="ovr-num">-</div></div>
             </div>
-
             <div class="bid-box">
               <div class="row" style="justify-content: space-between;">
                 <div><div class="muted">Güncel Teklif</div><div id="currentBid" class="current-price">0M€</div></div>
-                <div style="text-align: right;"><div class="muted">En Yüksek Teklif</div><div id="highestBidder" style="font-weight: 800; color: var(--gold);">Henüz yok</div></div>
+                <div style="text-align: right;"><div class="muted">En Yüksek</div><div id="highestBidder" style="font-weight: 800; color: var(--gold);">Yok</div></div>
               </div>
               <div class="row" style="margin-top: 12px;">
                 <button class="secondary bid-quick" data-inc="1">+1M€</button>
                 <button class="secondary bid-quick" data-inc="5">+5M€</button>
                 <button class="gold bid-quick" data-inc="10">+10M€</button>
                 <button id="nextRoundBtn" class="danger hidden">Turu Bitir</button>
-                <button id="simulateBtn" class="gold hidden">Turnuvayı / Ligi Başlat</button>
+                <button id="simulateBtn" class="gold hidden">Simülasyonu Başlat</button>
               </div>
-              <p class="muted" style="margin-top: 8px; font-size: 0.76rem;">5 sn altında teklif gelirse kalan süreye +5 sn eklenir.</p>
             </div>
           </div>
-
           <div class="card"><h2>Canlı Akış</h2><div id="logBox" class="log-box"></div></div>
         </div>
-
         <div class="card">
           <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
-            <h2>Saha Dizilişi & Kadrolar</h2>
+            <h2>Diziliş & Kadrolar</h2>
             <div class="row">
-              <select id="formationSelect" style="padding: 6px 10px; font-size: 0.8rem;">
-                <option value="433">4-3-3</option>
-                <option value="4231">4-2-3-1</option>
-                <option value="442">4-4-2</option>
-                <option value="343">3-4-3</option>
-              </select>
+              <select id="formationSelect" style="padding: 6px 10px; font-size: 0.8rem;"><option value="433">4-3-3</option><option value="4231">4-2-3-1</option><option value="442">4-4-2</option><option value="343">3-4-3</option></select>
               <span class="badge" id="viewingBudget">Bütçe: 0M€</span>
             </div>
           </div>
           <div id="playerTabs" class="tabs"></div>
           <div id="pitchBox" class="pitch"></div>
-          <div style="margin-top: 10px;">
-            <div class="muted" style="font-size: 0.76rem; margin-bottom: 4px;">Kendi kadrunda oyuncuya tıklayıp sahadaki mevkisine yerleştir.</div>
-            <div id="viewingRosterList" class="pill-list"></div>
-          </div>
+          <div id="viewingRosterList" class="pill-list" style="margin-top: 10px;"></div>
         </div>
       </div>
     </section>
 
+    <!-- 6. AÇIK ARTIRMA: 2D FM SİMÜLASYON -->
     <section id="simScreen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
-        <div>
-          <span class="badge gold" id="simSummaryBadge">TURNUVA</span>
-          <h2 style="margin-top: 4px;">Canlı 2D Maç Motoru & İstatistikler</h2>
-        </div>
+        <div><span class="badge gold" id="simSummaryBadge">TURNUVA</span><h2>Canlı 2D Maç Motoru</h2></div>
         <div class="row">
-          <span class="muted" style="font-size: 0.8rem;">Hız:</span>
           <button class="secondary speed-btn active-speed" data-speed="1">1x</button>
           <button class="secondary speed-btn" data-speed="2">2x</button>
           <button class="secondary speed-btn" data-speed="4">4x</button>
           <button class="secondary speed-btn" data-speed="8">8x</button>
-          <button id="replayLiveBtn" class="gold">Maçı Tekrar İzle</button>
+          <button id="replayLiveBtn" class="gold">Tekrar İzle</button>
           <button id="backToAuctionBtn" class="secondary">Masaya Dön</button>
         </div>
       </div>
-
-      <div class="row" style="justify-content: center; margin-bottom: 8px; gap: 18px;">
-        <strong id="liveMatchScore" style="font-size: 1.35rem; color: var(--accent);">Maç Hazır</strong>
+      <div class="row" style="justify-content: center; gap: 16px; margin-bottom: 8px;">
+        <strong id="liveMatchScore" style="font-size: 1.3rem; color: var(--accent);">Maç Hazır</strong>
         <span id="liveMinuteBadge" class="badge blue">0'</span>
       </div>
-
       <div class="sim-stage">
-        <div class="fm-squad-box">
-          <h3 id="homeSquadTitle" style="color: var(--accent);">Ev Sahibi</h3>
-          <div id="homeSquadList"></div>
-        </div>
-
+        <div class="fm-squad-box"><h3 id="homeSquadTitle" style="color: var(--accent);">Ev Sahibi</h3><div id="homeSquadList"></div></div>
         <div class="fm-pitch-wrap">
-          <svg id="fmSvg" viewBox="0 0 600 340" style="width: 100%; height: auto; display: block;">
-            <rect x="0" y="0" width="600" height="340" fill="#0f4d27" rx="8" />
-            <rect x="14" y="14" width="572" height="312" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
-            <line x1="300" y1="14" x2="300" y2="326" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
-            <circle cx="300" cy="170" r="46" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
-            <rect x="14" y="95" width="84" height="150" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
-            <rect x="502" y="95" width="84" height="150" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+          <svg viewBox="0 0 600 340" style="width:100%; height:auto; display:block;">
+            <rect x="0" y="0" width="600" height="340" fill="#0f4d27" rx="8"/>
+            <rect x="14" y="14" width="572" height="312" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+            <line x1="300" y1="14" x2="300" y2="326" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+            <circle cx="300" cy="170" r="46" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+            <rect x="14" y="95" width="84" height="150" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+            <rect x="502" y="95" width="84" height="150" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
             <defs>
-              <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L9,3 z" fill="#22e58b" />
-              </marker>
-              <marker id="arrowGold" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L9,3 z" fill="#fbbf24" />
-              </marker>
+              <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#22e58b"/></marker>
+              <marker id="arrowGold" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/></marker>
             </defs>
             <g id="fmArrowLayer"></g>
-            <circle id="fmBall" cx="300" cy="170" r="7" fill="#fff" stroke="#000" stroke-width="1.5" />
+            <circle id="fmBall" cx="300" cy="170" r="7" fill="#fff" stroke="#000" stroke-width="1.5"/>
           </svg>
-          <div id="liveEventText" class="muted" style="margin-top: 8px; font-weight: 700; color: #eafff5;">Pozisyon bekleniyor...</div>
-          <div id="liveStatsBars" style="margin-top: 8px; padding: 0 6px;"></div>
+          <div id="liveEventText" class="muted" style="margin-top:8px; font-weight:700; color:#eafff5;">Pozisyon bekleniyor...</div>
+          <div id="liveStatsBars" style="margin-top:8px;"></div>
         </div>
-
-        <div class="fm-squad-box">
-          <h3 id="awaySquadTitle" style="color: var(--accent-2);">Deplasman</h3>
-          <div id="awaySquadList"></div>
-        </div>
+        <div class="fm-squad-box"><h3 id="awaySquadTitle" style="color: var(--accent-2);">Deplasman</h3><div id="awaySquadList"></div></div>
       </div>
-
-      <div id="liveCommentaryBox" class="log-box" style="margin-top: 12px; max-height: 120px;"></div>
-
-      <table style="margin-top: 14px;">
-        <thead><tr><th>Takım</th><th>Güç</th><th>O</th><th>G</th><th>B</th><th>M</th><th>A</th><th>Y</th><th>AV</th><th>P</th></tr></thead>
-        <tbody id="standingsBody"></tbody>
-      </table>
-
+      <div id="liveCommentaryBox" class="log-box" style="margin-top:10px; max-height:110px;"></div>
+      <table><thead><tr><th>Takım</th><th>Güç</th><th>O</th><th>G</th><th>B</th><th>M</th><th>A</th><th>Y</th><th>AV</th><th>P</th></tr></thead><tbody id="standingsBody"></tbody></table>
       <div class="grid-3">
-        <div class="card" style="margin-bottom: 0;"><h3>Gol Krallığı</h3><table><thead><tr><th>Oyuncu</th><th>Takım</th><th>Gol</th></tr></thead><tbody id="topScorersBody"></tbody></table></div>
-        <div class="card" style="margin-bottom: 0;"><h3>Asist Krallığı</h3><table><thead><tr><th>Oyuncu</th><th>Takım</th><th>Asist</th></tr></thead><tbody id="topAssistsBody"></tbody></table></div>
-        <div class="card" style="margin-bottom: 0;"><h3>Clean Sheet (CS)</h3><table><thead><tr><th>Kaleci / Takım</th><th>CS</th></tr></thead><tbody id="topCsBody"></tbody></table></div>
+        <div class="card" style="margin:0;"><h3>Gol Krallığı</h3><table><thead><tr><th>Oyuncu</th><th>Takım</th><th>Gol</th></tr></thead><tbody id="topScorersBody"></tbody></table></div>
+        <div class="card" style="margin:0;"><h3>Asist Krallığı</h3><table><thead><tr><th>Oyuncu</th><th>Takım</th><th>Asist</th></tr></thead><tbody id="topAssistsBody"></tbody></table></div>
+        <div class="card" style="margin:0;"><h3>Clean Sheet</h3><table><thead><tr><th>Kaleci</th><th>CS</th></tr></thead><tbody id="topCsBody"></tbody></table></div>
+      </div>
+      <div class="card" style="margin-top:14px; margin-bottom:0;"><h3>Oyuncu Puanları (10 Üzerinden)</h3><table><thead><tr><th>Oyuncu</th><th>Takım</th><th>Gol</th><th>Asist</th><th>Puan</th></tr></thead><tbody id="playerRatingsBody"></tbody></table></div>
+    </section>
+
+    <!-- 7. OYUN 2: "3 2 1" ORTAK FUTBOLCU -->
+    <section id="game321Screen" class="card hidden">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <div><span class="badge blue">2. OYUN • 3 2 1</span><h2>Ortak Futbolcu Bulma</h2></div>
+        <button class="secondary backHubBtn">← Oyunlar</button>
       </div>
 
-      <div class="card" style="margin-top: 14px; margin-bottom: 0;">
-        <h3>Maç Sonu Oyuncu Puanlamaları (10 Üzerinden)</h3>
-        <table><thead><tr><th>Oyuncu</th><th>Takım</th><th>Gol</th><th>Asist</th><th>Puan</th></tr></thead><tbody id="playerRatingsBody"></tbody></table>
+      <div id="t321Settings" class="settings-grid">
+        <div class="setting-item"><label>Kazanma Hedefi (Puan)</label><select id="t321Goal"><option value="3">3 Puan</option><option value="5" selected>5 Puan</option><option value="7">7 Puan</option></select></div>
+        <div class="setting-item"><label>Takım Seçme Süresi</label><select id="t321PickTime"><option value="10">10 sn</option><option value="15" selected>15 sn</option><option value="20">20 sn</option></select></div>
+        <div class="setting-item"><label>Oyuncu Bulma Süresi</label><select id="t321GuessTime"><option value="10" selected>10 sn</option><option value="15">15 sn</option><option value="20">20 sn</option></select></div>
+        <div class="setting-item"><label>Lig Havuzu</label><select id="t321LeagueScope"><option value="top5tr" selected>5 Büyük Lig + Süper Lig</option><option value="all">Tüm Ligler</option></select></div>
+      </div>
+
+      <div class="row" style="margin-top: 12px; justify-content: space-between;">
+        <div class="row">
+          <span class="badge">Oyuncu 1: <strong id="t321Score1">0</strong></span>
+          <span class="badge blue">Oyuncu 2: <strong id="t321Score2">0</strong></span>
+        </div>
+        <button id="t321StartRoundBtn" class="gold">Yeni Tur Başlat</button>
+      </div>
+
+      <div id="t321PickArea" style="margin-top: 14px;">
+        <div class="row" style="justify-content: space-between;">
+          <strong id="t321PickPrompt">Takım 1 ve Takım 2 seç (kalan süre: <span id="t321PickTimer">15</span> sn)</strong>
+          <span class="muted">Seçilen: <strong id="t321PickedClubs">Yok</strong></span>
+        </div>
+        <div id="t321LeagueTabs" class="tabs" style="margin-top: 10px;"></div>
+        <div id="t321ClubGrid" class="club-grid"></div>
+      </div>
+
+      <div id="t321CountdownArea" class="hidden">
+        <div class="countdown-big" id="t321BigNum">3</div>
+      </div>
+
+      <div id="t321GuessArea" class="card hidden" style="margin-top: 14px; background: var(--panel-2);">
+        <div class="row" style="justify-content: space-between;">
+          <h3 id="t321MatchupTitle" style="font-size: 1.25rem; color: var(--gold);">- vs -</h3>
+          <span class="badge red">Süre: <span id="t321GuessTimer">10</span> sn</span>
+        </div>
+        <div class="row" style="margin-top: 12px;">
+          <input id="t321GuessInput" type="text" placeholder="Ortak futbolcu adını yaz..." style="flex: 1; min-width: 220px;" />
+          <button id="t321SubmitGuessBtn">Tahmin Et (O1)</button>
+          <button id="t321SubmitGuess2Btn" class="secondary">Tahmin Et (O2)</button>
+          <button id="t321RevealBtn" class="gold">Cevabı Göster</button>
+        </div>
+        <p id="t321ResultMsg" style="margin-top: 10px; font-weight: 800; color: var(--accent);"></p>
+      </div>
+    </section>
+
+    <!-- 8. OYUN 3: "KAPALI KUTULAR" (DISCORD EKRAN PAYLAŞIMI) -->
+    <section id="boxesScreen" class="card hidden">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <div><span class="badge gold">3. OYUN • KAPALI KUTULAR</span><h2>Discord Ekran Paylaşım Modu</h2></div>
+        <button class="secondary backHubBtn">← Oyunlar</button>
+      </div>
+
+      <!-- Kurulum -->
+      <div id="boxesSetupArea">
+        <div class="settings-grid">
+          <div class="setting-item"><label>Havuz Seçimi</label><select id="boxPoolMode"><option value="mixed" selected>Karışık</option><option value="current">Güncel</option><option value="legends">Efsaneler</option></select></div>
+          <div class="setting-item"><label>Oyuncu Sayısı</label><select id="boxPlayerCount"><option value="3">3 Oyuncu (3-2-1 Puan)</option><option value="4" selected>4 Oyuncu (4-3-2-1 Puan)</option></select></div>
+          <div class="setting-item"><label>1. Part Kutu Sayısı</label><select id="boxCountSelect"><option value="60" selected>60 Kutu</option><option value="40">40 Kutu</option></select></div>
+          <div class="setting-item"><label>2. Part Soru Kutusu</label><select id="boxQuestionCount"><option value="16" selected>16 Soru</option><option value="24">24 Soru</option></select></div>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+          <input id="boxP1Name" value="Oyuncu 1" style="width:140px;" />
+          <input id="boxP2Name" value="Oyuncu 2" style="width:140px;" />
+          <input id="boxP3Name" value="Oyuncu 3" style="width:140px;" />
+          <input id="boxP4Name" value="Oyuncu 4" style="width:140px;" />
+          <button id="boxStartBtn" class="gold">Part 1 Başlat (Yılan Draft)</button>
+        </div>
+      </div>
+
+      <!-- Part 1 & Part 2 Sahne -->
+      <div id="boxesGameArea" class="hidden" style="margin-top: 12px;">
+        <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+          <div class="row">
+            <span class="badge" id="boxPhaseBadge">PART 1: YILAN DRAFT</span>
+            <span class="badge gold" id="boxTurnBadge">Sıra: -</span>
+          </div>
+          <div class="row">
+            <button id="boxGoPart2Btn" class="gold">Part 2: Soru Kutularına Geç ▸</button>
+            <button id="boxResetBtn" class="secondary">Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="box-layout">
+          <div>
+            <div id="boxGrid" class="mystery-grid"></div>
+            <div id="boxQuestionPanel" class="card hidden" style="margin-top: 12px; background: var(--panel-2); border-color: var(--gold);">
+              <h3 id="boxCurrentQ" style="color: var(--gold); font-size: 1.15rem;">Soru seç!</h3>
+              <p class="muted" style="margin-top: 4px;">Her oyuncu kendi kadrosundan bir isim söyler. İsterseniz rakibin seçtiği isme <strong>BLOK</strong> atabilirsiniz (herkesin 2 blok hakkı var).</p>
+              <div id="boxAnswerRows" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
+              <div class="row" style="margin-top: 10px;">
+                <button id="boxScoreRoundBtn">Bu Soruyu Puanla</button>
+              </div>
+              <div id="boxRoundResult" class="muted" style="margin-top: 8px; font-weight: 700; color: var(--accent);"></div>
+            </div>
+          </div>
+
+          <div id="boxSquadsSidebar"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -427,223 +469,103 @@
       appId: "1:15457784492:web:f2ea4d8b22b694a13c8509",
       measurementId: "G-LXZW7WQR1Y"
     };
-
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
     const CURRENT_PLAYERS = [
-      { name: "Kylian Mbappé", positions: ["ST", "LW"], club: "Real Madrid", ovr: 92, base: 46, tier: "Süperstar" },
-      { name: "Erling Haaland", positions: ["ST"], club: "Man City", ovr: 92, base: 45, tier: "Süperstar" },
-      { name: "Lamine Yamal", positions: ["RW", "CAM"], club: "Barcelona", ovr: 90, base: 40, tier: "Süperstar" },
-      { name: "Jude Bellingham", positions: ["CAM", "CM"], club: "Real Madrid", ovr: 90, base: 39, tier: "Süperstar" },
-      { name: "Vinícius Júnior", positions: ["LW", "ST"], club: "Real Madrid", ovr: 90, base: 38, tier: "Süperstar" },
-      { name: "Rodri", positions: ["CDM", "CM"], club: "Man City", ovr: 90, base: 37, tier: "Süperstar" },
-      { name: "Mohamed Salah", positions: ["RW", "ST"], club: "Liverpool", ovr: 89, base: 34, tier: "Süperstar" },
-      { name: "Harry Kane", positions: ["ST", "CAM"], club: "Bayern", ovr: 89, base: 34, tier: "Süperstar" },
-      { name: "Bukayo Saka", positions: ["RW", "LW"], club: "Arsenal", ovr: 88, base: 30, tier: "Yıldız" },
-      { name: "Florian Wirtz", positions: ["CAM", "LW"], club: "Leverkusen", ovr: 88, base: 30, tier: "Yıldız" },
-      { name: "Jamal Musiala", positions: ["CAM", "LW", "CM"], club: "Bayern", ovr: 88, base: 30, tier: "Yıldız" },
-      { name: "Cole Palmer", positions: ["CAM", "RW"], club: "Chelsea", ovr: 87, base: 27, tier: "Yıldız" },
-      { name: "Victor Osimhen", positions: ["ST"], club: "Galatasaray", ovr: 87, base: 27, tier: "Yıldız" },
-      { name: "Federico Valverde", positions: ["CM", "CDM", "RB"], club: "Real Madrid", ovr: 88, base: 30, tier: "Yıldız" },
-      { name: "Pedri", positions: ["CM", "CAM"], club: "Barcelona", ovr: 87, base: 26, tier: "Yıldız" },
-      { name: "Hakan Çalhanoğlu", positions: ["CDM", "CM"], club: "Inter", ovr: 86, base: 24, tier: "Yıldız" },
-      { name: "Thibaut Courtois", positions: ["GK"], club: "Real Madrid", ovr: 89, base: 30, tier: "Yıldız" },
-      { name: "Ederson", positions: ["GK"], club: "Fenerbahçe", ovr: 86, base: 22, tier: "Yıldız" },
-      { name: "Virgil van Dijk", positions: ["CB"], club: "Liverpool", ovr: 88, base: 29, tier: "Yıldız" },
-      { name: "William Saliba", positions: ["CB"], club: "Arsenal", ovr: 87, base: 27, tier: "Yıldız" },
-      { name: "Nathan Aké", positions: ["CB", "LB"], club: "Fenerbahçe", ovr: 82, base: 16, tier: "Orta" },
-      { name: "Achraf Hakimi", positions: ["RB", "RW"], club: "PSG", ovr: 86, base: 24, tier: "Yıldız" },
-      { name: "Theo Hernández", positions: ["LB", "LW"], club: "Milan", ovr: 85, base: 22, tier: "Yıldız" },
-      { name: "Mason Greenwood", positions: ["RW", "ST", "LW"], club: "Fenerbahçe", ovr: 83, base: 18, tier: "Orta" },
-      { name: "Romelu Lukaku", positions: ["ST"], club: "Fenerbahçe", ovr: 83, base: 17, tier: "Orta" },
-      { name: "Marco Asensio", positions: ["CAM", "RW", "LW"], club: "Fenerbahçe", ovr: 82, base: 15, tier: "Orta" },
-      { name: "Mattéo Guendouzi", positions: ["CM", "CDM"], club: "Fenerbahçe", ovr: 81, base: 14, tier: "Orta" },
-      { name: "Kerem Aktürkoğlu", positions: ["LW", "RW", "CAM"], club: "Fenerbahçe", ovr: 81, base: 14, tier: "Orta" },
-      { name: "Arda Güler", positions: ["CAM", "RW", "CM"], club: "Real Madrid", ovr: 84, base: 20, tier: "Yıldız" },
-      { name: "Kenan Yıldız", positions: ["LW", "CAM", "ST"], club: "Juventus", ovr: 83, base: 18, tier: "Orta" },
-      { name: "Orkun Kökçü", positions: ["CM", "CAM"], club: "Benfica", ovr: 81, base: 14, tier: "Orta" },
-      { name: "Ferdi Kadıoğlu", positions: ["LB", "RB", "LW"], club: "Brighton", ovr: 81, base: 14, tier: "Orta" },
-      { name: "Dušan Vlahović", positions: ["ST"], club: "Juventus", ovr: 83, base: 18, tier: "Orta" },
-      { name: "Gift Orban", positions: ["ST", "RW"], club: "Avrupa", ovr: 79, base: 11, tier: "Orta" },
-      { name: "Yan Diomande", positions: ["LW", "RW"], club: "Avrupa", ovr: 78, base: 10, tier: "Orta" },
-      { name: "Barış Alper Yılmaz", positions: ["RW", "LW", "ST"], club: "Galatasaray", ovr: 80, base: 12, tier: "Orta" },
-      { name: "Davinson Sánchez", positions: ["CB"], club: "Galatasaray", ovr: 81, base: 14, tier: "Orta" },
-      { name: "Lucas Torreira", positions: ["CDM", "CM"], club: "Galatasaray", ovr: 81, base: 14, tier: "Orta" },
-      { name: "Gabriel Sara", positions: ["CM", "CAM"], club: "Galatasaray", ovr: 80, base: 12, tier: "Orta" },
-      { name: "İsmail Yüksek", positions: ["CDM", "CM"], club: "Fenerbahçe", ovr: 78, base: 10, tier: "Orta" },
-      { name: "Mert Günok", positions: ["GK"], club: "Fenerbahçe", ovr: 77, base: 8, tier: "Orta" },
-      { name: "Uğurcan Çakır", positions: ["GK"], club: "Trabzonspor", ovr: 79, base: 10, tier: "Orta" },
-      { name: "Rafael Leão", positions: ["LW", "ST"], club: "Milan", ovr: 85, base: 22, tier: "Yıldız" },
-      { name: "Lautaro Martínez", positions: ["ST"], club: "Inter", ovr: 87, base: 27, tier: "Yıldız" },
-      { name: "Julián Álvarez", positions: ["ST", "CAM", "LW"], club: "Atletico", ovr: 86, base: 24, tier: "Yıldız" },
-      { name: "Raphinha", positions: ["LW", "RW"], club: "Barcelona", ovr: 86, base: 24, tier: "Yıldız" },
-      { name: "Declan Rice", positions: ["CDM", "CM"], club: "Arsenal", ovr: 86, base: 24, tier: "Yıldız" },
-      { name: "Nico Williams", positions: ["LW", "RW"], club: "Bilbao", ovr: 85, base: 22, tier: "Yıldız" },
-      { name: "Mert Müldür", positions: ["RB", "LB", "CB"], club: "Fenerbahçe", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Samet Akaydin", positions: ["CB"], club: "Milli Takım", ovr: 68, base: 2, tier: "Düşük" },
-      { name: "Serdar Dursun", positions: ["ST"], club: "Süper Lig", ovr: 70, base: 3, tier: "Düşük" },
-      { name: "Mert Hakan Yandaş", positions: ["CM", "CAM"], club: "Fenerbahçe", ovr: 62, base: 1, tier: "Geyik" },
-      { name: "Berkan Kutlu", positions: ["CM", "CDM", "LB"], club: "Galatasaray", ovr: 71, base: 3, tier: "Düşük" },
-      { name: "Taylan Antalyalı", positions: ["CM", "CDM"], club: "Süper Lig", ovr: 69, base: 2, tier: "Düşük" },
-      { name: "Umut Nayir", positions: ["ST"], club: "Konyaspor", ovr: 70, base: 3, tier: "Düşük" },
-      { name: "Emre Kılınç", positions: ["LW", "RW", "CM"], club: "Samsunspor", ovr: 71, base: 3, tier: "Düşük" },
-      { name: "Ozan Tufan", positions: ["CM", "CDM", "RB"], club: "Trabzonspor", ovr: 72, base: 4, tier: "Düşük" },
-      { name: "Altay Bayındır", positions: ["GK"], club: "Man United", ovr: 72, base: 4, tier: "Düşük" },
-      { name: "Ersin Destanoğlu", positions: ["GK"], club: "Beşiktaş", ovr: 70, base: 3, tier: "Düşük" },
-      { name: "Rıdvan Yılmaz", positions: ["LB", "LW"], club: "Rangers", ovr: 73, base: 4, tier: "Düşük" }
+      { name: "Kylian Mbappé", positions: ["ST", "LW"], club: "Real Madrid", ovr: 92, base: 46, tier: "Süperstar", goals: 360, assists: 135, red: 4, yellow: 42, apps: 490, clubs: 3 },
+      { name: "Erling Haaland", positions: ["ST"], club: "Man City", ovr: 92, base: 45, tier: "Süperstar", goals: 295, assists: 60, red: 1, yellow: 28, apps: 350, clubs: 4 },
+      { name: "Lamine Yamal", positions: ["RW", "CAM"], club: "Barcelona", ovr: 90, base: 40, tier: "Süperstar", goals: 42, assists: 50, red: 0, yellow: 14, apps: 140, clubs: 1 },
+      { name: "Jude Bellingham", positions: ["CAM", "CM"], club: "Real Madrid", ovr: 90, base: 39, tier: "Süperstar", goals: 75, assists: 62, red: 3, yellow: 48, apps: 280, clubs: 3 },
+      { name: "Vinícius Júnior", positions: ["LW", "ST"], club: "Real Madrid", ovr: 90, base: 38, tier: "Süperstar", goals: 120, assists: 98, red: 3, yellow: 64, apps: 360, clubs: 2 },
+      { name: "Mohamed Salah", positions: ["RW", "ST"], club: "Liverpool", ovr: 89, base: 34, tier: "Süperstar", goals: 325, assists: 155, red: 1, yellow: 25, apps: 640, clubs: 6 },
+      { name: "Harry Kane", positions: ["ST", "CAM"], club: "Bayern", ovr: 89, base: 34, tier: "Süperstar", goals: 430, assists: 112, red: 0, yellow: 44, apps: 620, clubs: 5 },
+      { name: "Victor Osimhen", positions: ["ST"], club: "Galatasaray", ovr: 87, base: 27, tier: "Yıldız", goals: 145, assists: 35, red: 4, yellow: 39, apps: 265, clubs: 5 },
+      { name: "Hakan Çalhanoğlu", positions: ["CDM", "CM"], club: "Inter", ovr: 86, base: 24, tier: "Yıldız", goals: 98, assists: 118, red: 2, yellow: 72, apps: 520, clubs: 5 },
+      { name: "Ederson", positions: ["GK"], club: "Fenerbahçe", ovr: 86, base: 22, tier: "Yıldız", goals: 0, assists: 6, red: 2, yellow: 22, apps: 450, clubs: 4 },
+      { name: "Mason Greenwood", positions: ["RW", "ST"], club: "Fenerbahçe", ovr: 83, base: 18, tier: "Orta", goals: 85, assists: 35, red: 1, yellow: 20, apps: 210, clubs: 3 },
+      { name: "Romelu Lukaku", positions: ["ST"], club: "Fenerbahçe", ovr: 83, base: 17, tier: "Orta", goals: 320, assists: 92, red: 1, yellow: 38, apps: 680, clubs: 7 },
+      { name: "Marco Asensio", positions: ["CAM", "RW"], club: "Fenerbahçe", ovr: 82, base: 15, tier: "Orta", goals: 90, assists: 68, red: 1, yellow: 28, apps: 410, clubs: 5 },
+      { name: "Mattéo Guendouzi", positions: ["CM", "CDM"], club: "Fenerbahçe", ovr: 81, base: 14, tier: "Orta", goals: 22, assists: 38, red: 4, yellow: 82, apps: 340, clubs: 5 },
+      { name: "Kerem Aktürkoğlu", positions: ["LW", "RW"], club: "Fenerbahçe", ovr: 81, base: 14, tier: "Orta", goals: 88, assists: 64, red: 2, yellow: 34, apps: 310, clubs: 4 },
+      { name: "Arda Güler", positions: ["CAM", "RW"], club: "Real Madrid", ovr: 84, base: 20, tier: "Yıldız", goals: 24, assists: 26, red: 0, yellow: 12, apps: 115, clubs: 2 },
+      { name: "Kenan Yıldız", positions: ["LW", "ST"], club: "Juventus", ovr: 83, base: 18, tier: "Orta", goals: 22, assists: 18, red: 1, yellow: 14, apps: 110, clubs: 2 },
+      { name: "Nathan Aké", positions: ["CB", "LB"], club: "Fenerbahçe", ovr: 82, base: 16, tier: "Orta", goals: 24, assists: 10, red: 1, yellow: 42, apps: 360, clubs: 5 },
+      { name: "Barış Alper Yılmaz", positions: ["RW", "LW"], club: "Galatasaray", ovr: 80, base: 12, tier: "Orta", goals: 45, assists: 30, red: 2, yellow: 36, apps: 230, clubs: 3 },
+      { name: "Lucas Torreira", positions: ["CDM", "CM"], club: "Galatasaray", ovr: 81, base: 14, tier: "Orta", goals: 25, assists: 28, red: 5, yellow: 96, apps: 410, clubs: 6 },
+      { name: "Mert Müldür", positions: ["RB", "LB"], club: "Fenerbahçe", ovr: 74, base: 4, tier: "Düşük", goals: 10, assists: 18, red: 1, yellow: 34, apps: 230, clubs: 3 },
+      { name: "Samet Akaydin", positions: ["CB"], club: "Milli Takım", ovr: 68, base: 2, tier: "Düşük", goals: 8, assists: 2, red: 4, yellow: 62, apps: 260, clubs: 5 },
+      { name: "Serdar Dursun", positions: ["ST"], club: "Süper Lig", ovr: 70, base: 3, tier: "Düşük", goals: 145, assists: 32, red: 2, yellow: 46, apps: 410, clubs: 8 },
+      { name: "Mert Hakan Yandaş", positions: ["CM", "CAM"], club: "Fenerbahçe", ovr: 62, base: 1, tier: "Geyik", goals: 35, assists: 48, red: 3, yellow: 58, apps: 290, clubs: 4 }
     ];
 
     const LEGEND_PLAYERS = [
-      // Süper İkonlar & Dünya Efsaneleri
-      { name: "Lionel Messi", positions: ["RW", "CAM", "ST"], club: "İkon", ovr: 95, base: 54, tier: "İkon" },
-      { name: "Cristiano Ronaldo", positions: ["ST", "LW"], club: "İkon", ovr: 94, base: 52, tier: "İkon" },
-      { name: "Diego Maradona", positions: ["CAM", "RW"], club: "İkon", ovr: 95, base: 55, tier: "İkon" },
-      { name: "Pelé", positions: ["ST", "CAM"], club: "İkon", ovr: 95, base: 55, tier: "İkon" },
-      { name: "Johan Cruyff", positions: ["CAM", "ST", "LW"], club: "İkon", ovr: 94, base: 52, tier: "İkon" },
-      { name: "Zinedine Zidane", positions: ["CAM", "CM"], club: "İkon", ovr: 93, base: 48, tier: "İkon" },
-      { name: "Ronaldinho", positions: ["LW", "CAM"], club: "İkon", ovr: 93, base: 48, tier: "İkon" },
-      { name: "Ronaldo Nazário", positions: ["ST"], club: "İkon", ovr: 94, base: 52, tier: "İkon" },
-      { name: "Franz Beckenbauer", positions: ["CB", "CDM"], club: "İkon", ovr: 93, base: 48, tier: "İkon" },
-      { name: "Paolo Maldini", positions: ["CB", "LB"], club: "İkon", ovr: 92, base: 45, tier: "İkon" },
-      { name: "Lev Yashin", positions: ["GK"], club: "İkon", ovr: 92, base: 42, tier: "İkon" },
-      { name: "Thierry Henry", positions: ["ST", "LW"], club: "İkon", ovr: 92, base: 46, tier: "İkon" },
-      { name: "Marco van Basten", positions: ["ST"], club: "İkon", ovr: 92, base: 45, tier: "İkon" },
-      { name: "Michel Platini", positions: ["CAM", "CM"], club: "İkon", ovr: 92, base: 44, tier: "İkon" },
-      { name: "Roberto Carlos", positions: ["LB", "LM"], club: "İkon", ovr: 91, base: 40, tier: "İkon" },
-      { name: "Cafu", positions: ["RB", "RM"], club: "İkon", ovr: 90, base: 36, tier: "İkon" },
-      { name: "Andrés Iniesta", positions: ["CM", "CAM"], club: "İkon", ovr: 91, base: 40, tier: "İkon" },
-      { name: "Xavi Hernández", positions: ["CM", "CDM"], club: "İkon", ovr: 90, base: 38, tier: "İkon" },
-      { name: "Kaká", positions: ["CAM", "CM"], club: "İkon", ovr: 90, base: 36, tier: "İkon" },
-      { name: "Gianluigi Buffon", positions: ["GK"], club: "İkon", ovr: 91, base: 38, tier: "İkon" },
-      { name: "Andrea Pirlo", positions: ["CDM", "CM"], club: "Efsane", ovr: 90, base: 36, tier: "İkon" },
-      { name: "Lothar Matthäus", positions: ["CM", "CDM", "CB"], club: "Efsane", ovr: 91, base: 39, tier: "İkon" },
-      { name: "Franco Baresi", positions: ["CB"], club: "Efsane", ovr: 91, base: 38, tier: "İkon" },
-      { name: "Ruud Gullit", positions: ["CAM", "CM", "ST"], club: "Efsane", ovr: 91, base: 40, tier: "İkon" },
-      { name: "Eusébio", positions: ["ST", "CAM"], club: "Efsane", ovr: 91, base: 39, tier: "İkon" },
-      { name: "Gerd Müller", positions: ["ST"], club: "Efsane", ovr: 91, base: 39, tier: "İkon" },
-      { name: "Zico", positions: ["CAM", "CM"], club: "Efsane", ovr: 90, base: 36, tier: "İkon" },
-      { name: "Romário", positions: ["ST"], club: "Efsane", ovr: 90, base: 36, tier: "İkon" },
-      { name: "Rivaldo", positions: ["CAM", "LW", "ST"], club: "Efsane", ovr: 90, base: 35, tier: "İkon" },
-      { name: "Roberto Baggio", positions: ["CAM", "ST"], club: "Efsane", ovr: 90, base: 36, tier: "İkon" },
-
-      // Fenerbahçe & Türk Futbolu Efsaneleri
-      { name: "Alex de Souza", positions: ["CAM", "CM"], club: "Fenerbahçe Efsanesi", ovr: 90, base: 38, tier: "İkon" },
-      { name: "Lefter Küçükandonyadis", positions: ["ST", "CAM", "LW"], club: "Fenerbahçe Efsanesi", ovr: 89, base: 34, tier: "İkon" },
-      { name: "Gheorghe Hagi", positions: ["CAM", "CM"], club: "Galatasaray Efsanesi", ovr: 90, base: 36, tier: "İkon" },
-      { name: "Metin Oktay", positions: ["ST"], club: "Galatasaray Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
-      { name: "Rıdvan Dilmen", positions: ["CAM", "RW"], club: "Fenerbahçe Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
-      { name: "Can Bartu", positions: ["CAM", "RW"], club: "Fenerbahçe Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
-      { name: "Sergen Yalçın", positions: ["CAM", "CM"], club: "Beşiktaş Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
-      { name: "Rüştü Reçber", positions: ["GK"], club: "Türk Efsane", ovr: 85, base: 22, tier: "Efsane" },
-      { name: "Hakan Şükür", positions: ["ST"], club: "Türk Efsane", ovr: 85, base: 22, tier: "Efsane" },
-      { name: "Emre Belözoğlu", positions: ["CM", "CDM"], club: "Türk Efsane", ovr: 84, base: 19, tier: "Efsane" },
-      { name: "Nihat Kahveci", positions: ["ST", "RW"], club: "Türk Efsane", ovr: 83, base: 17, tier: "Efsane" },
-      { name: "Tuncay Şanlı", positions: ["LW", "ST", "CAM"], club: "Fenerbahçe Efsanesi", ovr: 83, base: 17, tier: "Efsane" },
-      { name: "Volkan Demirel", positions: ["GK"], club: "Fenerbahçe Efsanesi", ovr: 82, base: 15, tier: "Efsane" },
-      { name: "Gökhan Gönül", positions: ["RB"], club: "Fenerbahçe Efsanesi", ovr: 81, base: 14, tier: "Efsane" },
-      { name: "Diego Lugano", positions: ["CB"], club: "Fenerbahçe Efsanesi", ovr: 82, base: 15, tier: "Efsane" },
-      { name: "Stephen Appiah", positions: ["CM", "CDM"], club: "Fenerbahçe Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
-      { name: "Mehmet Aurélio", positions: ["CDM", "CM"], club: "Fenerbahçe Efsanesi", ovr: 85, base: 22, tier: "Efsane" },
-      { name: "Ariel Ortega", positions: ["CAM", "RW"], club: "Fenerbahçe Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
-      { name: "Moussa Sow", positions: ["ST", "LW"], club: "Fenerbahçe Efsanesi", ovr: 80, base: 12, tier: "Efsane" },
-      { name: "Pierre van Hooijdonk", positions: ["ST"], club: "Fenerbahçe Efsanesi", ovr: 83, base: 17, tier: "Efsane" },
-      { name: "Nicolas Anelka", positions: ["ST", "RW"], club: "Fenerbahçe Efsanesi", ovr: 84, base: 19, tier: "Efsane" },
-      { name: "Bülent Korkmaz", positions: ["CB"], club: "Galatasaray Efsanesi", ovr: 81, base: 14, tier: "Efsane" },
-      { name: "Tugay Kerimoğlu", positions: ["CDM", "CM"], club: "Türk Efsane", ovr: 82, base: 15, tier: "Efsane" },
-      { name: "Yıldıray Baştürk", positions: ["CAM", "CM"], club: "Türk Efsane", ovr: 82, base: 15, tier: "Efsane" },
-      { name: "İlhan Mansız", positions: ["ST", "RW"], club: "Beşiktaş Efsanesi", ovr: 79, base: 11, tier: "Efsane" },
-      { name: "Ricardo Quaresma", positions: ["RW", "LW"], club: "Beşiktaş Efsanesi", ovr: 82, base: 15, tier: "Efsane" },
-      { name: "Guti Hernández", positions: ["CAM", "CM"], club: "Beşiktaş Efsanesi", ovr: 83, base: 16, tier: "Efsane" },
-      { name: "Atiba Hutchinson", positions: ["CDM", "CM"], club: "Beşiktaş Efsanesi", ovr: 79, base: 11, tier: "Efsane" },
-      { name: "Burak Yılmaz", positions: ["ST"], club: "Türk Efsane", ovr: 80, base: 12, tier: "Efsane" },
-      { name: "Selçuk İnan", positions: ["CM", "CDM"], club: "Türk Efsane", ovr: 79, base: 11, tier: "Efsane" },
-
-      // Modern & 2000'ler Dünya Efsaneleri
-      { name: "Steven Gerrard", positions: ["CM", "CDM", "CAM"], club: "Liverpool Efsanesi", ovr: 89, base: 33, tier: "Efsane" },
-      { name: "Frank Lampard", positions: ["CM", "CAM"], club: "Chelsea Efsanesi", ovr: 89, base: 33, tier: "Efsane" },
-      { name: "Paul Scholes", positions: ["CM", "CDM"], club: "Man Utd Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
-      { name: "David Beckham", positions: ["RM", "RW", "CM"], club: "Efsane", ovr: 87, base: 27, tier: "Efsane" },
-      { name: "Patrick Vieira", positions: ["CDM", "CM"], club: "Arsenal Efsanesi", ovr: 89, base: 32, tier: "Efsane" },
-      { name: "Didier Drogba", positions: ["ST"], club: "Chelsea Efsanesi", ovr: 89, base: 33, tier: "Efsane" },
-      { name: "Samuel Eto'o", positions: ["ST", "RW"], club: "Efsane", ovr: 89, base: 32, tier: "Efsane" },
-      { name: "Andriy Shevchenko", positions: ["ST"], club: "Milan Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
-      { name: "Gabriel Batistuta", positions: ["ST"], club: "Efsane", ovr: 88, base: 30, tier: "Efsane" },
-      { name: "Wayne Rooney", positions: ["ST", "CAM", "LW"], club: "Man Utd Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
-      { name: "Alessandro Del Piero", positions: ["CAM", "ST", "LW"], club: "Juventus Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
-      { name: "Francesco Totti", positions: ["CAM", "ST"], club: "Roma Efsanesi", ovr: 88, base: 30, tier: "Efsane" },
-      { name: "Raúl González", positions: ["ST", "CAM"], club: "Real Madrid Efsanesi", ovr: 88, base: 29, tier: "Efsane" },
-      { name: "Iker Casillas", positions: ["GK"], club: "Real Madrid Efsanesi", ovr: 89, base: 30, tier: "Efsane" },
-      { name: "Oliver Kahn", positions: ["GK"], club: "Bayern Efsanesi", ovr: 89, base: 30, tier: "Efsane" },
-      { name: "Peter Schmeichel", positions: ["GK"], club: "Man Utd Efsanesi", ovr: 88, base: 28, tier: "Efsane" },
-      { name: "Edwin van der Sar", positions: ["GK"], club: "Efsane", ovr: 87, base: 25, tier: "Efsane" },
-      { name: "Carles Puyol", positions: ["CB", "RB"], club: "Barcelona Efsanesi", ovr: 88, base: 28, tier: "Efsane" },
-      { name: "Fabio Cannavaro", positions: ["CB"], club: "Efsane", ovr: 89, base: 31, tier: "Efsane" },
-      { name: "Alessandro Nesta", positions: ["CB"], club: "Milan Efsanesi", ovr: 89, base: 31, tier: "Efsane" },
-      { name: "Sergio Ramos", positions: ["CB", "RB"], club: "Real Madrid Efsanesi", ovr: 89, base: 31, tier: "Efsane" },
-      { name: "Rio Ferdinand", positions: ["CB"], club: "Man Utd Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
-      { name: "John Terry", positions: ["CB"], club: "Chelsea Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
-      { name: "Nemanja Vidić", positions: ["CB"], club: "Man Utd Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
-      { name: "Philipp Lahm", positions: ["RB", "LB", "CDM"], club: "Bayern Efsanesi", ovr: 88, base: 28, tier: "Efsane" },
-      { name: "Javier Zanetti", positions: ["RB", "CDM", "LB"], club: "Inter Efsanesi", ovr: 88, base: 28, tier: "Efsane" },
-      { name: "Ashley Cole", positions: ["LB"], club: "Chelsea Efsanesi", ovr: 86, base: 23, tier: "Efsane" },
-      { name: "Marcelo", positions: ["LB", "LM"], club: "Real Madrid Efsanesi", ovr: 86, base: 24, tier: "Efsane" },
-      { name: "Dani Alves", positions: ["RB", "RM"], club: "Barcelona Efsanesi", ovr: 87, base: 25, tier: "Efsane" },
-      { name: "Clarence Seedorf", positions: ["CM", "CAM", "CDM"], club: "Efsane", ovr: 87, base: 26, tier: "Efsane" },
-      { name: "Claude Makélélé", positions: ["CDM"], club: "Efsane", ovr: 86, base: 23, tier: "Efsane" },
-      { name: "Gennaro Gattuso", positions: ["CDM", "CM"], club: "Milan Efsanesi", ovr: 85, base: 21, tier: "Efsane" },
-      { name: "Yaya Touré", positions: ["CM", "CDM", "CAM"], club: "Man City Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
-      { name: "Wesley Sneijder", positions: ["CAM", "CM"], club: "Efsane", ovr: 86, base: 24, tier: "Efsane" },
-      { name: "Arjen Robben", positions: ["RW", "RM"], club: "Bayern Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
-      { name: "Franck Ribéry", positions: ["LW", "LM"], club: "Bayern Efsanesi", ovr: 87, base: 26, tier: "Efsane" },
-      { name: "Zlatan Ibrahimović", positions: ["ST"], club: "Efsane", ovr: 89, base: 33, tier: "Efsane" },
-      { name: "Luis Suárez", positions: ["ST"], club: "Efsane", ovr: 88, base: 30, tier: "Efsane" },
-      { name: "Karim Benzema", positions: ["ST", "CAM"], club: "Real Madrid Efsanesi", ovr: 88, base: 29, tier: "Efsane" },
-      { name: "Sergio Agüero", positions: ["ST"], club: "Man City Efsanesi", ovr: 87, base: 27, tier: "Efsane" },
-
-      // Düşük Maliyetli / Fırsat Efsaneleri (Bütçe dengeleyici turlar için)
-      { name: "Caner Erkin", positions: ["LB", "LW"], club: "Türk Efsane", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Nuri Şahin", positions: ["CM", "CDM"], club: "Türk Efsane", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Mehmet Topal", positions: ["CDM", "CB"], club: "Türk Efsane", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Hamit Altıntop", positions: ["CM", "RB", "RM"], club: "Türk Efsane", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Semih Şentürk", positions: ["ST"], club: "Fenerbahçe Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Sabri Sarıoğlu", positions: ["RB", "RM"], club: "Galatasaray Efsanesi", ovr: 70, base: 2, tier: "Geyik" },
-      { name: "Hasan Şaş", positions: ["RW", "LW", "CAM"], club: "Galatasaray Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Ümit Davala", positions: ["RB", "CM", "RM"], club: "Galatasaray Efsanesi", ovr: 73, base: 3, tier: "Düşük" },
-      { name: "Ergün Penbe", positions: ["LB", "LM"], club: "Galatasaray Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Arif Erdem", positions: ["ST", "RW"], club: "Galatasaray Efsanesi", ovr: 73, base: 3, tier: "Düşük" },
-      { name: "Fatih Tekke", positions: ["ST"], club: "Trabzonspor Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Gökdeniz Karadeniz", positions: ["CAM", "LW", "RW"], club: "Trabzonspor Efsanesi", ovr: 74, base: 4, tier: "Düşük" },
-      { name: "Muzzy İzzet", positions: ["CM", "RW"], club: "Türk Efsane", ovr: 73, base: 3, tier: "Düşük" },
-      { name: "Alpay Özalan", positions: ["CB"], club: "Türk Efsane", ovr: 73, base: 3, tier: "Düşük" },
-      { name: "Ümit Özat", positions: ["LB", "CB", "CDM"], club: "Fenerbahçe Efsanesi", ovr: 72, base: 3, tier: "Düşük" },
-      { name: "Tümer Metin", positions: ["CAM", "CM"], club: "Türk Efsane", ovr: 73, base: 3, tier: "Düşük" },
-      { name: "Serhat Akın", positions: ["ST", "RW"], club: "Fenerbahçe Efsanesi", ovr: 72, base: 3, tier: "Düşük" },
-      { name: "Yusuf Şimşek", positions: ["CAM", "CM"], club: "Türk Efsane", ovr: 72, base: 2, tier: "Düşük" },
-      { name: "İbrahim Üzülmez", positions: ["LB"], club: "Beşiktaş Efsanesi", ovr: 71, base: 2, tier: "Düşük" },
-      { name: "Kazım Kazım", positions: ["RW", "ST"], club: "Süper Lig Efsanesi", ovr: 68, base: 1, tier: "Geyik" }
+      { name: "Lionel Messi", positions: ["RW", "CAM", "ST"], club: "İkon", ovr: 95, base: 54, tier: "İkon", goals: 870, assists: 390, red: 3, yellow: 95, apps: 1120, clubs: 3 },
+      { name: "Cristiano Ronaldo", positions: ["ST", "LW"], club: "İkon", ovr: 94, base: 52, tier: "İkon", goals: 930, assists: 260, red: 11, yellow: 140, apps: 1260, clubs: 5 },
+      { name: "Diego Maradona", positions: ["CAM", "RW"], club: "İkon", ovr: 95, base: 55, tier: "İkon", goals: 345, assists: 210, red: 9, yellow: 110, apps: 680, clubs: 6 },
+      { name: "Pelé", positions: ["ST", "CAM"], club: "İkon", ovr: 95, base: 55, tier: "İkon", goals: 760, assists: 300, red: 1, yellow: 20, apps: 820, clubs: 2 },
+      { name: "Zinedine Zidane", positions: ["CAM", "CM"], club: "İkon", ovr: 93, base: 48, tier: "İkon", goals: 156, assists: 175, red: 14, yellow: 118, apps: 790, clubs: 4 },
+      { name: "Ronaldinho", positions: ["LW", "CAM"], club: "İkon", ovr: 93, base: 48, tier: "İkon", goals: 280, assists: 220, red: 6, yellow: 88, apps: 750, clubs: 7 },
+      { name: "Ronaldo Nazário", positions: ["ST"], club: "İkon", ovr: 94, base: 52, tier: "İkon", goals: 414, assists: 105, red: 2, yellow: 45, apps: 616, clubs: 7 },
+      { name: "Sergio Ramos", positions: ["CB", "RB"], club: "Efsane", ovr: 89, base: 31, tier: "Efsane", goals: 118, assists: 42, red: 29, yellow: 280, apps: 890, clubs: 4 },
+      { name: "Paolo Maldini", positions: ["CB", "LB"], club: "İkon", ovr: 92, base: 45, tier: "İkon", goals: 33, assists: 43, red: 3, yellow: 64, apps: 902, clubs: 1 },
+      { name: "Alex de Souza", positions: ["CAM", "CM"], club: "Fenerbahçe Efsanesi", ovr: 90, base: 38, tier: "İkon", goals: 320, assists: 250, red: 4, yellow: 78, apps: 850, clubs: 5 },
+      { name: "Gheorghe Hagi", positions: ["CAM", "CM"], club: "Efsane", ovr: 90, base: 36, tier: "İkon", goals: 245, assists: 190, red: 11, yellow: 95, apps: 650, clubs: 7 },
+      { name: "Roberto Carlos", positions: ["LB", "LM"], club: "İkon", ovr: 91, base: 40, tier: "İkon", goals: 95, assists: 120, red: 7, yellow: 102, apps: 940, clubs: 7 },
+      { name: "Thierry Henry", positions: ["ST", "LW"], club: "İkon", ovr: 92, base: 46, tier: "İkon", goals: 411, assists: 185, red: 2, yellow: 62, apps: 917, clubs: 5 },
+      { name: "Zlatan Ibrahimović", positions: ["ST"], club: "Efsane", ovr: 89, base: 33, tier: "Efsane", goals: 573, assists: 225, red: 14, yellow: 138, apps: 980, clubs: 9 },
+      { name: "Volkan Demirel", positions: ["GK"], club: "Fenerbahçe Efsanesi", ovr: 82, base: 15, tier: "Efsane", goals: 0, assists: 1, red: 8, yellow: 54, apps: 525, clubs: 2 },
+      { name: "Diego Lugano", positions: ["CB"], club: "Fenerbahçe Efsanesi", ovr: 82, base: 15, tier: "Efsane", goals: 48, assists: 12, red: 12, yellow: 128, apps: 480, clubs: 7 },
+      { name: "Tuncay Şanlı", positions: ["LW", "ST"], club: "Fenerbahçe Efsanesi", ovr: 83, base: 17, tier: "Efsane", goals: 115, assists: 58, red: 2, yellow: 48, apps: 460, clubs: 7 },
+      { name: "Rıdvan Dilmen", positions: ["CAM", "RW"], club: "Fenerbahçe Efsanesi", ovr: 86, base: 24, tier: "Efsane", goals: 110, assists: 95, red: 3, yellow: 32, apps: 390, clubs: 3 },
+      { name: "Emre Belözoğlu", positions: ["CM", "CDM"], club: "Türk Efsane", ovr: 84, base: 19, tier: "Efsane", goals: 72, assists: 110, red: 10, yellow: 145, apps: 710, clubs: 6 },
+      { name: "Sabri Sarıoğlu", positions: ["RB", "RM"], club: "Efsane", ovr: 70, base: 2, tier: "Geyik", goals: 24, assists: 54, red: 5, yellow: 76, apps: 480, clubs: 2 }
     ];
 
-    function expandPool(sourceList, targetCount) {
-      const list = [...sourceList];
-      const posCycles = [["ST","LW"],["RW","CAM"],["CM","CDM"],["CB","LB"],["RB","CB"],["GK"]];
+    function expandWithStats(baseList, target) {
+      const out = [...baseList];
       let i = 0;
-      while (list.length < targetCount) {
-        const baseItem = sourceList[i % sourceList.length];
-        const variantNum = Math.floor(i / sourceList.length) + 2;
-        const ovrAdj = Math.max(66, Math.min(92, baseItem.ovr - ((variantNum - 1) * 3)));
-        const priceAdj = ovrAdj <= 73 ? 3 : Math.max(4, Math.round(baseItem.base * 0.75));
-        list.push({
-          ...baseItem,
-          name: `${baseItem.name} (${variantNum})`,
-          positions: posCycles[i % posCycles.length],
-          ovr: ovrAdj,
-          base: priceAdj,
-          tier: priceAdj <= 4 ? "Düşük" : baseItem.tier
+      while (out.length < target) {
+        const b = baseList[i % baseList.length];
+        const v = Math.floor(i / baseList.length) + 2;
+        const ovr = Math.max(66, Math.min(91, b.ovr - (v - 1) * 2));
+        out.push({
+          ...b,
+          name: `${b.name} (${v})`,
+          ovr,
+          base: ovr <= 74 ? 3 : Math.max(5, Math.round(b.base * 0.78)),
+          tier: ovr <= 74 ? "Düşük" : b.tier,
+          goals: Math.max(0, b.goals + ((i * 7) % 45) - 20),
+          assists: Math.max(0, b.assists + ((i * 5) % 30) - 12),
+          red: Math.max(0, b.red + (i % 5) - 1),
+          yellow: Math.max(5, b.yellow + ((i * 3) % 25)),
+          apps: Math.max(80, b.apps + ((i * 11) % 90) - 30),
+          clubs: Math.max(1, (b.clubs || 3) + (i % 3))
         });
         i++;
       }
-      return list;
+      return out;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+
+    function buildDeck(mode, size) {
+      const src = mode === "current" ? CURRENT_PLAYERS : (mode === "legends" ? LEGEND_PLAYERS : [...CURRENT_PLAYERS, ...LEGEND_PLAYERS]);
+      const full = expandWithStats(src, Math.max(size, 240));
+      const high = shuffle(full.filter((p) => p.base > 4));
+      const low = shuffle(full.filter((p) => p.base <= 4));
+      const deck = [];
+      let hi = 0, li = 0;
+      while (deck.length < size && (hi < high.length || li < low.length)) {
+        if ((deck.length + 1) % 6 === 0 && low.length) deck.push(low[li++ % low.length]);
+        else if (hi < high.length) deck.push(high[hi++]);
+        else deck.push(low[li++ % low.length]);
+      }
+      return deck.slice(0, size);
     }
 
     const FORMATIONS = {
@@ -653,452 +575,433 @@
       "343": [[{id:"LW",label:"LW"},{id:"ST",label:"ST"},{id:"RW",label:"RW"}],[{id:"LM",label:"LM"},{id:"CM1",label:"CM"},{id:"CM2",label:"CM"},{id:"RM",label:"RM"}],[{id:"CB1",label:"CB"},{id:"CB2",label:"CB"},{id:"CB3",label:"CB"}],[{id:"GK",label:"GK"}]]
     };
 
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    function buildDeck(poolMode, targetSize) {
-      let baseSource;
-      if (poolMode === "current") baseSource = CURRENT_PLAYERS;
-      else if (poolMode === "legends") baseSource = LEGEND_PLAYERS;
-      else baseSource = [...CURRENT_PLAYERS, ...LEGEND_PLAYERS];
-
-      const full = expandPool(baseSource, Math.max(targetSize, 240));
-      const high = shuffle(full.filter((p) => p.base > 4));
-      const low = shuffle(full.filter((p) => p.base <= 4));
-      const deck = [];
-      let li = 0, hi = 0;
-      while (deck.length < targetSize && (hi < high.length || li < low.length)) {
-        if ((deck.length + 1) % 6 === 0 && low.length > 0) {
-          deck.push(low[li % low.length]); li++;
-        } else if (hi < high.length) {
-          deck.push(high[hi++]);
-        } else {
-          deck.push(low[li % low.length]); li++;
-        }
-      }
-      return deck.slice(0, targetSize);
-    }
-
     const $ = (id) => document.getElementById(id);
     let myKey = sessionStorage.getItem("gamehub_client_key");
-    if (!myKey) {
-      myKey = "u_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 10000);
-      sessionStorage.setItem("gamehub_client_key", myKey);
-    }
+    if (!myKey) { myKey = "u_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 10000); sessionStorage.setItem("gamehub_client_key", myKey); }
 
     let me = "", currentRoomCode = "", isHost = false, unsubRoom = null, timerInterval = null, liveInterval = null, roomCache = null;
     let viewingPlayerKey = "", selectedRosterIdx = null, lastBidSignature = "", simSpeed = 1;
 
-    function poolModeLabel(mode) {
-      if (mode === "current") return "GÜNCEL OYUNCULAR";
-      if (mode === "legends") return "EFSANE OYUNCULAR";
-      return "KARIŞIK HAVUZ";
-    }
-
     function showToast(msg, isGoal = false) {
       const el = $("toastBanner");
-      el.textContent = msg;
-      el.classList.toggle("goal", isGoal);
-      el.classList.remove("hidden");
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add("hidden"), 2200);
+      el.textContent = msg; el.classList.toggle("goal", isGoal); el.classList.remove("hidden");
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.add("hidden"), 2200);
     }
-
     function showScreen(id) {
       $("landingScreen").classList.toggle("hidden", id !== "landingScreen");
-      ["hubScreen", "loginScreen", "lobbyScreen", "auctionScreen", "simScreen"].forEach((x) => $(x).classList.toggle("hidden", x !== id));
+      ["hubScreen","loginScreen","lobbyScreen","auctionScreen","simScreen","game321Screen","boxesScreen"].forEach((x) => $(x).classList.toggle("hidden", x !== id));
     }
 
-    async function addLog(msg) {
-      if (!currentRoomCode) return;
-      try { await push(ref(db, `rooms/${currentRoomCode}/logs`), msg); } catch (e) {}
-    }
-
+    // ============ AÇIK ARTIRMA & FM 2D SİM ============
+    async function addLog(msg) { if (currentRoomCode) try { await push(ref(db, `rooms/${currentRoomCode}/logs`), msg); } catch (e) {} }
     async function syncSettings() {
       if (!isHost || !currentRoomCode) return;
-      const poolMode = $("settingPoolMode").value;
-      const budget = Number($("settingBudget").value);
-      const poolSize = Number($("settingPoolSize").value);
-      const duration = Number($("settingDuration").value);
-      const format = $("settingFormat").value;
-      await update(ref(db, `rooms/${currentRoomCode}/settings`), { poolMode, budget, poolSize, duration, format });
+      await update(ref(db, `rooms/${currentRoomCode}/settings`), {
+        poolMode: $("settingPoolMode").value, budget: Number($("settingBudget").value),
+        poolSize: Number($("settingPoolSize").value), duration: Number($("settingDuration").value), format: $("settingFormat").value
+      });
     }
-
     async function createRoom() {
-      const nick = $("nickInput").value.trim();
-      if (!nick) { $("loginError").textContent = "Önce bir nick yaz kingo!"; return; }
-      $("loginError").textContent = "";
+      const nick = $("nickInput").value.trim(); if (!nick) { $("loginError").textContent = "Nick yaz!"; return; }
       const code = $("roomCodeInput").value.trim().toUpperCase() || String(Math.floor(1000 + Math.random() * 9000));
       me = nick; viewingPlayerKey = myKey; currentRoomCode = code; isHost = true;
-
       const settings = { poolMode: "mixed", budget: 150, poolSize: 120, duration: 15, format: "both" };
-      await set(ref(db, `rooms/${code}`), {
-        code, host: myKey, status: "lobby", round: 0, settings,
-        deck: buildDeck(settings.poolMode, settings.poolSize),
-        currentBid: 0, highestBidder: "", highestBidderKey: "", roundEndsAt: 0,
-        players: { [myKey]: { name: nick, cash: settings.budget, roster: {}, formation: "433", lineup: {} } },
-        logs: {}, simulation: null
-      });
-      await addLog(`${nick} odayı kurdu (${code}).`);
+      await set(ref(db, `rooms/${code}`), { code, host: myKey, status: "lobby", round: 0, settings, deck: buildDeck("mixed", 120), currentBid: 0, highestBidder: "", highestBidderKey: "", roundEndsAt: 0, players: { [myKey]: { name: nick, cash: 150, roster: {}, formation: "433", lineup: {} } }, logs: {}, simulation: null });
       listenRoom(code);
     }
-
     async function joinRoom() {
-      const nick = $("nickInput").value.trim();
-      const code = $("roomCodeInput").value.trim().toUpperCase();
-      if (!nick || !code) { $("loginError").textContent = "Nick ve oda kodunu gir!"; return; }
-      $("loginError").textContent = "";
-      const snap = await get(ref(db, `rooms/${code}`));
-      if (!snap.exists()) { $("loginError").textContent = "Oda bulunamadı!"; return; }
-      const data = snap.val();
-      const existing = data.players || {};
-      let finalNick = nick;
-      const used = Object.entries(existing).filter(([k]) => k !== myKey).map(([, p]) => p.name.toLowerCase());
-      if (used.includes(finalNick.toLowerCase())) {
-        let n = 2;
-        while (used.includes(`${nick.toLowerCase()} (${n})`)) n++;
-        finalNick = `${nick} (${n})`;
-      }
-      me = finalNick; viewingPlayerKey = myKey; currentRoomCode = code; isHost = (data.host === myKey);
-      const startBudget = data.settings?.budget || 150;
-      await set(ref(db, `rooms/${code}/players/${myKey}`), {
-        name: finalNick, cash: startBudget,
-        roster: existing[myKey]?.roster || {}, formation: existing[myKey]?.formation || "433", lineup: existing[myKey]?.lineup || {}
-      });
-      await addLog(`${finalNick} odaya katıldı.`);
+      const nick = $("nickInput").value.trim(), code = $("roomCodeInput").value.trim().toUpperCase();
+      if (!nick || !code) { $("loginError").textContent = "Nick ve kod gir!"; return; }
+      const snap = await get(ref(db, `rooms/${code}`)); if (!snap.exists()) { $("loginError").textContent = "Oda yok!"; return; }
+      const data = snap.val(); me = nick; viewingPlayerKey = myKey; currentRoomCode = code; isHost = data.host === myKey;
+      await set(ref(db, `rooms/${code}/players/${myKey}`), { name: nick, cash: data.settings?.budget || 150, roster: data.players?.[myKey]?.roster || {}, formation: "433", lineup: {} });
       listenRoom(code);
     }
-
     function listenRoom(code) {
       if (unsubRoom) unsubRoom();
       unsubRoom = onValue(ref(db, `rooms/${code}`), (snap) => {
         if (!snap.exists()) return;
-        const data = snap.val();
-        roomCache = data;
-        isHost = (data.host === myKey);
-        const playersObj = data.players || {};
-        $("onlineCount").textContent = Object.keys(playersObj).length || 1;
+        const data = snap.val(); roomCache = data; isHost = data.host === myKey;
+        const pObj = data.players || {};
+        $("onlineCount").textContent = Object.keys(pObj).length || 1;
         $("lobbyRoomCode").textContent = data.code;
-
         const st = data.settings || { poolMode: "mixed", budget: 150, poolSize: 120, duration: 15, format: "both" };
-        $("settingPoolMode").value = st.poolMode || "mixed";
-        $("settingBudget").value = st.budget;
-        $("settingPoolSize").value = st.poolSize;
-        $("settingDuration").value = st.duration;
-        $("settingFormat").value = st.format;
-        ["settingPoolMode", "settingBudget", "settingPoolSize", "settingDuration", "settingFormat"].forEach((id) => $(id).disabled = !isHost);
-        $("poolModeBadge").textContent = poolModeLabel(st.poolMode || "mixed");
-
-        $("lobbyPlayers").innerHTML = Object.entries(playersObj)
-          .map(([k, p]) => `<span class="pill">${p.name}${k === myKey ? " (Sen)" : ""}${k === data.host ? " 👑" : ""} (${p.cash}M€)</span>`).join("");
-
-        $("startAuctionBtn").disabled = !isHost;
-        $("nextRoundBtn").classList.toggle("hidden", !isHost);
-        $("simulateBtn").classList.toggle("hidden", !isHost);
-
+        $("settingPoolMode").value = st.poolMode; $("settingBudget").value = st.budget; $("settingPoolSize").value = st.poolSize; $("settingDuration").value = st.duration; $("settingFormat").value = st.format;
+        ["settingPoolMode","settingBudget","settingPoolSize","settingDuration","settingFormat"].forEach((id) => $(id).disabled = !isHost);
+        $("poolModeBadge").textContent = st.poolMode === "current" ? "GÜNCEL" : (st.poolMode === "legends" ? "EFSANE" : "KARIŞIK");
+        $("lobbyPlayers").innerHTML = Object.entries(pObj).map(([k, p]) => `<span class="pill">${p.name}${k === data.host ? " 👑" : ""} (${p.cash}M€)</span>`).join("");
+        $("startAuctionBtn").disabled = !isHost; $("nextRoundBtn").classList.toggle("hidden", !isHost); $("simulateBtn").classList.toggle("hidden", !isHost);
         const bidSig = `${data.round}_${data.currentBid}_${data.highestBidder}`;
-        if (data.status === "auction" && data.highestBidder && bidSig !== lastBidSignature) {
-          lastBidSignature = bidSig;
-          showToast(`YENİ TEKLİF! ${data.highestBidder} → ${data.currentBid}M€`);
-        }
-
+        if (data.status === "auction" && data.highestBidder && bidSig !== lastBidSignature) { lastBidSignature = bidSig; showToast(`YENİ TEKLİF! ${data.highestBidder} → ${data.currentBid}M€`); }
         if (data.status === "lobby") showScreen("lobbyScreen");
         else if (data.status === "simulated" && data.simulation) { showScreen("simScreen"); renderSimulation(data.simulation); }
         else { showScreen("auctionScreen"); renderAuction(data); }
       });
-
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         if (!roomCache || roomCache.status !== "auction") return;
         const left = Math.max(0, Math.ceil((roomCache.roundEndsAt - Date.now()) / 1000));
-        $("timerDisplay").textContent = left;
-        $("timerDisplay").classList.toggle("timer-low", left <= 5);
+        $("timerDisplay").textContent = left; $("timerDisplay").classList.toggle("timer-low", left <= 5);
         if (isHost && left === 0 && roomCache.roundEndsAt > 0) finishRound();
       }, 250);
     }
+    function renderPitch(tp, isMe) {
+      const f = tp.formation || "433"; $("formationSelect").value = f; $("formationSelect").disabled = !isMe;
+      const rArr = tp.roster ? Object.values(tp.roster) : [], l = tp.lineup || {};
+      $("pitchBox").innerHTML = (FORMATIONS[f] || FORMATIONS["433"]).map((row) => `<div class="pitch-row">${row.map((s) => {
+        const pl = l[s.id] !== undefined ? rArr[l[s.id]] : null;
+        return `<div class="slot ${pl ? "filled" : ""}" data-slot="${s.id}"><div class="slot-pos">${pl ? (pl.positions||[]).join("/") : s.label}</div><div class="slot-name">${pl ? pl.name.split(" ").slice(-1)[0] : "Boş"}</div><div class="slot-ovr">${pl ? pl.ovr+" OVR" : s.label}</div></div>`;
+      }).join("")}</div>`).join("");
+      if (isMe) $("pitchBox").querySelectorAll(".slot").forEach((el) => el.addEventListener("click", async () => {
+        if (selectedRosterIdx === null) return;
+        const nl = { ...(tp.lineup || {}) }; Object.keys(nl).forEach((k) => { if (nl[k] === selectedRosterIdx) delete nl[k]; });
+        nl[el.dataset.slot] = selectedRosterIdx; selectedRosterIdx = null;
+        await update(ref(db, `rooms/${currentRoomCode}/players/${myKey}`), { lineup: nl });
+      }));
+    }
+    function renderAuction(data) {
+      const deck = Array.isArray(data.deck) ? data.deck : Object.values(data.deck || {}); $("totalRounds").textContent = deck.length;
+      const p = deck[data.round || 0];
+      if (data.status === "finished") { $("pName").textContent = "Açık Artırma Bitti"; $("pOvr").textContent = "✓"; }
+      else if (p) { $("roundNum").textContent = (data.round||0)+1; $("pName").textContent = p.name; $("pClubPos").textContent = `${(p.positions||[]).join("/")} • ${p.club}`; $("pBasePrice").textContent = p.base+"M€"; $("pTier").textContent = p.tier; $("pOvr").textContent = p.ovr; $("lowCostBadge").classList.toggle("hidden", p.base > 4); }
+      $("currentBid").textContent = (data.currentBid||0)+"M€"; $("highestBidder").textContent = data.highestBidder || "Yok";
+      const pObj = data.players || {}; if (!pObj[viewingPlayerKey]) viewingPlayerKey = Object.keys(pObj)[0];
+      $("playerTabs").innerHTML = Object.entries(pObj).map(([k, pl]) => `<button class="tab-btn ${k===viewingPlayerKey?"active":""}" data-key="${k}">${pl.name}</button>`).join("");
+      $("playerTabs").querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => { viewingPlayerKey = b.dataset.key; selectedRosterIdx = null; renderAuction(roomCache); }));
+      const tp = pObj[viewingPlayerKey];
+      if (tp) {
+        $("viewingBudget").textContent = `Bütçe: ${tp.cash}M€`; renderPitch(tp, viewingPlayerKey===myKey);
+        const rArr = tp.roster ? Object.values(tp.roster) : [];
+        $("viewingRosterList").innerHTML = rArr.map((r, i) => `<span class="pill ${viewingPlayerKey===myKey && selectedRosterIdx===i?"selected":""}" data-idx="${i}">${r.name} (${r.ovr})</span>`).join("");
+        if (viewingPlayerKey===myKey) $("viewingRosterList").querySelectorAll(".pill").forEach((el) => el.addEventListener("click", () => { selectedRosterIdx = Number(el.dataset.idx); renderAuction(roomCache); }));
+      }
+      $("logBox").innerHTML = (data.logs ? Object.values(data.logs).reverse().slice(0,20) : []).map((m) => `<div>• ${m}</div>`).join("");
+    }
+    async function startAuction() {
+      const st = roomCache.settings || { poolMode: "mixed", budget: 150, poolSize: 120, duration: 15 };
+      const deck = buildDeck(st.poolMode, st.poolSize);
+      const updates = { status: "auction", round: 0, deck, currentBid: deck[0].base, highestBidder: "", highestBidderKey: "", roundEndsAt: Date.now() + st.duration*1000 };
+      Object.keys(roomCache.players || {}).forEach((k) => updates[`players/${k}/cash`] = st.budget);
+      await update(ref(db, `rooms/${currentRoomCode}`), updates);
+    }
+    async function placeBid(inc) {
+      if (!roomCache || roomCache.status !== "auction") return;
+      const next = roomCache.highestBidder ? roomCache.currentBid + inc : roomCache.currentBid;
+      if ((roomCache.players?.[myKey]?.cash || 0) < next) { alert("Bütçen yetmiyor!"); return; }
+      const now = Date.now(), rem = Math.max(0, roomCache.roundEndsAt - now);
+      await update(ref(db, `rooms/${currentRoomCode}`), { currentBid: next, highestBidder: me, highestBidderKey: myKey, roundEndsAt: rem < 5000 ? now + rem + 5000 : roomCache.roundEndsAt });
+    }
+    async function finishRound() {
+      if (!isHost || !roomCache || roomCache.status !== "auction") return;
+      const deck = Array.isArray(roomCache.deck) ? roomCache.deck : Object.values(roomCache.deck || {});
+      const cur = deck[roomCache.round || 0], dur = (roomCache.settings?.duration || 15) * 1000;
+      await update(ref(db, `rooms/${currentRoomCode}`), { roundEndsAt: 0 });
+      if (cur && roomCache.highestBidderKey) {
+        const w = roomCache.players[roomCache.highestBidderKey];
+        await update(ref(db, `rooms/${currentRoomCode}/players/${roomCache.highestBidderKey}`), { cash: w.cash - roomCache.currentBid });
+        await push(ref(db, `rooms/${currentRoomCode}/players/${roomCache.highestBidderKey}/roster`), { ...cur, paid: roomCache.currentBid });
+      }
+      const next = (roomCache.round || 0) + 1;
+      if (next >= deck.length) await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
+      else await update(ref(db, `rooms/${currentRoomCode}`), { round: next, currentBid: deck[next].base, highestBidder: "", highestBidderKey: "", roundEndsAt: Date.now() + dur });
+    }
+    async function runSimulation() {
+      const entries = Object.entries(roomCache.players || {}); if (entries.length < 2) { alert("En az 2 oyuncu lazım!"); return; }
+      const stats = {}, ps = {}, cs = {}, matches = [];
+      entries.forEach(([k, pl]) => {
+        const r = pl.roster ? Object.values(pl.roster) : [];
+        stats[k] = { name: pl.name, power: Math.round(r.length ? r.reduce((s,p)=>s+p.ovr,0)/r.length : 60), p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0 };
+        cs[k] = { label: pl.name, cs: 0 };
+        r.forEach((x) => ps[`${k}_${x.name}`] = { name: x.name, team: pl.name, goals:0, assists:0, sum:0, apps:0 });
+      });
+      for (let i=0;i<entries.length;i++) for (let j=i+1;j<entries.length;j++) {
+        const [k1,p1]=entries[i],[k2,p2]=entries[j], t1=stats[k1],t2=stats[k2], diff=(t1.power-t2.power)/14;
+        const g1=Math.max(0,Math.round(Math.random()*3+diff)), g2=Math.max(0,Math.round(Math.random()*3-diff));
+        const poss1=Math.min(72,Math.max(28,Math.round(50+diff*12)));
+        t1.p++;t2.p++;t1.gf+=g1;t1.ga+=g2;t2.gf+=g2;t2.ga+=g1;
+        if(g1>g2){t1.w++;t2.l++;t1.pts+=3;} else if(g2>g1){t2.w++;t1.l++;t2.pts+=3;} else{t1.d++;t2.d++;t1.pts++;t2.pts++;}
+        if(g2===0)cs[k1].cs++; if(g1===0)cs[k2].cs++;
+        const r1=p1.roster?Object.values(p1.roster):[], r2=p2.roster?Object.values(p2.roster):[], ev=[];
+        for(let g=0;g<g1;g++){const sc=r1[Math.floor(Math.random()*r1.length)]||{name:"Oyuncu"}; ev.push({min:Math.floor(Math.random()*85)+2,side:"home",type:"goal",fromX:320,fromY:80+Math.random()*180,toX:582,toY:170,text:`GOL! ${sc.name} (${t1.name})`,scorer:sc.name}); if(ps[`${k1}_${sc.name}`]){ps[`${k1}_${sc.name}`].goals++;ps[`${k1}_${sc.name}`].sum+=1.2;}}
+        for(let g=0;g<g2;g++){const sc=r2[Math.floor(Math.random()*r2.length)]||{name:"Oyuncu"}; ev.push({min:Math.floor(Math.random()*85)+2,side:"away",type:"goal",fromX:280,fromY:80+Math.random()*180,toX:18,toY:170,text:`GOL! ${sc.name} (${t2.name})`,scorer:sc.name}); if(ps[`${k2}_${sc.name}`]){ps[`${k2}_${sc.name}`].goals++;ps[`${k2}_${sc.name}`].sum+=1.2;}}
+        ev.push({min:24,side:"home",type:"shot",fromX:360,fromY:240,toX:545,toY:160,text:`${t1.name} sağdan şut çekti, aut!`});
+        ev.push({min:61,side:"away",type:"shot",fromX:240,fromY:90,toX:55,toY:170,text:`${t2.name} tehlikeli geldi, kaleci kurtardı.`});
+        ev.sort((a,b)=>a.min-b.min);
+        [...r1.map(x=>({k:k1,p:x})),...r2.map(x=>({k:k2,p:x}))].forEach(({k,p})=>{const s=ps[`${k}_${p.name}`];if(s){s.apps++;s.sum+=6.5;}});
+        matches.push({ t1:t1.name, t2:t2.name, g1, g2, poss1, poss2:100-poss1, shots1:g1+4, shots2:g2+3, events:ev, r1, r2 });
+      }
+      const table = Object.values(stats).sort((a,b)=>b.pts-a.pts);
+      const ratings = Object.values(ps).map(x=>({...x, avgRating: x.apps?Math.min(10,Number((x.sum/x.apps).toFixed(1))):6.0})).sort((a,b)=>b.avgRating-a.avgRating);
+      await update(ref(db, `rooms/${currentRoomCode}`), { status:"simulated", simulation:{ table, scorers:ratings.filter(x=>x.goals>0).slice(0,8), assists:[], cleanSheets:Object.values(cs), ratings:ratings.slice(0,12), featuredMatch:matches[0]||null } });
+    }
+    function playLiveFM(m) {
+      if(!m)return; if(liveInterval)clearInterval(liveInterval);
+      $("homeSquadTitle").textContent=m.t1; $("awaySquadTitle").textContent=m.t2;
+      $("homeSquadList").innerHTML=(m.r1||[]).map(p=>`<div class="fm-squad-item"><span>${p.name}</span><strong style="color:var(--gold);">${p.ovr}</strong></div>`).join("");
+      $("awaySquadList").innerHTML=(m.r2||[]).map(p=>`<div class="fm-squad-item"><span>${p.name}</span><strong style="color:var(--gold);">${p.ovr}</strong></div>`).join("");
+      $("liveStatsBars").innerHTML=`<div class="stat-bar-wrap"><div class="stat-bar-label"><span>Topla Oynama: %${m.poss1}</span><span>%${m.poss2}</span></div><div class="stat-bar"><div class="stat-bar-home" style="width:${m.poss1}%"></div><div class="stat-bar-away" style="width:${m.poss2}%"></div></div></div>`;
+      let idx=0,s1=0,s2=0; $("liveMatchScore").textContent=`${m.t1} 0 - 0 ${m.t2}`; $("liveCommentaryBox").innerHTML="<div>0' Başladı</div>";
+      liveInterval=setInterval(()=>{
+        if(idx>=m.events.length){$("liveMinuteBadge").textContent="MS";$("liveMatchScore").textContent=`${m.t1} ${m.g1} - ${m.g2} ${m.t2}`;clearInterval(liveInterval);return;}
+        const ev=m.events[idx++]; $("liveMinuteBadge").textContent=ev.min+"'";
+        $("fmBall").setAttribute("cx",ev.toX); $("fmBall").setAttribute("cy",ev.toY);
+        $("fmArrowLayer").innerHTML=`<line x1="${ev.fromX}" y1="${ev.fromY}" x2="${ev.toX}" y2="${ev.toY}" stroke="${ev.type==='goal'?'#fbbf24':'#22e58b'}" stroke-width="4" stroke-dasharray="6,4" marker-end="${ev.type==='goal'?'url(#arrowGold)':'url(#arrowGreen)'}"/>`;
+        $("liveEventText").textContent=ev.min+"' "+ev.text;
+        if(ev.type==="goal"){if(ev.side==="home")s1++;else s2++; $("liveMatchScore").textContent=`${m.t1} ${s1} - ${s2} ${m.t2}`; showToast(ev.text,true);}
+        $("liveCommentaryBox").innerHTML=`<div>${ev.min}' ${ev.text}</div>`+$("liveCommentaryBox").innerHTML;
+      }, Math.max(250, Math.round(2000/simSpeed)));
+    }
+    function renderSimulation(sim) {
+      $("simSummaryBadge").textContent = `ŞAMPİYON: ${sim.table?.[0]?.name||"-"}`;
+      $("standingsBody").innerHTML = (sim.table||[]).map(t=>`<tr><td><strong>${t.name}</strong></td><td>${t.power}</td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gf-t.ga}</td><td><strong style="color:var(--accent);">${t.pts}</strong></td></tr>`).join("");
+      $("topScorersBody").innerHTML = (sim.scorers||[]).map(s=>`<tr><td>${s.name}</td><td>${s.team}</td><td>${s.goals}</td></tr>`).join("") || '<tr><td colspan="3">-</td></tr>';
+      $("topAssistsBody").innerHTML = '<tr><td colspan="3" class="muted">-</td></tr>';
+      $("topCsBody").innerHTML = (sim.cleanSheets||[]).map(c=>`<tr><td>${c.label}</td><td>${c.cs}</td></tr>`).join("");
+      $("playerRatingsBody").innerHTML = (sim.ratings||[]).map(r=>`<tr><td>${r.name}</td><td>${r.team}</td><td>${r.goals}</td><td>${r.assists}</td><td><strong style="color:var(--gold);">${r.avgRating}/10</strong></td></tr>`).join("");
+      if(sim.featuredMatch && $("liveMinuteBadge").textContent==="0'") playLiveFM(sim.featuredMatch);
+    }
 
-    function renderPitch(targetPlayer, isMeViewing) {
-      const formKey = targetPlayer.formation || "433";
-      $("formationSelect").value = formKey;
-      $("formationSelect").disabled = !isMeViewing;
-      const rosterArr = targetPlayer.roster ? Object.values(targetPlayer.roster) : [];
-      const lineup = targetPlayer.lineup || {};
-      const rows = FORMATIONS[formKey] || FORMATIONS["433"];
-      $("pitchBox").innerHTML = rows.map((row) => `
-        <div class="pitch-row">
-          ${row.map((slot) => {
-            const pIdx = lineup[slot.id];
-            const pl = (pIdx !== undefined && rosterArr[pIdx]) ? rosterArr[pIdx] : null;
-            return `<div class="slot ${pl ? "filled" : ""}" data-slot="${slot.id}">
-              <div class="slot-pos">${pl ? (pl.positions || []).join("/") : slot.label}</div>
-              <div class="slot-name">${pl ? pl.name.split(" ").slice(-1)[0] : "Boş"}</div>
-              <div class="slot-ovr">${pl ? pl.ovr + " OVR" : slot.label}</div>
-            </div>`;
-          }).join("")}
+    // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU ============
+    const LEAGUES_321 = {
+      "Süper Lig": ["Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor"],
+      "LaLiga": ["Real Madrid", "Barcelona", "Atletico Madrid", "Leganés"],
+      "Premier Lig": ["Manchester United", "Manchester City", "Arsenal", "Chelsea", "Liverpool"],
+      "Serie A": ["Inter", "Milan", "Juventus", "Napoli"],
+      "Ligue 1": ["PSG", "FC Metz", "Lyon", "Marseille"]
+    };
+    const SHARED_DB = [
+      { name: "Mesut Özil", pop: 95, clubs: ["Real Madrid", "Arsenal", "Fenerbahçe"] },
+      { name: "Arda Güler", pop: 96, clubs: ["Fenerbahçe", "Real Madrid"] },
+      { name: "Nicolas Anelka", pop: 90, clubs: ["PSG", "Arsenal", "Real Madrid", "Manchester City", "Chelsea", "Fenerbahçe", "Juventus"] },
+      { name: "Roberto Carlos", pop: 96, clubs: ["Inter", "Real Madrid", "Fenerbahçe"] },
+      { name: "Franck Ribéry", pop: 93, clubs: ["FC Metz", "Galatasaray", "Marseille"] },
+      { name: "Sadio Mané", pop: 94, clubs: ["FC Metz", "Liverpool"] },
+      { name: "Samuel Eto'o", pop: 95, clubs: ["Real Madrid", "Leganés", "Barcelona", "Inter", "Chelsea"] },
+      { name: "Zlatan Ibrahimović", pop: 97, clubs: ["Juventus", "Inter", "Barcelona", "Milan", "PSG", "Manchester United"] },
+      { name: "Kylian Mbappé", pop: 99, clubs: ["PSG", "Real Madrid"] },
+      { name: "Cristiano Ronaldo", pop: 100, clubs: ["Manchester United", "Real Madrid", "Juventus"] },
+      { name: "Lionel Messi", pop: 100, clubs: ["Barcelona", "PSG"] },
+      { name: "Edin Džeko", pop: 89, clubs: ["Manchester City", "Inter", "Fenerbahçe"] },
+      { name: "Victor Osimhen", pop: 94, clubs: ["Napoli", "Galatasaray"] },
+      { name: "Mauro Icardi", pop: 92, clubs: ["Inter", "PSG", "Galatasaray"] },
+      { name: "Didier Drogba", pop: 95, clubs: ["Marseille", "Chelsea", "Galatasaray"] },
+      { name: "Wesley Sneijder", pop: 93, clubs: ["Real Madrid", "Inter", "Galatasaray"] },
+      { name: "Martin Braithwaite", pop: 82, clubs: ["Leganés", "Barcelona"] }
+    ];
+    let t321League = "Süper Lig", t321Picked = [], t321Scores = [0,0], t321Timer = null;
+
+    function render321Leagues() {
+      const leagues = Object.keys(LEAGUES_321);
+      $("t321LeagueTabs").innerHTML = leagues.map(l => `<button class="tab-btn ${l===t321League?"active":""}" data-l="${l}">${l}</button>`).join("");
+      $("t321LeagueTabs").querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => { t321League = b.dataset.l; render321Leagues(); }));
+      $("t321ClubGrid").innerHTML = (LEAGUES_321[t321League]||[]).map(c => `<button class="club-btn ${t321Picked.includes(c)?"picked":""}" data-c="${c}">⚽ ${c}</button>`).join("");
+      $("t321ClubGrid").querySelectorAll(".club-btn").forEach(b => b.addEventListener("click", () => {
+        if (t321Picked.length >= 2) return;
+        const c = b.dataset.c;
+        if (!t321Picked.includes(c)) t321Picked.push(c);
+        $("t321PickedClubs").textContent = t321Picked.join(" vs ");
+        render321Leagues();
+        if (t321Picked.length === 2) start321Countdown();
+      }));
+    }
+    function start321Round() {
+      t321Picked = []; $("t321PickedClubs").textContent = "Yok";
+      $("t321PickArea").classList.remove("hidden"); $("t321CountdownArea").classList.add("hidden"); $("t321GuessArea").classList.add("hidden");
+      $("t321ResultMsg").textContent = ""; $("t321GuessInput").value = "";
+      let pLeft = Number($("t321PickTime").value); $("t321PickTimer").textContent = pLeft;
+      clearInterval(t321Timer);
+      t321Timer = setInterval(() => {
+        pLeft--; $("t321PickTimer").textContent = pLeft;
+        if (pLeft <= 0) clearInterval(t321Timer);
+      }, 1000);
+      render321Leagues();
+    }
+    function start321Countdown() {
+      clearInterval(t321Timer);
+      $("t321PickArea").classList.add("hidden"); $("t321CountdownArea").classList.remove("hidden");
+      let n = 3; $("t321BigNum").textContent = n;
+      const cd = setInterval(() => {
+        n--;
+        if (n <= 0) {
+          clearInterval(cd);
+          $("t321CountdownArea").classList.add("hidden"); $("t321GuessArea").classList.remove("hidden");
+          $("t321MatchupTitle").textContent = `${t321Picked[0]} vs ${t321Picked[1]}`;
+          let gLeft = Number($("t321GuessTime").value); $("t321GuessTimer").textContent = gLeft;
+          t321Timer = setInterval(() => {
+            gLeft--; $("t321GuessTimer").textContent = gLeft;
+            if (gLeft <= 0) { clearInterval(t321Timer); reveal321Answer(); }
+          }, 1000);
+        } else $("t321BigNum").textContent = n;
+      }, 900);
+    }
+    function getCommon321() {
+      if (t321Picked.length < 2) return [];
+      return SHARED_DB.filter(p => p.clubs.includes(t321Picked[0]) && p.clubs.includes(t321Picked[1])).sort((a,b)=>b.pop-a.pop);
+    }
+    function check321Guess(playerIdx) {
+      const g = $("t321GuessInput").value.trim().toLowerCase(); if (!g) return;
+      const matches = getCommon321();
+      const found = matches.find(p => p.name.toLowerCase().includes(g));
+      if (found) {
+        clearInterval(t321Timer); t321Scores[playerIdx]++;
+        $("t321Score1").textContent = t321Scores[0]; $("t321Score2").textContent = t321Scores[1];
+        $("t321ResultMsg").textContent = `DOĞRU! Oyuncu ${playerIdx+1} kazandı → ${found.name}`;
+        showToast(`DOĞRU! ${found.name}`, true);
+      } else $("t321ResultMsg").textContent = "Yanlış veya havuzda eşleşmedi, devam!";
+    }
+    function reveal321Answer() {
+      const matches = getCommon321();
+      $("t321ResultMsg").textContent = matches.length ? `Süre bitti! Bu oyuncu vardı: ${matches[0].name}` : "Bu iki kulüp arasında kayıtlı ortak oyuncu bulunamadı.";
+    }
+
+    // ============ 3. OYUN: "KAPALI KUTULAR" (DISCORD) ============
+    const BOX_QUESTIONS = [
+      { text: "En çok KIRMIZI KART gören oyuncu?", stat: "red", mode: "max" },
+      { text: "En çok SARI KART gören oyuncu?", stat: "yellow", mode: "max" },
+      { text: "En çok GOL atan oyuncu?", stat: "goals", mode: "max" },
+      { text: "En çok ASİST yapan oyuncu?", stat: "assists", mode: "max" },
+      { text: "En çok MAÇA çıkan oyuncu?", stat: "apps", mode: "max" },
+      { text: "En çok FARKLI KULÜPTE oynayan oyuncu?", stat: "clubs", mode: "max" },
+      { text: "En AZ kırmızı kart gören oyuncu?", stat: "red", mode: "min" },
+      { text: "En YÜKSEK ratingli oyuncu?", stat: "ovr", mode: "max" }
+    ];
+    let boxState = { players: [], phase: 1, boxes: [], questions: [], turnStep: 0, activeQ: null, blocksUsed: [], currentChoices: [], blockedFlags: [] };
+
+    function getSnakePlayerIndex(step, n) {
+      const cycle = Math.floor(step / n);
+      const pos = step % n;
+      return cycle % 2 === 0 ? pos : (n - 1 - pos);
+    }
+    function startBoxesGame() {
+      const n = Number($("boxPlayerCount").value);
+      const names = [$("boxP1Name").value, $("boxP2Name").value, $("boxP3Name").value, $("boxP4Name").value].slice(0, n);
+      const pool = buildDeck($("boxPoolMode").value, 240);
+      const boxCount = Number($("boxCountSelect").value);
+      const qCount = Number($("boxQuestionCount").value);
+      boxState = {
+        players: names.map(name => ({ name, score: 0, roster: [], blocksLeft: 2 })),
+        phase: 1, turnStep: 0, activeQ: null,
+        boxes: shuffle(pool).slice(0, boxCount).map((p, i) => ({ num: i+1, opened: false, player: p })),
+        questions: shuffle(Array.from({length: qCount}, (_, i) => BOX_QUESTIONS[i % BOX_QUESTIONS.length])).map((q, i) => ({ num: i+1, opened: false, q }))
+      };
+      $("boxesSetupArea").classList.add("hidden"); $("boxesGameArea").classList.remove("hidden"); $("boxQuestionPanel").classList.add("hidden");
+      renderBoxes();
+    }
+    function renderBoxes() {
+      const n = boxState.players.length;
+      const curIdx = getSnakePlayerIndex(boxState.turnStep, n);
+      $("boxPhaseBadge").textContent = boxState.phase === 1 ? "PART 1: YILAN DRAFT" : "PART 2: SORU KUTULARI";
+      $("boxTurnBadge").textContent = boxState.phase === 1 ? `Sıra: ${boxState.players[curIdx].name}` : "Bir soru kutusu seçin";
+      $("boxGoPart2Btn").classList.toggle("hidden", boxState.phase === 2);
+
+      $("boxSquadsSidebar").innerHTML = boxState.players.map((pl, idx) => `
+        <div class="box-squad-card ${boxState.phase===1 && idx===curIdx ? "turn-active" : ""}">
+          <div class="row" style="justify-content:space-between;">
+            <strong>${pl.name}</strong>
+            <span class="badge gold">${pl.score} P | Blok: ${pl.blocksLeft}</span>
+          </div>
+          <div class="pill-list">${pl.roster.map(r => `<span class="pill">${r.name} (${r.ovr})</span>`).join("") || '<span class="muted">Boş</span>'}</div>
         </div>
       `).join("");
 
-      if (isMeViewing) {
-        $("pitchBox").querySelectorAll(".slot").forEach((el) => {
-          el.addEventListener("click", async () => {
-            if (selectedRosterIdx === null) return;
-            const slotId = el.dataset.slot;
-            const newLineup = { ...(targetPlayer.lineup || {}) };
-            Object.keys(newLineup).forEach((k) => { if (newLineup[k] === selectedRosterIdx) delete newLineup[k]; });
-            newLineup[slotId] = selectedRosterIdx;
-            selectedRosterIdx = null;
-            await update(ref(db, `rooms/${currentRoomCode}/players/${myKey}`), { lineup: newLineup });
-          });
-        });
-      }
-    }
-
-    function renderAuction(data) {
-      const deck = Array.isArray(data.deck) ? data.deck : Object.values(data.deck || {});
-      $("totalRounds").textContent = deck.length;
-      if (data.status === "finished") {
-        $("timerDisplay").textContent = "BİTTİ"; $("pName").textContent = "Açık Artırma Bitti"; $("pClubPos").textContent = "Turnuvayı başlatabilirsin."; $("pOvr").textContent = "✓"; $("lowCostBadge").classList.add("hidden");
+      if (boxState.phase === 1) {
+        $("boxGrid").innerHTML = boxState.boxes.map((b, i) => `
+          <div class="m-box ${b.opened ? "opened" : ""} ${b.opened && b.player.ovr >= 88 ? "gold-card" : ""}" data-i="${i}">
+            ${b.opened ? `<div><strong>${b.player.name}</strong><div style="color:var(--gold);">${b.player.ovr} OVR</div></div>` : b.num}
+          </div>
+        `).join("");
+        $("boxGrid").querySelectorAll(".m-box").forEach(el => el.addEventListener("click", () => {
+          const i = Number(el.dataset.i); const b = boxState.boxes[i]; if (b.opened) return;
+          b.opened = true;
+          const pIdx = getSnakePlayerIndex(boxState.turnStep, boxState.players.length);
+          boxState.players[pIdx].roster.push(b.player);
+          boxState.turnStep++;
+          showToast(`${boxState.players[pIdx].name} → ${b.player.name} (${b.player.ovr})`, b.player.ovr >= 88);
+          renderBoxes();
+        }));
       } else {
-        const p = deck[data.round || 0];
-        if (p) {
-          $("roundNum").textContent = (data.round || 0) + 1;
-          $("pName").textContent = p.name;
-          $("pClubPos").textContent = `${(p.positions || []).join(" / ")} • ${p.club}`;
-          $("pBasePrice").textContent = p.base + "M€";
-          $("pTier").textContent = p.tier; $("pOvr").textContent = p.ovr;
-          $("lowCostBadge").classList.toggle("hidden", p.base > 4);
-        }
+        $("boxGrid").innerHTML = boxState.questions.map((qb, i) => `
+          <div class="m-box ${qb.opened ? "opened gold-card" : ""}" data-q="${i}">${qb.opened ? "AÇILDI" : "❓ " + qb.num}</div>
+        `).join("");
+        $("boxGrid").querySelectorAll(".m-box").forEach(el => el.addEventListener("click", () => {
+          const i = Number(el.dataset.q); const qb = boxState.questions[i]; if (qb.opened) return;
+          qb.opened = true; boxState.activeQ = qb.q;
+          openQuestionPanel(qb.q); renderBoxes();
+        }));
       }
-      $("currentBid").textContent = (data.currentBid || 0) + "M€";
-      $("highestBidder").textContent = data.highestBidder || "Henüz yok";
-      const playersObj = data.players || {};
-      if (!playersObj[viewingPlayerKey]) viewingPlayerKey = Object.keys(playersObj)[0];
-      $("playerTabs").innerHTML = Object.entries(playersObj).map(([k, pl]) => `<button class="tab-btn ${k === viewingPlayerKey ? "active" : ""}" data-key="${k}">${pl.name}${k === myKey ? " (Sen)" : ""}</button>`).join("");
-      $("playerTabs").querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => { viewingPlayerKey = btn.dataset.key; selectedRosterIdx = null; renderAuction(roomCache); }));
-      const target = playersObj[viewingPlayerKey];
-      const isMeViewing = viewingPlayerKey === myKey;
-      if (target) {
-        $("viewingBudget").textContent = `Bütçe: ${target.cash}M€`;
-        renderPitch(target, isMeViewing);
-        const rosterArr = target.roster ? Object.values(target.roster) : [];
-        $("viewingRosterList").innerHTML = rosterArr.length ? rosterArr.map((r, i) => `<span class="pill ${isMeViewing && selectedRosterIdx === i ? "selected" : ""}" data-idx="${i}">${(r.positions || []).join("/")} • ${r.name} (${r.ovr})</span>`).join("") : '<span class="muted">Henüz oyuncu yok.</span>';
-        if (isMeViewing) $("viewingRosterList").querySelectorAll(".pill").forEach((el) => el.addEventListener("click", () => { selectedRosterIdx = Number(el.dataset.idx); renderAuction(roomCache); }));
-      }
-      $("logBox").innerHTML = (data.logs ? Object.values(data.logs).reverse().slice(0, 20) : []).map((m) => `<div>• ${m}</div>`).join("");
     }
-
-    async function startAuction() {
-      if (!currentRoomCode || !roomCache) return;
-      const st = roomCache.settings || { poolMode: "mixed", budget: 150, poolSize: 120, duration: 15 };
-      const freshDeck = buildDeck(st.poolMode || "mixed", st.poolSize);
-      const firstPlayer = freshDeck[0];
-      const updates = {
-        status: "auction", round: 0, deck: freshDeck,
-        currentBid: firstPlayer.base, highestBidder: "", highestBidderKey: "",
-        roundEndsAt: Date.now() + (st.duration * 1000)
-      };
-      Object.keys(roomCache.players || {}).forEach((k) => { updates[`players/${k}/cash`] = st.budget; });
-      await update(ref(db, `rooms/${currentRoomCode}`), updates);
-      await addLog(`Açık artırma başladı! (${poolModeLabel(st.poolMode)} • ${st.poolSize} oyuncu • ${st.duration} sn)`);
+    function openQuestionPanel(q) {
+      $("boxQuestionPanel").classList.remove("hidden");
+      $("boxCurrentQ").textContent = `SORU: ${q.text}`;
+      $("boxRoundResult").textContent = "";
+      boxState.blockedFlags = boxState.players.map(() => false);
+      $("boxAnswerRows").innerHTML = boxState.players.map((pl, idx) => `
+        <div class="row" style="justify-content:space-between; background:#0a1714; padding:8px; border-radius:8px;">
+          <strong style="min-width:110px;">${pl.name}</strong>
+          <select id="boxSel_${idx}" style="flex:1;">
+            ${pl.roster.map((r, ri) => `<option value="${ri}">${r.name}</option>`).join("") || '<option value="-1">Oyuncu yok</option>'}
+          </select>
+          <button class="danger boxBlockBtn" data-target="${idx}" style="padding:6px 10px; font-size:0.76rem;">Blokla</button>
+        </div>
+      `).join("");
+      $("boxAnswerRows").querySelectorAll(".boxBlockBtn").forEach(btn => btn.addEventListener("click", () => {
+        const t = Number(btn.dataset.target);
+        boxState.blockedFlags[t] = !boxState.blockedFlags[t];
+        btn.textContent = boxState.blockedFlags[t] ? "BLOKLANDI ✖" : "Blokla";
+        btn.classList.toggle("secondary", boxState.blockedFlags[t]);
+      }));
     }
-
-    async function placeBid(inc) {
-      if (!roomCache || roomCache.status !== "auction") return;
-      const meData = roomCache.players && roomCache.players[myKey];
-      if (!meData) return;
-      const nextAmount = roomCache.highestBidder ? roomCache.currentBid + inc : roomCache.currentBid;
-      if (meData.cash < nextAmount) { alert("Bütçen yetmiyor!"); return; }
-      const now = Date.now();
-      const rem = Math.max(0, roomCache.roundEndsAt - now);
-      const newEndsAt = rem < 5000 ? now + rem + 5000 : roomCache.roundEndsAt;
-      await update(ref(db, `rooms/${currentRoomCode}`), { currentBid: nextAmount, highestBidder: me, highestBidderKey: myKey, roundEndsAt: newEndsAt });
-    }
-
-    async function finishRound() {
-      if (!isHost || !roomCache || roomCache.status !== "auction") return;
-      const data = roomCache;
-      const deck = Array.isArray(data.deck) ? data.deck : Object.values(data.deck || {});
-      const currentP = deck[data.round || 0];
-      const dur = (data.settings?.duration || 15) * 1000;
-      await update(ref(db, `rooms/${currentRoomCode}`), { roundEndsAt: 0 });
-      if (currentP && data.highestBidderKey && data.players[data.highestBidderKey]) {
-        const winner = data.players[data.highestBidderKey];
-        await update(ref(db, `rooms/${currentRoomCode}/players/${data.highestBidderKey}`), { cash: winner.cash - data.currentBid });
-        await push(ref(db, `rooms/${currentRoomCode}/players/${data.highestBidderKey}/roster`), { ...currentP, paid: data.currentBid });
-        await addLog(`SATILDI! ${currentP.name} → ${winner.name} (${data.currentBid}M€)`);
-      }
-      const nextRound = (data.round || 0) + 1;
-      if (nextRound >= deck.length) { await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" }); return; }
-      const nextP = deck[nextRound];
-      await update(ref(db, `rooms/${currentRoomCode}`), { round: nextRound, currentBid: nextP.base, highestBidder: "", highestBidderKey: "", roundEndsAt: Date.now() + dur });
-    }
-
-    async function runSimulation() {
-      if (!isHost || !roomCache) return;
-      const entries = Object.entries(roomCache.players || {});
-      if (entries.length < 2) { alert("En az 2 oyuncu lazım!"); return; }
-      const format = roomCache.settings?.format || "both";
-      const stats = {}, playerStats = {}, csStats = {}, allMatches = [];
-
-      entries.forEach(([k, pl]) => {
-        const rList = pl.roster ? Object.values(pl.roster) : [];
-        const avg = rList.length ? rList.reduce((s, p) => s + p.ovr, 0) / rList.length : 60;
-        stats[k] = { name: pl.name, power: Math.round(avg), p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 };
-        const gk = rList.find((x) => (x.positions || []).includes("GK"));
-        csStats[k] = { label: gk ? `${gk.name} (${pl.name})` : `${pl.name} (Kalecisiz)`, cs: 0 };
-        rList.forEach((item) => { playerStats[`${k}_${item.name}`] = { name: item.name, team: pl.name, goals: 0, assists: 0, ratingSum: 0, apps: 0 }; });
+    function scoreBoxRound() {
+      const q = boxState.activeQ; if (!q) return;
+      const n = boxState.players.length;
+      const ptsTable = n === 3 ? [3, 2, 1] : [4, 3, 2, 1];
+      const entries = boxState.players.map((pl, idx) => {
+        const ri = Number($(`boxSel_${idx}`).value);
+        const card = ri >= 0 ? pl.roster[ri] : null;
+        const val = (card && !boxState.blockedFlags[idx]) ? (card[q.stat] ?? 0) : -999999;
+        return { idx, name: pl.name, card: card?.name || "Yok", val, blocked: boxState.blockedFlags[idx] };
       });
-
-      const rounds = format === "double" ? 2 : 1;
-      for (let r = 0; r < rounds; r++) {
-        for (let i = 0; i < entries.length; i++) {
-          for (let j = i + 1; j < entries.length; j++) {
-            const [k1, pl1] = entries[i], [k2, pl2] = entries[j];
-            const t1 = stats[k1], t2 = stats[k2];
-            const diff = (t1.power - t2.power) / 14;
-            const g1 = Math.max(0, Math.round(Math.random() * 3 + diff));
-            const g2 = Math.max(0, Math.round(Math.random() * 3 - diff));
-            const poss1 = Math.min(72, Math.max(28, Math.round(50 + diff * 12 + (Math.random() * 8 - 4))));
-            const shots1 = Math.max(g1 + 3, Math.round(8 + diff * 3 + Math.random() * 5));
-            const shots2 = Math.max(g2 + 3, Math.round(8 - diff * 3 + Math.random() * 5));
-
-            t1.p++; t2.p++; t1.gf += g1; t1.ga += g2; t2.gf += g2; t2.ga += g1;
-            if (g1 > g2) { t1.w++; t2.l++; t1.pts += 3; } else if (g2 > g1) { t2.w++; t1.l++; t2.pts += 3; } else { t1.d++; t2.d++; t1.pts++; t2.pts++; }
-            if (g2 === 0) csStats[k1].cs++; if (g1 === 0) csStats[k2].cs++;
-
-            const r1 = pl1.roster ? Object.values(pl1.roster) : [], r2 = pl2.roster ? Object.values(pl2.roster) : [];
-            const events = [];
-            const addAttack = (side, teamName, text, isGoal, scorerName) => {
-              const min = Math.floor(Math.random() * 86) + 2;
-              const fromX = side === "home" ? (260 + Math.random() * 140) : (200 + Math.random() * 140);
-              const fromY = 60 + Math.random() * 220;
-              const toX = side === "home" ? (isGoal ? 582 : 520 + Math.random() * 40) : (isGoal ? 18 : 40 + Math.random() * 40);
-              const toY = isGoal ? (145 + Math.random() * 50) : (85 + Math.random() * 170);
-              events.push({ min, side, team: teamName, type: isGoal ? "goal" : "shot", fromX, fromY, toX, toY, text, scorer: scorerName || "" });
-            };
-            const genGoals = (rList, k, name, side, cnt) => {
-              for (let g = 0; g < cnt; g++) {
-                const sc = rList.length ? rList[Math.floor(Math.random() * rList.length)] : { name: "Oyuncu" };
-                addAttack(side, name, `GOL! ${sc.name} (${name}) sağdan vurdu ve ağlara gönderdi!`, true, sc.name);
-                if (playerStats[`${k}_${sc.name}`]) { playerStats[`${k}_${sc.name}`].goals++; playerStats[`${k}_${sc.name}`].ratingSum += 1.2; }
-                const as = rList.filter((x) => x.name !== sc.name);
-                if (as.length && Math.random() < 0.75) {
-                  const aP = as[Math.floor(Math.random() * as.length)];
-                  if (playerStats[`${k}_${aP.name}`]) { playerStats[`${k}_${aP.name}`].assists++; playerStats[`${k}_${aP.name}`].ratingSum += 0.7; }
-                }
-              }
-            };
-            genGoals(r1, k1, t1.name, "home", g1);
-            genGoals(r2, k2, t2.name, "away", g2);
-            for (let s = 0; s < 3; s++) {
-              addAttack("home", t1.name, `${t1.name} hızlı atağa çıktı, şut kalecide kaldı.`, false);
-              addAttack("away", t2.name, `${t2.name} kanattan orta kesti, tehlikeli şut!`, false);
-            }
-            events.sort((a, b) => a.min - b.min);
-            [...r1.map((x) => ({ k: k1, p: x })), ...r2.map((x) => ({ k: k2, p: x }))].forEach(({ k, p }) => {
-              const ps = playerStats[`${k}_${p.name}`]; if (ps) { ps.apps++; ps.ratingSum += 6.2 + (Math.random() * 1.4 - 0.3); }
-            });
-            allMatches.push({ t1: t1.name, t2: t2.name, g1, g2, poss1, poss2: 100 - poss1, shots1, shots2, events, r1, r2 });
-          }
-        }
-      }
-
-      const table = Object.values(stats).sort((a, b) => (b.pts - a.pts) || ((b.gf - b.ga) - (a.gf - a.ga)));
-      const ratings = Object.values(playerStats).map((x) => ({ ...x, avgRating: x.apps ? Math.min(10, Number((x.ratingSum / x.apps).toFixed(1))) : 6.0 })).sort((a, b) => b.avgRating - a.avgRating);
-      await update(ref(db, `rooms/${currentRoomCode}`), {
-        status: "simulated",
-        simulation: {
-          table,
-          scorers: ratings.filter((x) => x.goals > 0).sort((a, b) => b.goals - a.goals).slice(0, 8),
-          assists: ratings.filter((x) => x.assists > 0).sort((a, b) => b.assists - a.assists).slice(0, 8),
-          cleanSheets: Object.values(csStats).sort((a, b) => b.cs - a.cs).slice(0, 8),
-          ratings: ratings.slice(0, 16),
-          featuredMatch: allMatches[0] || null
-        }
-      });
+      entries.sort((a, b) => q.mode === "max" ? b.val - a.val : a.val - b.val);
+      const summary = entries.map((e, rank) => {
+        const add = e.blocked || e.val === -999999 ? 0 : (ptsTable[rank] || 0);
+        boxState.players[e.idx].score += add;
+        return `${e.name} (${e.card}: ${e.blocked ? "BLOK" : e.val}) +${add}P`;
+      }).join(" | ");
+      $("boxRoundResult").textContent = summary;
+      renderBoxes();
     }
 
-    function playLiveFM(m) {
-      if (!m) return;
-      if (liveInterval) clearInterval(liveInterval);
-      $("homeSquadTitle").textContent = m.t1;
-      $("awaySquadTitle").textContent = m.t2;
-      $("homeSquadList").innerHTML = (m.r1 || []).map((p) => `<div class="fm-squad-item"><span>${p.name}</span><strong style="color:var(--gold);">${p.ovr}</strong></div>`).join("") || '<div class="muted">Kadro boş</div>';
-      $("awaySquadList").innerHTML = (m.r2 || []).map((p) => `<div class="fm-squad-item"><span>${p.name}</span><strong style="color:var(--gold);">${p.ovr}</strong></div>`).join("") || '<div class="muted">Kadro boş</div>';
-
-      $("liveMatchScore").textContent = `${m.t1} 0 - 0 ${m.t2}`;
-      $("liveCommentaryBox").innerHTML = `<div>0' Maç başladı!</div>`;
-      $("liveStatsBars").innerHTML = `
-        <div class="stat-bar-wrap"><div class="stat-bar-label"><span>Topla Oynama: %${m.poss1}</span><span>%${m.poss2}</span></div><div class="stat-bar"><div class="stat-bar-home" style="width:${m.poss1}%"></div><div class="stat-bar-away" style="width:${m.poss2}%"></div></div></div>
-        <div class="stat-bar-wrap"><div class="stat-bar-label"><span>Şut: ${m.shots1}</span><span>${m.shots2}</span></div><div class="stat-bar"><div class="stat-bar-home" style="width:${Math.round((m.shots1/(m.shots1+m.shots2))*100)}%"></div><div class="stat-bar-away" style="width:${Math.round((m.shots2/(m.shots1+m.shots2))*100)}%"></div></div></div>
-      `;
-
-      let idx = 0, sc1 = 0, sc2 = 0;
-      const stepMs = Math.max(250, Math.round(2000 / simSpeed));
-      liveInterval = setInterval(() => {
-        if (idx >= m.events.length) {
-          $("liveMinuteBadge").textContent = "MS";
-          $("liveMatchScore").textContent = `${m.t1} ${m.g1} - ${m.g2} ${m.t2}`;
-          $("liveEventText").textContent = "90' Maç sona erdi!";
-          clearInterval(liveInterval);
-          return;
-        }
-        const ev = m.events[idx++];
-        $("liveMinuteBadge").textContent = `${ev.min}'`;
-        $("fmBall").setAttribute("cx", ev.toX);
-        $("fmBall").setAttribute("cy", ev.toY);
-        const marker = ev.type === "goal" ? "url(#arrowGold)" : "url(#arrowGreen)";
-        const stroke = ev.type === "goal" ? "#fbbf24" : "#22e58b";
-        $("fmArrowLayer").innerHTML = `<line x1="${ev.fromX}" y1="${ev.fromY}" x2="${ev.toX}" y2="${ev.toY}" stroke="${stroke}" stroke-width="4" stroke-dasharray="6,4" marker-end="${marker}" />`;
-        $("liveEventText").textContent = `${ev.min}' ${ev.text}`;
-        if (ev.type === "goal") {
-          if (ev.side === "home") sc1++; else sc2++;
-          $("liveMatchScore").textContent = `${m.t1} ${sc1} - ${sc2} ${m.t2}`;
-          showToast(`${ev.min}' GOL! ${ev.scorer}`, true);
-        }
-        $("liveCommentaryBox").innerHTML = `<div>${ev.min}' ${ev.type === "goal" ? "<strong style='color:var(--gold);'>" + ev.text + "</strong>" : ev.text}</div>` + $("liveCommentaryBox").innerHTML;
-      }, stepMs);
-    }
-
-    function renderSimulation(sim) {
-      $("simSummaryBadge").textContent = `ŞAMPİYON: ${sim.table?.[0]?.name || "-"}`;
-      $("standingsBody").innerHTML = (sim.table || []).map((t) => `<tr><td><strong>${t.name}</strong></td><td>${t.power}</td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gf - t.ga}</td><td><strong style="color:var(--accent);">${t.pts}</strong></td></tr>`).join("");
-      $("topScorersBody").innerHTML = (sim.scorers || []).map((s) => `<tr><td>${s.name}</td><td>${s.team}</td><td><strong>${s.goals}</strong></td></tr>`).join("") || '<tr><td colspan="3" class="muted">-</td></tr>';
-      $("topAssistsBody").innerHTML = (sim.assists || []).map((a) => `<tr><td>${a.name}</td><td>${a.team}</td><td><strong>${a.assists}</strong></td></tr>`).join("") || '<tr><td colspan="3" class="muted">-</td></tr>';
-      $("topCsBody").innerHTML = (sim.cleanSheets || []).map((c) => `<tr><td>${c.label}</td><td><strong>${c.cs}</strong></td></tr>`).join("");
-      $("playerRatingsBody").innerHTML = (sim.ratings || []).map((r) => `<tr><td>${r.name}</td><td>${r.team}</td><td>${r.goals}</td><td>${r.assists}</td><td><strong style="color:var(--gold);">${r.avgRating} / 10</strong></td></tr>`).join("");
-      if (sim.featuredMatch && $("liveMinuteBadge").textContent === "0'") playLiveFM(sim.featuredMatch);
-    }
-
+    // ============ GLOBAL EVENTLER ============
     $("brandHomeBtn").addEventListener("click", () => showScreen("landingScreen"));
+    $("navHubBtn").addEventListener("click", () => showScreen("hubScreen"));
     $("enterHubBtn").addEventListener("click", () => showScreen("hubScreen"));
     $("openAuctionLoginBtn").addEventListener("click", () => showScreen("loginScreen"));
-    $("backToHubBtn").addEventListener("click", () => showScreen("hubScreen"));
+    $("open321Btn").addEventListener("click", () => { showScreen("game321Screen"); render321Leagues(); });
+    $("openBoxesBtn").addEventListener("click", () => showScreen("boxesScreen"));
+    document.querySelectorAll(".backHubBtn").forEach(b => b.addEventListener("click", () => showScreen("hubScreen")));
+
     $("createRoomBtn").addEventListener("click", createRoom);
     $("joinRoomBtn").addEventListener("click", joinRoom);
-    $("leaveBtn").addEventListener("click", () => { if (unsubRoom) unsubRoom(); if (timerInterval) clearInterval(timerInterval); showScreen("loginScreen"); });
+    $("leaveBtn").addEventListener("click", () => { if(unsubRoom)unsubRoom(); if(timerInterval)clearInterval(timerInterval); showScreen("loginScreen"); });
     $("startAuctionBtn").addEventListener("click", startAuction);
     $("nextRoundBtn").addEventListener("click", finishRound);
     $("simulateBtn").addEventListener("click", runSimulation);
     $("replayLiveBtn").addEventListener("click", () => roomCache?.simulation?.featuredMatch && playLiveFM(roomCache.simulation.featuredMatch));
-    $("backToAuctionBtn").addEventListener("click", async () => { if (isHost) await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" }); else showScreen("auctionScreen"); });
-    ["settingPoolMode", "settingBudget", "settingPoolSize", "settingDuration", "settingFormat"].forEach((id) => $(id).addEventListener("change", syncSettings));
-    $("formationSelect").addEventListener("change", async (e) => { if (viewingPlayerKey === myKey && currentRoomCode) await update(ref(db, `rooms/${currentRoomCode}/players/${myKey}`), { formation: e.target.value, lineup: {} }); });
-    document.querySelectorAll(".bid-quick").forEach((btn) => btn.addEventListener("click", () => placeBid(Number(btn.dataset.inc))));
-    document.querySelectorAll(".speed-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        simSpeed = Number(btn.dataset.speed);
-        document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active-speed"));
-        btn.classList.add("active-speed");
-        if (roomCache?.simulation?.featuredMatch) playLiveFM(roomCache.simulation.featuredMatch);
-      });
-    });
+    $("backToAuctionBtn").addEventListener("click", async () => { if(isHost) await update(ref(db, `rooms/${currentRoomCode}`), { status:"finished" }); else showScreen("auctionScreen"); });
+    ["settingPoolMode","settingBudget","settingPoolSize","settingDuration","settingFormat"].forEach(id => $(id).addEventListener("change", syncSettings));
+    $("formationSelect").addEventListener("change", async (e) => { if(viewingPlayerKey===myKey && currentRoomCode) await update(ref(db, `rooms/${currentRoomCode}/players/${myKey}`), { formation: e.target.value, lineup: {} }); });
+    document.querySelectorAll(".bid-quick").forEach(b => b.addEventListener("click", () => placeBid(Number(b.dataset.inc))));
+    document.querySelectorAll(".speed-btn").forEach(b => b.addEventListener("click", () => { simSpeed = Number(b.dataset.speed); document.querySelectorAll(".speed-btn").forEach(x=>x.classList.remove("active-speed")); b.classList.add("active-speed"); if(roomCache?.simulation?.featuredMatch) playLiveFM(roomCache.simulation.featuredMatch); }));
+
+    $("t321StartRoundBtn").addEventListener("click", start321Round);
+    $("t321SubmitGuessBtn").addEventListener("click", () => check321Guess(0));
+    $("t321SubmitGuess2Btn").addEventListener("click", () => check321Guess(1));
+    $("t321RevealBtn").addEventListener("click", reveal321Answer);
+
+    $("boxStartBtn").addEventListener("click", startBoxesGame);
+    $("boxGoPart2Btn").addEventListener("click", () => { boxState.phase = 2; renderBoxes(); });
+    $("boxScoreRoundBtn").addEventListener("click", scoreBoxRound);
+    $("boxResetBtn").addEventListener("click", () => { $("boxesGameArea").classList.add("hidden"); $("boxesSetupArea").classList.remove("hidden"); });
   </script>
 </body>
 </html>
