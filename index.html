@@ -778,42 +778,114 @@
       if(sim.featuredMatch && $("liveMinuteBadge").textContent==="0'") playLiveFM(sim.featuredMatch);
     }
 
-   // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU (WIKIDATA CANLI + CANLI ÖNERİ) ============
+   // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU (TAM LİGLER + GELİŞMİŞ WIKIDATA) ============
     const LEAGUES_TOP5_TR = {
-      "Süper Lig": ["Fenerbahçe","Galatasaray","Beşiktaş","Trabzonspor","Konyaspor","Başakşehir","Samsunspor","Kasımpaşa","Antalyaspor","Göztepe","Eyüpspor","Rizespor"],
-      "Premier Lig": ["Manchester United","Manchester City","Arsenal","Chelsea","Liverpool","Tottenham","Aston Villa","Newcastle","West Ham","Everton","Brighton","Fulham"],
-      "LaLiga": ["Real Madrid","Barcelona","Atletico Madrid","Leganés","Sevilla","Valencia","Real Sociedad","Villarreal","Real Betis","Athletic Club"],
-      "Serie A": ["Inter","Milan","Juventus","Napoli","Roma","Lazio","Atalanta","Fiorentina"],
-      "Bundesliga": ["Bayern Munich","Borussia Dortmund","Bayer Leverkusen","RB Leipzig","Schalke 04","VfB Stuttgart","Eintracht Frankfurt"],
-      "Ligue 1": ["PSG","FC Metz","Lyon","Marseille","Monaco","Lille","Nice"]
+      "Süper Lig": [
+        "Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor", "Başakşehir", "Samsunspor",
+        "Konyaspor", "Antalyaspor", "Kasımpaşa", "Göztepe", "Eyüpspor", "Rizespor",
+        "Alanyaspor", "Sivasspor", "Gaziantep FK", "Kayserispor", "Hatayspor", "Adana Demirspor"
+      ],
+      "Premier Lig": [
+        "Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton", "Chelsea",
+        "Crystal Palace", "Everton", "Fulham", "Ipswich Town", "Leicester City", "Liverpool",
+        "Manchester City", "Manchester United", "Newcastle United", "Nottingham Forest",
+        "Southampton", "Tottenham Hotspur", "West Ham United", "Wolverhampton"
+      ],
+      "LaLiga": [
+        "Real Madrid", "Barcelona", "Atlético Madrid", "Athletic Club", "Real Sociedad", "Real Betis",
+        "Villarreal", "Sevilla", "Valencia", "Celta Vigo", "Girona", "Osasuna",
+        "Mallorca", "Getafe", "Rayo Vallecano", "Alavés", "Espanyol", "Las Palmas",
+        "Leganés", "Valladolid"
+      ],
+      "Serie A": [
+        "Inter", "Milan", "Juventus", "Napoli", "Roma", "Lazio",
+        "Atalanta", "Fiorentina", "Bologna", "Torino", "Udinese", "Genoa",
+        "Monza", "Cagliari", "Verona", "Empoli", "Parma", "Lecce",
+        "Como", "Venezia"
+      ],
+      "Bundesliga": [
+        "Bayern Munich", "Borussia Dortmund", "RB Leipzig", "Bayer Leverkusen", "VfB Stuttgart",
+        "Eintracht Frankfurt", "SC Freiburg", "TSG Hoffenheim", "1. FC Heidenheim", "Werder Bremen",
+        "VfL Wolfsburg", "FC Augsburg", "Borussia Mönchengladbach", "1. FC Union Berlin",
+        "VfL Bochum", "FC St. Pauli", "Holstein Kiel", "Schalke 04"
+      ],
+      "Ligue 1": [
+        "PSG", "Monaco", "Brest", "Lille", "Lyon", "Marseille",
+        "Lens", "Rennes", "Reims", "Nice", "Toulouse", "Auxerre",
+        "Angers", "Nantes", "Le Havre", "Montpellier", "Saint-Étienne", "Strasbourg"
+      ]
     };
+
     const LEAGUES_EXTRA = {
-      "Diğer Ligler": ["Ajax","PSV","Porto","Benfica","Sporting CP","Celtic","Rangers","Al-Nassr","Al-Hilal","Inter Miami","River Plate","Boca Juniors"]
+      "Diğer Ligler": [
+        "Ajax", "PSV", "Feyenoord", "Porto", "Benfica", "Sporting CP",
+        "Celtic", "Rangers", "Club Brugge", "Anderlecht", "Red Bull Salzburg", "Basel",
+        "Al-Nassr", "Al-Hilal", "Al-Ahli", "Al-Ittihad", "Inter Miami", "LA Galaxy",
+        "River Plate", "Boca Juniors", "Flamengo", "Palmeiras", "São Paulo", "Corinthians"
+      ]
     };
+
     const SHARED_DB = [
-      { name: "Sergen Yalçın", clubs: ["Beşiktaş","Fenerbahçe","Galatasaray","Trabzonspor"] },
-      { name: "Abdülkerim Bardakcı", clubs: ["Konyaspor","Galatasaray"] },
-      { name: "Burak Yılmaz", clubs: ["Fenerbahçe","Beşiktaş","Trabzonspor","Galatasaray","Lille"] },
-      { name: "Caner Erkin", clubs: ["Fenerbahçe","Galatasaray","Beşiktaş","Inter"] },
-      { name: "Emre Belözoğlu", clubs: ["Galatasaray","Fenerbahçe","Inter","Newcastle","Başakşehir","Atletico Madrid"] },
-      { name: "Mesut Özil", clubs: ["Schalke 04","Real Madrid","Arsenal","Fenerbahçe"] },
-      { name: "Arda Güler", clubs: ["Fenerbahçe","Real Madrid"] },
-      { name: "Nicolas Anelka", clubs: ["PSG","Arsenal","Real Madrid","Liverpool","Manchester City","Fenerbahçe","Chelsea","Juventus"] },
-      { name: "Michy Batshuayi", clubs: ["Marseille","Chelsea","Borussia Dortmund","Valencia","Beşiktaş","Fenerbahçe","Galatasaray"] },
-      { name: "Gheorghe Hagi", clubs: ["Real Madrid","Barcelona","Galatasaray"] },
-      { name: "Didier Drogba", clubs: ["Marseille","Chelsea","Galatasaray"] },
-      { name: "Wesley Sneijder", clubs: ["Ajax","Real Madrid","Inter","Galatasaray","Nice"] },
-      { name: "Mauro Icardi", clubs: ["Inter","PSG","Galatasaray"] },
-      { name: "Victor Osimhen", clubs: ["Lille","Napoli","Galatasaray"] },
-      { name: "Edin Džeko", clubs: ["Manchester City","Roma","Inter","Fenerbahçe"] },
-      { name: "Cristiano Ronaldo", clubs: ["Sporting CP","Manchester United","Real Madrid","Juventus","Al-Nassr"] },
-      { name: "Lionel Messi", clubs: ["Barcelona","PSG","Inter Miami"] },
-      { name: "Kylian Mbappé", clubs: ["Monaco","PSG","Real Madrid"] },
-      { name: "Zlatan Ibrahimović", clubs: ["Ajax","Juventus","Inter","Barcelona","Milan","PSG","Manchester United","LA Galaxy"] }
+      { name: "Sergen Yalçın", clubs: ["Beşiktaş", "Fenerbahçe", "Galatasaray", "Trabzonspor"] },
+      { name: "Dušan Vlahović", clubs: ["Fiorentina", "Juventus"] },
+      { name: "Federico Chiesa", clubs: ["Fiorentina", "Juventus", "Liverpool"] },
+      { name: "Abdülkerim Bardakcı", clubs: ["Konyaspor", "Galatasaray"] },
+      { name: "Burak Yılmaz", clubs: ["Fenerbahçe", "Beşiktaş", "Trabzonspor", "Galatasaray", "Lille"] },
+      { name: "Caner Erkin", clubs: ["Fenerbahçe", "Galatasaray", "Beşiktaş", "Inter"] },
+      { name: "Emre Belözoğlu", clubs: ["Galatasaray", "Fenerbahçe", "Inter", "Newcastle United", "Başakşehir", "Atlético Madrid"] },
+      { name: "Mesut Özil", clubs: ["Schalke 04", "Real Madrid", "Arsenal", "Fenerbahçe"] },
+      { name: "Arda Güler", clubs: ["Fenerbahçe", "Real Madrid"] },
+      { name: "Nicolas Anelka", clubs: ["PSG", "Arsenal", "Real Madrid", "Liverpool", "Manchester City", "Fenerbahçe", "Chelsea", "Juventus"] },
+      { name: "Michy Batshuayi", clubs: ["Marseille", "Chelsea", "Borussia Dortmund", "Valencia", "Beşiktaş", "Fenerbahçe", "Galatasaray"] },
+      { name: "Gheorghe Hagi", clubs: ["Real Madrid", "Barcelona", "Galatasaray"] },
+      { name: "Didier Drogba", clubs: ["Marseille", "Chelsea", "Galatasaray"] },
+      { name: "Wesley Sneijder", clubs: ["Ajax", "Real Madrid", "Inter", "Galatasaray", "Nice"] },
+      { name: "Mauro Icardi", clubs: ["Inter", "PSG", "Galatasaray"] },
+      { name: "Victor Osimhen", clubs: ["Lille", "Napoli", "Galatasaray"] },
+      { name: "Edin Džeko", clubs: ["Manchester City", "Roma", "Inter", "Fenerbahçe"] },
+      { name: "Cristiano Ronaldo", clubs: ["Sporting CP", "Manchester United", "Real Madrid", "Juventus", "Al-Nassr"] },
+      { name: "Lionel Messi", clubs: ["Barcelona", "PSG", "Inter Miami"] },
+      { name: "Kylian Mbappé", clubs: ["Monaco", "PSG", "Real Madrid"] },
+      { name: "Zlatan Ibrahimović", clubs: ["Ajax", "Juventus", "Inter", "Barcelona", "Milan", "PSG", "Manchester United", "LA Galaxy"] }
     ];
 
     function normStr(s) {
-      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[ıi]/g, "i").trim();
+      return (s || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[ıi]/g, "i")
+        .replace(/\b(fc|cf|ac|as|ssc|rc|sv|vfb|vfl|1\.|sc|fk|sk)\b/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function clubMatchesLabel(clubName, candidateLabel) {
+      const a = normStr(clubName);
+      const b = normStr(candidateLabel);
+      if (!a || !b) return false;
+      if (a === b || b.includes(a) || a.includes(b)) return true;
+      const aliases = {
+        "psg": ["paris saint germain", "paris sg"],
+        "inter": ["internazionale", "inter milan", "fc internazionale milano"],
+        "milan": ["ac milan", "milan"],
+        "atletico madrid": ["atletico madrid", "atletico de madrid"],
+        "athletic club": ["athletic bilbao", "athletic club"],
+        "tottenham hotspur": ["tottenham", "tottenham hotspur"],
+        "manchester united": ["manchester united", "man utd"],
+        "manchester city": ["manchester city", "man city"],
+        "bayern munich": ["bayern munich", "fc bayern munchen", "bayern munchen"],
+        "borussia dortmund": ["borussia dortmund", "bvb"],
+        "bayer leverkusen": ["bayer leverkusen", "leverkusen"],
+        "rb leipzig": ["rb leipzig", "rasenballsport leipzig"],
+        "besiktas": ["besiktas", "besiktas jk"],
+        "fenerbahce": ["fenerbahce", "fenerbahce sk"],
+        "galatasaray": ["galatasaray", "galatasaray sk"],
+        "trabzonspor": ["trabzonspor", "trabzonspor kulubu"]
+      };
+      const list = aliases[a] || [];
+      return list.some(al => b.includes(al) || al.includes(b));
     }
 
     let t321Code = "", t321IsHost = false, t321Unsub = null, t321Cache = null, t321ActiveLeague = "Süper Lig", t321LocalTimer = null;
@@ -826,25 +898,23 @@
       return scope === "all" ? { ...LEAGUES_TOP5_TR, ...LEAGUES_EXTRA } : LEAGUES_TOP5_TR;
     }
 
-    // Kulüp adı için Wikidata Q-ID bulur
     async function resolveClubQids(clubName) {
       if (!clubName) return [];
       const q = encodeURIComponent(clubName);
-      const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=4&format=json&origin=*`;
-      const urlEn = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=4&format=json&origin=*`;
+      const urlTr = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=5&format=json&origin=*`;
+      const urlEn = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=5&format=json&origin=*`;
       try {
-        const [r1, r2] = await Promise.all([fetch(url), fetch(urlEn)]);
+        const [r1, r2] = await Promise.all([fetch(urlTr), fetch(urlEn)]);
         const [j1, j2] = await Promise.all([r1.json(), r2.json()]);
-        const ids = [...(j1.search || []), ...(j2.search || [])]
+        return [...(j1.search || []), ...(j2.search || [])]
           .map(x => x.id)
-          .filter((id, i, arr) => /^Q\d+$/.test(id) && arr.indexOf(id) === i);
-        return ids.slice(0, 4);
+          .filter((id, i, arr) => /^Q\d+$/.test(id) && arr.indexOf(id) === i)
+          .slice(0, 5);
       } catch {
         return [];
       }
     }
 
-    // Seçilen iki kulüp için Wikidata SPARQL üzerinden ortak futbolcuları çeker
     async function fetchWikidataCommonPlayers(clubA, clubB) {
       if (!clubA || !clubB) return [];
       const pairKey = `${clubA}__${clubB}`;
@@ -863,9 +933,9 @@
           VALUES ?teamB { ${valsB} }
           ?player wdt:P54 ?teamA ;
                   wdt:P54 ?teamB .
-          SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en". }
+          SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en,it,es,de,fr". }
         }
-        LIMIT 120
+        LIMIT 140
       `;
       const url = "https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql);
       try {
@@ -885,13 +955,12 @@
       }
     }
 
-    // Yazılan isme göre Wikidata'da futbolcu adayı arar (altta öneri çıkması için)
     async function searchWikidataPlayersByName(queryText) {
       const q = encodeURIComponent(queryText.trim());
-      const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=7&format=json&origin=*`;
-      const urlEn = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=7&format=json&origin=*`;
+      const urlTr = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=8&format=json&origin=*`;
+      const urlEn = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=8&format=json&origin=*`;
       try {
-        const [r1, r2] = await Promise.all([fetch(url), fetch(urlEn)]);
+        const [r1, r2] = await Promise.all([fetch(urlTr), fetch(urlEn)]);
         const [j1, j2] = await Promise.all([r1.json(), r2.json()]);
         const merged = [...(j1.search || []), ...(j2.search || [])]
           .filter(item => {
@@ -905,32 +974,29 @@
           if (!x.name || seen.has(k)) return false;
           seen.add(k);
           return true;
-        }).slice(0, 7);
+        }).slice(0, 8);
       } catch {
         return [];
       }
     }
 
-    // Belirli bir futbolcu Q-ID'sinin seçilen iki kulüpte oynayıp oynamadığını doğrudan Wikidata'dan sorar
     async function verifyPlayerPlayedForBoth(qid, clubA, clubB) {
       if (!qid || !clubA || !clubB) return false;
-      const [idsA, idsB] = await Promise.all([resolveClubQids(clubA), resolveClubQids(clubB)]);
-      if (!idsA.length || !idsB.length) return false;
-      const valsA = idsA.map(id => `wd:${id}`).join(" ");
-      const valsB = idsB.map(id => `wd:${id}`).join(" ");
       const sparql = `
-        ASK {
-          VALUES ?teamA { ${valsA} }
-          VALUES ?teamB { ${valsB} }
-          wd:${qid} wdt:P54 ?teamA ;
-                   wdt:P54 ?teamB .
+        SELECT DISTINCT ?teamLabel WHERE {
+          wd:${qid} wdt:P54 ?team .
+          SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en,it,es,de,fr". }
         }
+        LIMIT 80
       `;
       const url = "https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql);
       try {
         const res = await fetch(url, { headers: { "Accept": "application/sparql-results+json" } });
         const json = await res.json();
-        return Boolean(json?.boolean);
+        const teamLabels = (json?.results?.bindings || []).map(r => r.teamLabel?.value).filter(Boolean);
+        const hitA = teamLabels.some(lbl => clubMatchesLabel(clubA, lbl));
+        const hitB = teamLabels.some(lbl => clubMatchesLabel(clubB, lbl));
+        return hitA && hitB;
       } catch {
         return false;
       }
@@ -938,7 +1004,10 @@
 
     function getMergedCommon321(c1, c2) {
       if (!c1 || !c2) return [];
-      const localMatches = SHARED_DB.filter(p => p.clubs.includes(c1) && p.clubs.includes(c2));
+      const localMatches = SHARED_DB.filter(p =>
+        p.clubs.some(cl => clubMatchesLabel(c1, cl)) &&
+        p.clubs.some(cl => clubMatchesLabel(c2, cl))
+      );
       const combined = [...wikidataCommonPool, ...localMatches];
       const seen = new Set();
       return combined.filter(item => {
@@ -1108,7 +1177,7 @@
         if (!x.name || seen.has(k)) return false;
         seen.add(k);
         return true;
-      }).slice(0, 7);
+      }).slice(0, 8);
       renderSuggestionsList(fastUnique);
 
       clearTimeout(liveSearchTimer);
@@ -1121,7 +1190,7 @@
           if (!x.name || s2.has(k)) return false;
           s2.add(k);
           return true;
-        }).slice(0, 7);
+        }).slice(0, 8);
         renderSuggestionsList(u2);
       }, 220);
     }
