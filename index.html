@@ -107,7 +107,7 @@
     .pill.selected { border-color: var(--gold); background: rgba(245, 158, 11, 0.16); color: #ffe7b3; }
     .log-box { max-height: 165px; overflow-y: auto; background: #081310; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.82rem; display: flex; flex-direction: column; gap: 5px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .tab-btn { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .tab-btn { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: rgba(34, 229, 139, 0.16); color: var(--accent); border-color: var(--accent); }
 
     .pitch { background: linear-gradient(180deg, #115129 0%, #0d4020 50%, #115129 100%); border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 12px; padding: 12px 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 340px; }
@@ -133,13 +133,28 @@
     .stat-bar-home { background: var(--accent); height: 100%; }
     .stat-bar-away { background: var(--accent-2); height: 100%; }
 
-    /* 3 2 1 Oyunu */
-    .club-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; margin-top: 10px; }
-    .club-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 10px 8px; text-align: center; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    .club-btn.picked { border-color: var(--accent); background: rgba(34, 229, 139, 0.18); }
-    .countdown-big { font-size: clamp(4rem, 12vw, 7rem); font-weight: 900; color: var(--gold); text-shadow: 0 0 36px rgba(245, 158, 11, 0.65); text-align: center; padding: 20px 0; }
+    /* 3 2 1 Oyunu (OrtakOyuncu esintili temiz koyu arayüz) */
+    .club-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 9px; margin-top: 10px; }
+    .club-btn {
+      background: #0b1915; border: 1px solid #204237; color: var(--text);
+      border-radius: 11px; padding: 11px 10px; text-align: left; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.14s ease;
+    }
+    .club-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .club-btn.picked { border-color: var(--accent); background: rgba(34, 229, 139, 0.18); box-shadow: 0 0 14px rgba(34, 229, 139, 0.22); }
+    .club-badge-ico {
+      width: 24px; height: 24px; border-radius: 50%; background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 900; color: var(--accent-2); flex-shrink: 0;
+    }
+    .duel-banner {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
+      background: #0a1714; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px;
+    }
+    .duel-side { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .countdown-big { font-size: clamp(4.5rem, 13vw, 7.5rem); font-weight: 900; color: var(--gold); text-shadow: 0 0 40px rgba(245, 158, 11, 0.65); text-align: center; padding: 24px 0; }
 
-    /* Kapalı Kutular (Efektli) */
+    /* Kapalı Kutular */
     .mystery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 9px; margin-top: 10px; }
     .m-box {
       height: 76px; border-radius: 12px; border: 1px solid var(--border);
@@ -149,15 +164,9 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .m-box:hover { transform: translateY(-3px) scale(1.03); border-color: var(--accent); box-shadow: 0 0 18px rgba(34, 229, 139, 0.35); }
-    .m-box.opened {
-      background: #0a1714; color: var(--text); font-size: 0.66rem; padding: 4px; text-align: center; cursor: default;
-      animation: flipReveal 0.38s ease;
-    }
+    .m-box.opened { background: #0a1714; color: var(--text); font-size: 0.66rem; padding: 4px; text-align: center; cursor: default; animation: flipReveal 0.38s ease; }
     .m-box.opened.gold-card { border-color: var(--gold); box-shadow: 0 0 22px rgba(245, 158, 11, 0.45); background: linear-gradient(145deg, #2b2108, #12100a); }
-    @keyframes flipReveal {
-      0% { transform: rotateY(90deg) scale(0.85); }
-      100% { transform: rotateY(0deg) scale(1); }
-    }
+    @keyframes flipReveal { 0% { transform: rotateY(90deg) scale(0.85); } 100% { transform: rotateY(0deg) scale(1); } }
     .box-squad-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
     .box-squad-card.turn-active { border-color: var(--gold); box-shadow: 0 0 14px rgba(245, 158, 11, 0.25); }
   </style>
@@ -197,9 +206,9 @@
 
         <div class="hub-card">
           <div>
-            <span class="badge blue">AKTİF • HIZLI</span>
+            <span class="badge blue">2 KİŞİLİK ODA • 3 2 1</span>
             <h3 style="margin-top: 8px; font-size: 1.15rem;">3 2 1 (Ortak Futbolcu)</h3>
-            <p class="muted" style="margin-top: 4px;">Lig butonları, kulüp seçimi, büyük 3-2-1 geri sayımı, ortak futbolcu yarışı ve bilinmezse en popüler isim.</p>
+            <p class="muted" style="margin-top: 4px;">Nickle oda kur / kodla gir, geniş lig & kulüp havuzu, 3-2-1 geri sayımı, ortak futbolcu yarışı ve bilinmezse en popüler isim.</p>
           </div>
           <button id="open321Btn" class="gold">Moda Gir ▸</button>
         </div>
@@ -348,53 +357,75 @@
       <div class="card" style="margin-top:14px; margin-bottom:0;"><h3>Oyuncu Puanları (10 Üzerinden)</h3><table><thead><tr><th>Oyuncu</th><th>Takım</th><th>Gol</th><th>Asist</th><th>Puan</th></tr></thead><tbody id="playerRatingsBody"></tbody></table></div>
     </section>
 
-    <!-- 7. OYUN 2: "3 2 1" ORTAK FUTBOLCU -->
+    <!-- 7. OYUN 2: "3 2 1" ORTAK FUTBOLCU (2 OYUNCU + ODA KODU) -->
     <section id="game321Screen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
-        <div><span class="badge blue">2. OYUN • 3 2 1</span><h2>Ortak Futbolcu Bulma</h2></div>
-        <button class="secondary backHubBtn">← Oyunlar</button>
-      </div>
-
-      <div id="t321Settings" class="settings-grid">
-        <div class="setting-item"><label>Kazanma Hedefi (Puan)</label><select id="t321Goal"><option value="3">3 Puan</option><option value="5" selected>5 Puan</option><option value="7">7 Puan</option></select></div>
-        <div class="setting-item"><label>Takım Seçme Süresi</label><select id="t321PickTime"><option value="10">10 sn</option><option value="15" selected>15 sn</option><option value="20">20 sn</option></select></div>
-        <div class="setting-item"><label>Oyuncu Bulma Süresi</label><select id="t321GuessTime"><option value="10" selected>10 sn</option><option value="15">15 sn</option><option value="20">20 sn</option></select></div>
-        <div class="setting-item"><label>Lig Havuzu</label><select id="t321LeagueScope"><option value="top5tr" selected>5 Büyük Lig + Süper Lig</option><option value="all">Tüm Ligler</option></select></div>
-      </div>
-
-      <div class="row" style="margin-top: 12px; justify-content: space-between;">
+        <div><span class="badge blue">2. OYUN • 3 2 1</span><h2 style="margin-top:4px;">Ortak Futbolcu Bulma</h2></div>
         <div class="row">
-          <span class="badge">Oyuncu 1: <strong id="t321Score1">0</strong></span>
-          <span class="badge blue">Oyuncu 2: <strong id="t321Score2">0</strong></span>
+          <button id="t321LeaveRoomBtn" class="secondary hidden">Odadan Çık</button>
+          <button class="secondary backHubBtn">← Oyunlar</button>
         </div>
-        <button id="t321StartRoundBtn" class="gold">Yeni Tur Başlat</button>
       </div>
 
-      <div id="t321PickArea" style="margin-top: 14px;">
-        <div class="row" style="justify-content: space-between;">
-          <strong id="t321PickPrompt">Takım 1 ve Takım 2 seç (kalan süre: <span id="t321PickTimer">15</span> sn)</strong>
-          <span class="muted">Seçilen: <strong id="t321PickedClubs">Yok</strong></span>
+      <!-- 3-2-1 Oda Giriş -->
+      <div id="t321AuthArea" class="card" style="background: var(--panel-2); margin-bottom: 12px;">
+        <h3>Nick ile Oda Kur veya Kodla Katıl</h3>
+        <div class="row" style="margin-top: 8px;">
+          <input id="t321NickInput" type="text" placeholder="Nickin (örn. Luetze)" maxlength="18" />
+          <input id="t321CodeInput" type="text" placeholder="Oda Kodu (örn. 3210)" maxlength="8" style="width: 165px;" />
+          <button id="t321CreateBtn" class="gold">Oda Kur</button>
+          <button id="t321JoinBtn" class="secondary">Koda Katıl</button>
         </div>
-        <div id="t321LeagueTabs" class="tabs" style="margin-top: 10px;"></div>
-        <div id="t321ClubGrid" class="club-grid"></div>
+        <p id="t321AuthErr" class="muted" style="color: var(--danger); margin-top: 6px;"></p>
       </div>
 
-      <div id="t321CountdownArea" class="hidden">
-        <div class="countdown-big" id="t321BigNum">3</div>
-      </div>
+      <!-- 3-2-1 Aktif Oda -->
+      <div id="t321RoomArea" class="hidden">
+        <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+          <div class="row">
+            <span class="badge gold">ODA KODU: <span id="t321RoomCodeBadge">-</span></span>
+            <span class="badge" id="t321P1Badge">Oyuncu 1: 0</span>
+            <span class="badge blue" id="t321P2Badge">Oyuncu 2: 0</span>
+          </div>
+          <button id="t321StartRoundBtn" class="gold">Yeni Tur Başlat</button>
+        </div>
 
-      <div id="t321GuessArea" class="card hidden" style="margin-top: 14px; background: var(--panel-2);">
-        <div class="row" style="justify-content: space-between;">
-          <h3 id="t321MatchupTitle" style="font-size: 1.25rem; color: var(--gold);">- vs -</h3>
-          <span class="badge red">Süre: <span id="t321GuessTimer">10</span> sn</span>
+        <div class="settings-grid">
+          <div class="setting-item"><label>Kazanma Hedefi</label><select id="t321Goal"><option value="3">3 Puan</option><option value="5" selected>5 Puan</option><option value="7">7 Puan</option><option value="10">10 Puan</option></select></div>
+          <div class="setting-item"><label>Takım Seçme Süresi</label><select id="t321PickTime"><option value="10">10 sn</option><option value="15" selected>15 sn</option><option value="20">20 sn</option><option value="30">30 sn</option></select></div>
+          <div class="setting-item"><label>Oyuncu Bulma Süresi</label><select id="t321GuessTime"><option value="10" selected>10 sn</option><option value="15">15 sn</option><option value="20">20 sn</option></select></div>
+          <div class="setting-item"><label>Lig Havuzu</label><select id="t321LeagueScope"><option value="top5tr" selected>5 Büyük Lig + Süper Lig</option><option value="all">Tüm Ligler</option></select></div>
         </div>
-        <div class="row" style="margin-top: 12px;">
-          <input id="t321GuessInput" type="text" placeholder="Ortak futbolcu adını yaz..." style="flex: 1; min-width: 220px;" />
-          <button id="t321SubmitGuessBtn">Tahmin Et (O1)</button>
-          <button id="t321SubmitGuess2Btn" class="secondary">Tahmin Et (O2)</button>
-          <button id="t321RevealBtn" class="gold">Cevabı Göster</button>
+
+        <div id="t321PickArea" style="margin-top: 14px;">
+          <div class="row" style="justify-content: space-between;">
+            <strong id="t321PickPrompt">Takım seçimi bekleniyor — Kalan süre: <span id="t321PickTimer">15</span> sn</strong>
+            <span class="muted">Seçim: <strong id="t321PickedClubs">Henüz seçilmedi</strong></span>
+          </div>
+          <div id="t321LeagueTabs" class="tabs" style="margin-top: 10px;"></div>
+          <div id="t321ClubGrid" class="club-grid"></div>
         </div>
-        <p id="t321ResultMsg" style="margin-top: 10px; font-weight: 800; color: var(--accent);"></p>
+
+        <div id="t321CountdownArea" class="hidden">
+          <div class="countdown-big" id="t321BigNum">3</div>
+        </div>
+
+        <div id="t321GuessArea" class="card hidden" style="margin-top: 14px; background: var(--panel-2);">
+          <div class="row" style="justify-content: space-between;">
+            <span class="badge red">BULMA SÜRESİ: <span id="t321GuessTimer">10</span> sn</span>
+            <button id="t321RevealBtn" class="secondary">Süre Bitmeden Göster</button>
+          </div>
+          <div class="duel-banner">
+            <div class="duel-side"><div class="muted" id="t321P1Label">Oyuncu 1</div><h3 id="t321Club1Title" style="font-size:1.2rem; margin-top:4px; color:var(--accent);">-</h3></div>
+            <strong style="font-size:1.3rem; color:var(--gold);">VS</strong>
+            <div class="duel-side"><div class="muted" id="t321P2Label">Oyuncu 2</div><h3 id="t321Club2Title" style="font-size:1.2rem; margin-top:4px; color:var(--accent-2);">-</h3></div>
+          </div>
+          <div class="row" style="margin-top: 12px;">
+            <input id="t321GuessInput" type="text" placeholder="İki kulüpte de oynamış futbolcu adını yaz..." style="flex: 1; min-width: 240px;" />
+            <button id="t321SubmitGuessBtn">Tahmin Gönder</button>
+          </div>
+          <p id="t321ResultMsg" style="margin-top: 10px; font-weight: 800; color: var(--accent);"></p>
+        </div>
       </div>
     </section>
 
@@ -405,7 +436,6 @@
         <button class="secondary backHubBtn">← Oyunlar</button>
       </div>
 
-      <!-- Kurulum -->
       <div id="boxesSetupArea">
         <div class="settings-grid">
           <div class="setting-item"><label>Havuz Seçimi</label><select id="boxPoolMode"><option value="mixed" selected>Karışık</option><option value="current">Güncel</option><option value="legends">Efsaneler</option></select></div>
@@ -422,7 +452,6 @@
         </div>
       </div>
 
-      <!-- Part 1 & Part 2 Sahne -->
       <div id="boxesGameArea" class="hidden" style="margin-top: 12px;">
         <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
           <div class="row">
@@ -442,13 +471,10 @@
               <h3 id="boxCurrentQ" style="color: var(--gold); font-size: 1.15rem;">Soru seç!</h3>
               <p class="muted" style="margin-top: 4px;">Her oyuncu kendi kadrosundan bir isim söyler. İsterseniz rakibin seçtiği isme <strong>BLOK</strong> atabilirsiniz (herkesin 2 blok hakkı var).</p>
               <div id="boxAnswerRows" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
-              <div class="row" style="margin-top: 10px;">
-                <button id="boxScoreRoundBtn">Bu Soruyu Puanla</button>
-              </div>
+              <div class="row" style="margin-top: 10px;"><button id="boxScoreRoundBtn">Bu Soruyu Puanla</button></div>
               <div id="boxRoundResult" class="muted" style="margin-top: 8px; font-weight: 700; color: var(--accent);"></div>
             </div>
           </div>
-
           <div id="boxSquadsSidebar"></div>
         </div>
       </div>
@@ -530,9 +556,7 @@
         const v = Math.floor(i / baseList.length) + 2;
         const ovr = Math.max(66, Math.min(91, b.ovr - (v - 1) * 2));
         out.push({
-          ...b,
-          name: `${b.name} (${v})`,
-          ovr,
+          ...b, name: `${b.name} (${v})`, ovr,
           base: ovr <= 74 ? 3 : Math.max(5, Math.round(b.base * 0.78)),
           tier: ovr <= 74 ? "Düşük" : b.tier,
           goals: Math.max(0, b.goals + ((i * 7) % 45) - 20),
@@ -593,7 +617,6 @@
     }
 
     // ============ AÇIK ARTIRMA & FM 2D SİM ============
-    async function addLog(msg) { if (currentRoomCode) try { await push(ref(db, `rooms/${currentRoomCode}/logs`), msg); } catch (e) {} }
     async function syncSettings() {
       if (!isHost || !currentRoomCode) return;
       await update(ref(db, `rooms/${currentRoomCode}/settings`), {
@@ -761,97 +784,246 @@
       if(sim.featuredMatch && $("liveMinuteBadge").textContent==="0'") playLiveFM(sim.featuredMatch);
     }
 
-    // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU ============
-    const LEAGUES_321 = {
-      "Süper Lig": ["Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor"],
-      "LaLiga": ["Real Madrid", "Barcelona", "Atletico Madrid", "Leganés"],
-      "Premier Lig": ["Manchester United", "Manchester City", "Arsenal", "Chelsea", "Liverpool"],
-      "Serie A": ["Inter", "Milan", "Juventus", "Napoli"],
-      "Ligue 1": ["PSG", "FC Metz", "Lyon", "Marseille"]
+    // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU (2 KİŞİ + GENİŞ HAVUZ) ============
+    const LEAGUES_TOP5_TR = {
+      "Süper Lig": ["Fenerbahçe","Galatasaray","Beşiktaş","Trabzonspor","Başakşehir","Samsunspor","Kasımpaşa","Antalyaspor","Göztepe","Eyüpspor","Rizespor","Konyaspor"],
+      "Premier Lig": ["Manchester United","Manchester City","Arsenal","Chelsea","Liverpool","Tottenham","Aston Villa","Newcastle","West Ham","Everton","Brighton","Fulham"],
+      "LaLiga": ["Real Madrid","Barcelona","Atletico Madrid","Leganés","Sevilla","Valencia","Real Sociedad","Villarreal","Real Betis","Athletic Club"],
+      "Serie A": ["Inter","Milan","Juventus","Napoli","Roma","Lazio","Atalanta","Fiorentina"],
+      "Bundesliga": ["Bayern Munich","Borussia Dortmund","Bayer Leverkusen","RB Leipzig","Schalke 04","VfB Stuttgart","Eintracht Frankfurt"],
+      "Ligue 1": ["PSG","FC Metz","Lyon","Marseille","Monaco","Lille","Nice"]
+    };
+    const LEAGUES_EXTRA = {
+      "Diğer Ligler": ["Ajax","PSV","Porto","Benfica","Sporting CP","Celtic","Rangers","Al-Nassr","Al-Hilal","Inter Miami","River Plate","Boca Juniors"]
     };
     const SHARED_DB = [
-      { name: "Mesut Özil", pop: 95, clubs: ["Real Madrid", "Arsenal", "Fenerbahçe"] },
-      { name: "Arda Güler", pop: 96, clubs: ["Fenerbahçe", "Real Madrid"] },
-      { name: "Nicolas Anelka", pop: 90, clubs: ["PSG", "Arsenal", "Real Madrid", "Manchester City", "Chelsea", "Fenerbahçe", "Juventus"] },
-      { name: "Roberto Carlos", pop: 96, clubs: ["Inter", "Real Madrid", "Fenerbahçe"] },
-      { name: "Franck Ribéry", pop: 93, clubs: ["FC Metz", "Galatasaray", "Marseille"] },
-      { name: "Sadio Mané", pop: 94, clubs: ["FC Metz", "Liverpool"] },
-      { name: "Samuel Eto'o", pop: 95, clubs: ["Real Madrid", "Leganés", "Barcelona", "Inter", "Chelsea"] },
-      { name: "Zlatan Ibrahimović", pop: 97, clubs: ["Juventus", "Inter", "Barcelona", "Milan", "PSG", "Manchester United"] },
-      { name: "Kylian Mbappé", pop: 99, clubs: ["PSG", "Real Madrid"] },
-      { name: "Cristiano Ronaldo", pop: 100, clubs: ["Manchester United", "Real Madrid", "Juventus"] },
-      { name: "Lionel Messi", pop: 100, clubs: ["Barcelona", "PSG"] },
-      { name: "Edin Džeko", pop: 89, clubs: ["Manchester City", "Inter", "Fenerbahçe"] },
-      { name: "Victor Osimhen", pop: 94, clubs: ["Napoli", "Galatasaray"] },
-      { name: "Mauro Icardi", pop: 92, clubs: ["Inter", "PSG", "Galatasaray"] },
-      { name: "Didier Drogba", pop: 95, clubs: ["Marseille", "Chelsea", "Galatasaray"] },
-      { name: "Wesley Sneijder", pop: 93, clubs: ["Real Madrid", "Inter", "Galatasaray"] },
-      { name: "Martin Braithwaite", pop: 82, clubs: ["Leganés", "Barcelona"] }
+      { name: "Mesut Özil", pop: 96, clubs: ["Schalke 04","Real Madrid","Arsenal","Fenerbahçe"] },
+      { name: "Arda Güler", pop: 96, clubs: ["Fenerbahçe","Real Madrid"] },
+      { name: "Nicolas Anelka", pop: 92, clubs: ["PSG","Arsenal","Real Madrid","Liverpool","Manchester City","Fenerbahçe","Chelsea","Juventus"] },
+      { name: "Roberto Carlos", pop: 97, clubs: ["Inter","Real Madrid","Fenerbahçe"] },
+      { name: "Franck Ribéry", pop: 94, clubs: ["FC Metz","Galatasaray","Marseille","Bayern Munich","Fiorentina"] },
+      { name: "Sadio Mané", pop: 95, clubs: ["FC Metz","Liverpool","Bayern Munich","Al-Nassr"] },
+      { name: "Emmanuel Adebayor", pop: 88, clubs: ["FC Metz","Monaco","Arsenal","Manchester City","Tottenham","Real Madrid","Başakşehir"] },
+      { name: "Kalidou Koulibaly", pop: 89, clubs: ["FC Metz","Napoli","Chelsea","Al-Hilal"] },
+      { name: "Samuel Eto'o", pop: 96, clubs: ["Real Madrid","Leganés","Barcelona","Inter","Chelsea","Everton","Antalyaspor"] },
+      { name: "Martin Braithwaite", pop: 84, clubs: ["Leganés","Barcelona"] },
+      { name: "Zlatan Ibrahimović", pop: 98, clubs: ["Ajax","Juventus","Inter","Barcelona","Milan","PSG","Manchester United","LA Galaxy"] },
+      { name: "Cristiano Ronaldo", pop: 100, clubs: ["Sporting CP","Manchester United","Real Madrid","Juventus","Al-Nassr"] },
+      { name: "Lionel Messi", pop: 100, clubs: ["Barcelona","PSG","Inter Miami"] },
+      { name: "Neymar Jr", pop: 98, clubs: ["Barcelona","PSG","Al-Hilal"] },
+      { name: "Kylian Mbappé", pop: 99, clubs: ["Monaco","PSG","Real Madrid"] },
+      { name: "Edin Džeko", pop: 91, clubs: ["Manchester City","Roma","Inter","Fenerbahçe"] },
+      { name: "Dušan Tadić", pop: 87, clubs: ["Ajax","Fenerbahçe"] },
+      { name: "Michy Batshuayi", pop: 85, clubs: ["Marseille","Chelsea","Borussia Dortmund","Valencia","Beşiktaş","Fenerbahçe","Galatasaray"] },
+      { name: "Cenk Tosun", pop: 84, clubs: ["Gaziantep","Beşiktaş","Everton","Crystal Palace","Fenerbahçe"] },
+      { name: "Burak Yılmaz", pop: 88, clubs: ["Fenerbahçe","Beşiktaş","Trabzonspor","Galatasaray","Lille"] },
+      { name: "Caner Erkin", pop: 85, clubs: ["Fenerbahçe","Galatasaray","Beşiktaş","Inter"] },
+      { name: "Gheorghe Hagi", pop: 95, clubs: ["Real Madrid","Barcelona","Galatasaray"] },
+      { name: "Didier Drogba", pop: 96, clubs: ["Marseille","Chelsea","Galatasaray"] },
+      { name: "Wesley Sneijder", pop: 94, clubs: ["Ajax","Real Madrid","Inter","Galatasaray","Nice"] },
+      { name: "Mauro Icardi", pop: 93, clubs: ["Inter","PSG","Galatasaray"] },
+      { name: "Victor Osimhen", pop: 95, clubs: ["Lille","Napoli","Galatasaray"] },
+      { name: "Lucas Torreira", pop: 88, clubs: ["Fiorentina","Arsenal","Atletico Madrid","Galatasaray"] },
+      { name: "Ricardo Quaresma", pop: 92, clubs: ["Sporting CP","Barcelona","Porto","Inter","Chelsea","Beşiktaş"] },
+      { name: "Guti Hernández", pop: 87, clubs: ["Real Madrid","Beşiktaş"] },
+      { name: "Miralem Pjanić", pop: 88, clubs: ["Lyon","Roma","Juventus","Barcelona","Beşiktaş"] },
+      { name: "Wout Weghorst", pop: 85, clubs: ["VfL Wolfsburg","Burnley","Beşiktaş","Manchester United","Hoffenheim","Ajax"] },
+      { name: "Gonzalo Higuaín", pop: 90, clubs: ["River Plate","Real Madrid","Napoli","Juventus","Milan","Chelsea","Inter Miami"] },
+      { name: "Romelu Lukaku", pop: 92, clubs: ["Chelsea","West Ham","Everton","Manchester United","Inter","Roma","Napoli"] },
+      { name: "Alexis Sánchez", pop: 91, clubs: ["Barcelona","Arsenal","Manchester United","Inter","Marseille"] },
+      { name: "Cesc Fàbregas", pop: 92, clubs: ["Arsenal","Barcelona","Chelsea","Monaco"] },
+      { name: "Fernando Torres", pop: 93, clubs: ["Atletico Madrid","Liverpool","Chelsea","Milan"] },
+      { name: "David Luiz", pop: 89, clubs: ["Benfica","Chelsea","PSG","Arsenal"] },
+      { name: "Ángel Di María", pop: 93, clubs: ["Real Madrid","Manchester United","PSG","Juventus","Benfica"] },
+      { name: "Raheem Sterling", pop: 90, clubs: ["Liverpool","Manchester City","Chelsea","Arsenal"] },
+      { name: "İlkay Gündoğan", pop: 91, clubs: ["Borussia Dortmund","Manchester City","Barcelona"] },
+      { name: "Kevin De Bruyne", pop: 96, clubs: ["Chelsea","VfL Wolfsburg","Manchester City"] },
+      { name: "Theo Hernández", pop: 89, clubs: ["Atletico Madrid","Real Madrid","Real Sociedad","Milan"] },
+      { name: "Federico Chiesa", pop: 87, clubs: ["Fiorentina","Juventus","Liverpool"] },
+      { name: "Pierre-Emerick Aubameyang", pop: 90, clubs: ["Milan","Borussia Dortmund","Arsenal","Barcelona","Chelsea","Marseille"] },
+      { name: "Memphis Depay", pop: 88, clubs: ["PSV","Manchester United","Lyon","Barcelona","Atletico Madrid"] },
+      { name: "James Rodríguez", pop: 90, clubs: ["Porto","Monaco","Real Madrid","Bayern Munich","Everton","Rayo Vallecano"] }
     ];
-    let t321League = "Süper Lig", t321Picked = [], t321Scores = [0,0], t321Timer = null;
 
-    function render321Leagues() {
-      const leagues = Object.keys(LEAGUES_321);
-      $("t321LeagueTabs").innerHTML = leagues.map(l => `<button class="tab-btn ${l===t321League?"active":""}" data-l="${l}">${l}</button>`).join("");
-      $("t321LeagueTabs").querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => { t321League = b.dataset.l; render321Leagues(); }));
-      $("t321ClubGrid").innerHTML = (LEAGUES_321[t321League]||[]).map(c => `<button class="club-btn ${t321Picked.includes(c)?"picked":""}" data-c="${c}">⚽ ${c}</button>`).join("");
-      $("t321ClubGrid").querySelectorAll(".club-btn").forEach(b => b.addEventListener("click", () => {
-        if (t321Picked.length >= 2) return;
-        const c = b.dataset.c;
-        if (!t321Picked.includes(c)) t321Picked.push(c);
-        $("t321PickedClubs").textContent = t321Picked.join(" vs ");
-        render321Leagues();
-        if (t321Picked.length === 2) start321Countdown();
+    function normStr(s) {
+      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[ıi]/g, "i").trim();
+    }
+
+    let t321Code = "", t321IsHost = false, t321Unsub = null, t321Cache = null, t321ActiveLeague = "Süper Lig", t321LocalTimer = null;
+
+    function getLeagues321(scope) {
+      return scope === "all" ? { ...LEAGUES_TOP5_TR, ...LEAGUES_EXTRA } : LEAGUES_TOP5_TR;
+    }
+
+    async function create321Room() {
+      const nick = $("t321NickInput").value.trim();
+      if (!nick) { $("t321AuthErr").textContent = "Önce nickini yaz!"; return; }
+      const code = ($("t321CodeInput").value.trim().toUpperCase()) || String(Math.floor(1000 + Math.random() * 9000));
+      t321Code = code; t321IsHost = true;
+      await set(ref(db, `room321/${code}`), {
+        code, hostKey: myKey, status: "picking",
+        settings: { goal: 5, pickTime: 15, guessTime: 10, leagueScope: "top5tr" },
+        scores: { p1: 0, p2: 0 },
+        players: { p1: { key: myKey, nick, club: "" }, p2: null },
+        roundEndsAt: Date.now() + 15000,
+        countdownStart: 0,
+        guessEndsAt: 0,
+        resultMsg: ""
+      });
+      listen321(code);
+    }
+
+    async function join321Room() {
+      const nick = $("t321NickInput").value.trim(), code = $("t321CodeInput").value.trim().toUpperCase();
+      if (!nick || !code) { $("t321AuthErr").textContent = "Nick ve oda kodu gir!"; return; }
+      const snap = await get(ref(db, `room321/${code}`));
+      if (!snap.exists()) { $("t321AuthErr").textContent = "Böyle bir oda bulunamadı!"; return; }
+      const d = snap.val();
+      t321Code = code; t321IsHost = d.hostKey === myKey;
+      if (d.players?.p1?.key === myKey) {
+        await update(ref(db, `room321/${code}/players/p1`), { nick });
+      } else {
+        await update(ref(db, `room321/${code}/players/p2`), { key: myKey, nick, club: d.players?.p2?.club || "" });
+      }
+      listen321(code);
+    }
+
+    function listen321(code) {
+      if (t321Unsub) t321Unsub();
+      $("t321AuthArea").classList.add("hidden");
+      $("t321RoomArea").classList.remove("hidden");
+      $("t321LeaveRoomBtn").classList.remove("hidden");
+      t321Unsub = onValue(ref(db, `room321/${code}`), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.val(); t321Cache = d;
+        t321IsHost = d.hostKey === myKey;
+        $("t321RoomCodeBadge").textContent = d.code;
+        const p1n = d.players?.p1?.nick || "Oyuncu 1", p2n = d.players?.p2?.nick || "Bekleniyor...";
+        $("t321P1Badge").textContent = `${p1n}: ${d.scores?.p1 || 0}`;
+        $("t321P2Badge").textContent = `${p2n}: ${d.scores?.p2 || 0}`;
+        $("t321P1Label").textContent = p1n; $("t321P2Label").textContent = p2n;
+        const st = d.settings || { goal: 5, pickTime: 15, guessTime: 10, leagueScope: "top5tr" };
+        $("t321Goal").value = st.goal; $("t321PickTime").value = st.pickTime; $("t321GuessTime").value = st.guessTime; $("t321LeagueScope").value = st.leagueScope;
+        ["t321Goal","t321PickTime","t321GuessTime","t321LeagueScope"].forEach(id => $(id).disabled = !t321IsHost);
+        $("t321StartRoundBtn").disabled = !t321IsHost;
+
+        const c1 = d.players?.p1?.club || "", c2 = d.players?.p2?.club || "";
+        $("t321PickedClubs").textContent = `${p1n}: ${c1 || "..."} | ${p2n}: ${c2 || "..."}`;
+        render321Boards(d);
+      });
+
+      clearInterval(t321LocalTimer);
+      t321LocalTimer = setInterval(() => {
+        if (!t321Cache) return;
+        const d = t321Cache;
+        if (d.status === "picking") {
+          const left = Math.max(0, Math.ceil((d.roundEndsAt - Date.now()) / 1000));
+          $("t321PickTimer").textContent = left;
+          if (t321IsHost && left === 0 && d.roundEndsAt > 0) trigger321Countdown(d);
+        } else if (d.status === "countdown") {
+          const elapsed = Math.floor((Date.now() - d.countdownStart) / 900);
+          const n = 3 - elapsed;
+          if (n > 0) $("t321BigNum").textContent = n;
+          else if (t321IsHost) {
+            const gDur = (d.settings?.guessTime || 10) * 1000;
+            update(ref(db, `room321/${t321Code}`), { status: "guessing", guessEndsAt: Date.now() + gDur, resultMsg: "" });
+          }
+        } else if (d.status === "guessing") {
+          const left = Math.max(0, Math.ceil((d.guessEndsAt - Date.now()) / 1000));
+          $("t321GuessTimer").textContent = left;
+          if (t321IsHost && left === 0 && d.guessEndsAt > 0) finish321Timeout(d);
+        }
+      }, 200);
+    }
+
+    function render321Boards(d) {
+      const leagues = getLeagues321(d.settings?.leagueScope || "top5tr");
+      const names = Object.keys(leagues);
+      if (!leagues[t321ActiveLeague]) t321ActiveLeague = names[0];
+      $("t321PickArea").classList.toggle("hidden", d.status !== "picking");
+      $("t321CountdownArea").classList.toggle("hidden", d.status !== "countdown");
+      $("t321GuessArea").classList.toggle("hidden", d.status !== "guessing");
+
+      $("t321LeagueTabs").innerHTML = names.map(l => `<button class="tab-btn ${l===t321ActiveLeague?"active":""}" data-l="${l}">${l}</button>`).join("");
+      $("t321LeagueTabs").querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => { t321ActiveLeague = b.dataset.l; render321Boards(d); }));
+
+      const mySlot = d.players?.p1?.key === myKey ? "p1" : (d.players?.p2?.key === myKey ? "p2" : null);
+      const pickedSet = [d.players?.p1?.club, d.players?.p2?.club].filter(Boolean);
+      $("t321ClubGrid").innerHTML = (leagues[t321ActiveLeague] || []).map(c => `<button class="club-btn ${pickedSet.includes(c)?"picked":""}" data-c="${c}"><span class="club-badge-ico">⚽</span><span>${c}</span></button>`).join("");
+      $("t321ClubGrid").querySelectorAll(".club-btn").forEach(b => b.addEventListener("click", async () => {
+        if (!mySlot || d.status !== "picking") return;
+        const club = b.dataset.c;
+        await update(ref(db, `room321/${t321Code}/players/${mySlot}`), { club });
+        const fresh = (await get(ref(db, `room321/${t321Code}`))).val();
+        if (t321IsHost && fresh?.players?.p1?.club && fresh?.players?.p2?.club) trigger321Countdown(fresh);
       }));
+
+      if (d.status === "guessing") {
+        $("t321Club1Title").textContent = d.players?.p1?.club || "Seçilmedi";
+        $("t321Club2Title").textContent = d.players?.p2?.club || "Seçilmedi";
+        $("t321ResultMsg").textContent = d.resultMsg || "";
+      }
     }
-    function start321Round() {
-      t321Picked = []; $("t321PickedClubs").textContent = "Yok";
-      $("t321PickArea").classList.remove("hidden"); $("t321CountdownArea").classList.add("hidden"); $("t321GuessArea").classList.add("hidden");
-      $("t321ResultMsg").textContent = ""; $("t321GuessInput").value = "";
-      let pLeft = Number($("t321PickTime").value); $("t321PickTimer").textContent = pLeft;
-      clearInterval(t321Timer);
-      t321Timer = setInterval(() => {
-        pLeft--; $("t321PickTimer").textContent = pLeft;
-        if (pLeft <= 0) clearInterval(t321Timer);
-      }, 1000);
-      render321Leagues();
+
+    async function trigger321Countdown(d) {
+      const leagues = getLeagues321(d.settings?.leagueScope || "top5tr");
+      const allClubs = Object.values(leagues).flat();
+      const c1 = d.players?.p1?.club || allClubs[Math.floor(Math.random() * allClubs.length)];
+      const c2 = d.players?.p2?.club || allClubs[Math.floor(Math.random() * allClubs.length)];
+      await update(ref(db, `room321/${t321Code}`), {
+        "players/p1/club": c1, "players/p2/club": c2,
+        status: "countdown", countdownStart: Date.now(), roundEndsAt: 0
+      });
     }
-    function start321Countdown() {
-      clearInterval(t321Timer);
-      $("t321PickArea").classList.add("hidden"); $("t321CountdownArea").classList.remove("hidden");
-      let n = 3; $("t321BigNum").textContent = n;
-      const cd = setInterval(() => {
-        n--;
-        if (n <= 0) {
-          clearInterval(cd);
-          $("t321CountdownArea").classList.add("hidden"); $("t321GuessArea").classList.remove("hidden");
-          $("t321MatchupTitle").textContent = `${t321Picked[0]} vs ${t321Picked[1]}`;
-          let gLeft = Number($("t321GuessTime").value); $("t321GuessTimer").textContent = gLeft;
-          t321Timer = setInterval(() => {
-            gLeft--; $("t321GuessTimer").textContent = gLeft;
-            if (gLeft <= 0) { clearInterval(t321Timer); reveal321Answer(); }
-          }, 1000);
-        } else $("t321BigNum").textContent = n;
-      }, 900);
+
+    function getCommon321(c1, c2) {
+      if (!c1 || !c2) return [];
+      return SHARED_DB.filter(p => p.clubs.includes(c1) && p.clubs.includes(c2)).sort((a,b) => b.pop - a.pop);
     }
-    function getCommon321() {
-      if (t321Picked.length < 2) return [];
-      return SHARED_DB.filter(p => p.clubs.includes(t321Picked[0]) && p.clubs.includes(t321Picked[1])).sort((a,b)=>b.pop-a.pop);
-    }
-    function check321Guess(playerIdx) {
-      const g = $("t321GuessInput").value.trim().toLowerCase(); if (!g) return;
-      const matches = getCommon321();
-      const found = matches.find(p => p.name.toLowerCase().includes(g));
+
+    async function submit321Guess() {
+      if (!t321Cache || t321Cache.status !== "guessing") return;
+      const g = normStr($("t321GuessInput").value); if (!g || g.length < 2) return;
+      const c1 = t321Cache.players?.p1?.club, c2 = t321Cache.players?.p2?.club;
+      const matches = getCommon321(c1, c2);
+      const found = matches.find(p => normStr(p.name).includes(g));
       if (found) {
-        clearInterval(t321Timer); t321Scores[playerIdx]++;
-        $("t321Score1").textContent = t321Scores[0]; $("t321Score2").textContent = t321Scores[1];
-        $("t321ResultMsg").textContent = `DOĞRU! Oyuncu ${playerIdx+1} kazandı → ${found.name}`;
-        showToast(`DOĞRU! ${found.name}`, true);
-      } else $("t321ResultMsg").textContent = "Yanlış veya havuzda eşleşmedi, devam!";
+        const slot = t321Cache.players?.p1?.key === myKey ? "p1" : "p2";
+        const nick = t321Cache.players?.[slot]?.nick || "Oyuncu";
+        const newScore = (t321Cache.scores?.[slot] || 0) + 1;
+        const goal = Number(t321Cache.settings?.goal || 5);
+        const winText = newScore >= goal ? ` 🏆 ŞAMPİYON ${nick}!` : "";
+        await update(ref(db, `room321/${t321Code}`), {
+          [`scores/${slot}`]: newScore, guessEndsAt: 0,
+          resultMsg: `DOĞRU! ${nick} bildi → ${found.name}${winText}`
+        });
+        $("t321GuessInput").value = "";
+      } else {
+        $("t321ResultMsg").textContent = "Eşleşen futbolcu bulunamadı, tekrar dene!";
+      }
     }
-    function reveal321Answer() {
-      const matches = getCommon321();
-      $("t321ResultMsg").textContent = matches.length ? `Süre bitti! Bu oyuncu vardı: ${matches[0].name}` : "Bu iki kulüp arasında kayıtlı ortak oyuncu bulunamadı.";
+
+    async function finish321Timeout(d) {
+      const matches = getCommon321(d.players?.p1?.club, d.players?.p2?.club);
+      const msg = matches.length
+        ? `Süre bitti! Bu oyuncu vardı: ${matches[0].name}`
+        : "Bu iki kulüp arasında kayıtlı ortak oyuncu bulunamadı.";
+      await update(ref(db, `room321/${t321Code}`), { guessEndsAt: 0, resultMsg: msg });
+    }
+
+    async function start321NewRound() {
+      if (!t321IsHost || !t321Code) return;
+      const pickTime = Number($("t321PickTime").value);
+      await update(ref(db, `room321/${t321Code}`), {
+        status: "picking",
+        settings: {
+          goal: Number($("t321Goal").value), pickTime,
+          guessTime: Number($("t321GuessTime").value), leagueScope: $("t321LeagueScope").value
+        },
+        "players/p1/club": "", "players/p2/club": "",
+        roundEndsAt: Date.now() + pickTime * 1000,
+        countdownStart: 0, guessEndsAt: 0, resultMsg: ""
+      });
     }
 
     // ============ 3. OYUN: "KAPALI KUTULAR" (DISCORD) ============
@@ -865,22 +1037,20 @@
       { text: "En AZ kırmızı kart gören oyuncu?", stat: "red", mode: "min" },
       { text: "En YÜKSEK ratingli oyuncu?", stat: "ovr", mode: "max" }
     ];
-    let boxState = { players: [], phase: 1, boxes: [], questions: [], turnStep: 0, activeQ: null, blocksUsed: [], currentChoices: [], blockedFlags: [] };
+    let boxState = { players: [], phase: 1, boxes: [], questions: [], turnStep: 0, activeQ: null, blockedFlags: [] };
 
     function getSnakePlayerIndex(step, n) {
-      const cycle = Math.floor(step / n);
-      const pos = step % n;
+      const cycle = Math.floor(step / n), pos = step % n;
       return cycle % 2 === 0 ? pos : (n - 1 - pos);
     }
     function startBoxesGame() {
       const n = Number($("boxPlayerCount").value);
       const names = [$("boxP1Name").value, $("boxP2Name").value, $("boxP3Name").value, $("boxP4Name").value].slice(0, n);
       const pool = buildDeck($("boxPoolMode").value, 240);
-      const boxCount = Number($("boxCountSelect").value);
-      const qCount = Number($("boxQuestionCount").value);
+      const boxCount = Number($("boxCountSelect").value), qCount = Number($("boxQuestionCount").value);
       boxState = {
         players: names.map(name => ({ name, score: 0, roster: [], blocksLeft: 2 })),
-        phase: 1, turnStep: 0, activeQ: null,
+        phase: 1, turnStep: 0, activeQ: null, blockedFlags: [],
         boxes: shuffle(pool).slice(0, boxCount).map((p, i) => ({ num: i+1, opened: false, player: p })),
         questions: shuffle(Array.from({length: qCount}, (_, i) => BOX_QUESTIONS[i % BOX_QUESTIONS.length])).map((q, i) => ({ num: i+1, opened: false, q }))
       };
@@ -888,8 +1058,7 @@
       renderBoxes();
     }
     function renderBoxes() {
-      const n = boxState.players.length;
-      const curIdx = getSnakePlayerIndex(boxState.turnStep, n);
+      const n = boxState.players.length, curIdx = getSnakePlayerIndex(boxState.turnStep, n);
       $("boxPhaseBadge").textContent = boxState.phase === 1 ? "PART 1: YILAN DRAFT" : "PART 2: SORU KUTULARI";
       $("boxTurnBadge").textContent = boxState.phase === 1 ? `Sıra: ${boxState.players[curIdx].name}` : "Bir soru kutusu seçin";
       $("boxGoPart2Btn").classList.toggle("hidden", boxState.phase === 2);
@@ -914,8 +1083,7 @@
           const i = Number(el.dataset.i); const b = boxState.boxes[i]; if (b.opened) return;
           b.opened = true;
           const pIdx = getSnakePlayerIndex(boxState.turnStep, boxState.players.length);
-          boxState.players[pIdx].roster.push(b.player);
-          boxState.turnStep++;
+          boxState.players[pIdx].roster.push(b.player); boxState.turnStep++;
           showToast(`${boxState.players[pIdx].name} → ${b.player.name} (${b.player.ovr})`, b.player.ovr >= 88);
           renderBoxes();
         }));
@@ -925,15 +1093,13 @@
         `).join("");
         $("boxGrid").querySelectorAll(".m-box").forEach(el => el.addEventListener("click", () => {
           const i = Number(el.dataset.q); const qb = boxState.questions[i]; if (qb.opened) return;
-          qb.opened = true; boxState.activeQ = qb.q;
-          openQuestionPanel(qb.q); renderBoxes();
+          qb.opened = true; boxState.activeQ = qb.q; openQuestionPanel(qb.q); renderBoxes();
         }));
       }
     }
     function openQuestionPanel(q) {
       $("boxQuestionPanel").classList.remove("hidden");
-      $("boxCurrentQ").textContent = `SORU: ${q.text}`;
-      $("boxRoundResult").textContent = "";
+      $("boxCurrentQ").textContent = `SORU: ${q.text}`; $("boxRoundResult").textContent = "";
       boxState.blockedFlags = boxState.players.map(() => false);
       $("boxAnswerRows").innerHTML = boxState.players.map((pl, idx) => `
         <div class="row" style="justify-content:space-between; background:#0a1714; padding:8px; border-radius:8px;">
@@ -953,21 +1119,18 @@
     }
     function scoreBoxRound() {
       const q = boxState.activeQ; if (!q) return;
-      const n = boxState.players.length;
-      const ptsTable = n === 3 ? [3, 2, 1] : [4, 3, 2, 1];
+      const n = boxState.players.length, ptsTable = n === 3 ? [3, 2, 1] : [4, 3, 2, 1];
       const entries = boxState.players.map((pl, idx) => {
-        const ri = Number($(`boxSel_${idx}`).value);
-        const card = ri >= 0 ? pl.roster[ri] : null;
+        const ri = Number($(`boxSel_${idx}`).value); const card = ri >= 0 ? pl.roster[ri] : null;
         const val = (card && !boxState.blockedFlags[idx]) ? (card[q.stat] ?? 0) : -999999;
         return { idx, name: pl.name, card: card?.name || "Yok", val, blocked: boxState.blockedFlags[idx] };
       });
       entries.sort((a, b) => q.mode === "max" ? b.val - a.val : a.val - b.val);
-      const summary = entries.map((e, rank) => {
+      $("boxRoundResult").textContent = entries.map((e, rank) => {
         const add = e.blocked || e.val === -999999 ? 0 : (ptsTable[rank] || 0);
         boxState.players[e.idx].score += add;
         return `${e.name} (${e.card}: ${e.blocked ? "BLOK" : e.val}) +${add}P`;
       }).join(" | ");
-      $("boxRoundResult").textContent = summary;
       renderBoxes();
     }
 
@@ -976,7 +1139,7 @@
     $("navHubBtn").addEventListener("click", () => showScreen("hubScreen"));
     $("enterHubBtn").addEventListener("click", () => showScreen("hubScreen"));
     $("openAuctionLoginBtn").addEventListener("click", () => showScreen("loginScreen"));
-    $("open321Btn").addEventListener("click", () => { showScreen("game321Screen"); render321Leagues(); });
+    $("open321Btn").addEventListener("click", () => { showScreen("game321Screen"); if (t321Cache) render321Boards(t321Cache); });
     $("openBoxesBtn").addEventListener("click", () => showScreen("boxesScreen"));
     document.querySelectorAll(".backHubBtn").forEach(b => b.addEventListener("click", () => showScreen("hubScreen")));
 
@@ -993,10 +1156,24 @@
     document.querySelectorAll(".bid-quick").forEach(b => b.addEventListener("click", () => placeBid(Number(b.dataset.inc))));
     document.querySelectorAll(".speed-btn").forEach(b => b.addEventListener("click", () => { simSpeed = Number(b.dataset.speed); document.querySelectorAll(".speed-btn").forEach(x=>x.classList.remove("active-speed")); b.classList.add("active-speed"); if(roomCache?.simulation?.featuredMatch) playLiveFM(roomCache.simulation.featuredMatch); }));
 
-    $("t321StartRoundBtn").addEventListener("click", start321Round);
-    $("t321SubmitGuessBtn").addEventListener("click", () => check321Guess(0));
-    $("t321SubmitGuess2Btn").addEventListener("click", () => check321Guess(1));
-    $("t321RevealBtn").addEventListener("click", reveal321Answer);
+    $("t321CreateBtn").addEventListener("click", create321Room);
+    $("t321JoinBtn").addEventListener("click", join321Room);
+    $("t321LeaveRoomBtn").addEventListener("click", () => {
+      if (t321Unsub) t321Unsub(); clearInterval(t321LocalTimer);
+      t321Code = ""; t321Cache = null;
+      $("t321RoomArea").classList.add("hidden"); $("t321AuthArea").classList.remove("hidden"); $("t321LeaveRoomBtn").classList.add("hidden");
+    });
+    $("t321StartRoundBtn").addEventListener("click", start321NewRound);
+    $("t321SubmitGuessBtn").addEventListener("click", submit321Guess);
+    $("t321GuessInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submit321Guess(); });
+    $("t321RevealBtn").addEventListener("click", () => t321Cache && finish321Timeout(t321Cache));
+    ["t321Goal","t321PickTime","t321GuessTime","t321LeagueScope"].forEach(id => $(id).addEventListener("change", async () => {
+      if (!t321IsHost || !t321Code) return;
+      await update(ref(db, `room321/${t321Code}/settings`), {
+        goal: Number($("t321Goal").value), pickTime: Number($("t321PickTime").value),
+        guessTime: Number($("t321GuessTime").value), leagueScope: $("t321LeagueScope").value
+      });
+    }));
 
     $("boxStartBtn").addEventListener("click", startBoxesGame);
     $("boxGoPart2Btn").addEventListener("click", () => { boxState.phase = 2; renderBoxes(); });
