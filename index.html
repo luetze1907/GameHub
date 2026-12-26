@@ -778,7 +778,7 @@
       if(sim.featuredMatch && $("liveMinuteBadge").textContent==="0'") playLiveFM(sim.featuredMatch);
     }
 
-    // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU (WIKIDATA CANLI) ============
+   // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU (WIKIDATA CANLI + CANLI ÖNERİ) ============
     const LEAGUES_TOP5_TR = {
       "Süper Lig": ["Fenerbahçe","Galatasaray","Beşiktaş","Trabzonspor","Konyaspor","Başakşehir","Samsunspor","Kasımpaşa","Antalyaspor","Göztepe","Eyüpspor","Rizespor"],
       "Premier Lig": ["Manchester United","Manchester City","Arsenal","Chelsea","Liverpool","Tottenham","Aston Villa","Newcastle","West Ham","Everton","Brighton","Fulham"],
@@ -791,26 +791,25 @@
       "Diğer Ligler": ["Ajax","PSV","Porto","Benfica","Sporting CP","Celtic","Rangers","Al-Nassr","Al-Hilal","Inter Miami","River Plate","Boca Juniors"]
     };
     const SHARED_DB = [
+      { name: "Sergen Yalçın", clubs: ["Beşiktaş","Fenerbahçe","Galatasaray","Trabzonspor"] },
       { name: "Abdülkerim Bardakcı", clubs: ["Konyaspor","Galatasaray"] },
+      { name: "Burak Yılmaz", clubs: ["Fenerbahçe","Beşiktaş","Trabzonspor","Galatasaray","Lille"] },
+      { name: "Caner Erkin", clubs: ["Fenerbahçe","Galatasaray","Beşiktaş","Inter"] },
+      { name: "Emre Belözoğlu", clubs: ["Galatasaray","Fenerbahçe","Inter","Newcastle","Başakşehir","Atletico Madrid"] },
       { name: "Mesut Özil", clubs: ["Schalke 04","Real Madrid","Arsenal","Fenerbahçe"] },
       { name: "Arda Güler", clubs: ["Fenerbahçe","Real Madrid"] },
       { name: "Nicolas Anelka", clubs: ["PSG","Arsenal","Real Madrid","Liverpool","Manchester City","Fenerbahçe","Chelsea","Juventus"] },
-      { name: "Roberto Carlos", clubs: ["Inter","Real Madrid","Fenerbahçe"] },
-      { name: "Franck Ribéry", clubs: ["FC Metz","Galatasaray","Marseille","Bayern Munich","Fiorentina"] },
-      { name: "Sadio Mané", clubs: ["FC Metz","Liverpool","Bayern Munich","Al-Nassr"] },
-      { name: "Emmanuel Adebayor", clubs: ["FC Metz","Monaco","Arsenal","Manchester City","Tottenham","Real Madrid","Başakşehir"] },
-      { name: "Samuel Eto'o", clubs: ["Real Madrid","Leganés","Barcelona","Inter","Chelsea","Everton","Antalyaspor"] },
-      { name: "Zlatan Ibrahimović", clubs: ["Ajax","Juventus","Inter","Barcelona","Milan","PSG","Manchester United","LA Galaxy"] },
-      { name: "Cristiano Ronaldo", clubs: ["Sporting CP","Manchester United","Real Madrid","Juventus","Al-Nassr"] },
-      { name: "Lionel Messi", clubs: ["Barcelona","PSG","Inter Miami"] },
-      { name: "Kylian Mbappé", clubs: ["Monaco","PSG","Real Madrid"] },
-      { name: "Edin Džeko", clubs: ["Manchester City","Roma","Inter","Fenerbahçe"] },
       { name: "Michy Batshuayi", clubs: ["Marseille","Chelsea","Borussia Dortmund","Valencia","Beşiktaş","Fenerbahçe","Galatasaray"] },
-      { name: "Burak Yılmaz", clubs: ["Fenerbahçe","Beşiktaş","Trabzonspor","Galatasaray","Lille"] },
+      { name: "Gheorghe Hagi", clubs: ["Real Madrid","Barcelona","Galatasaray"] },
       { name: "Didier Drogba", clubs: ["Marseille","Chelsea","Galatasaray"] },
       { name: "Wesley Sneijder", clubs: ["Ajax","Real Madrid","Inter","Galatasaray","Nice"] },
       { name: "Mauro Icardi", clubs: ["Inter","PSG","Galatasaray"] },
-      { name: "Victor Osimhen", clubs: ["Lille","Napoli","Galatasaray"] }
+      { name: "Victor Osimhen", clubs: ["Lille","Napoli","Galatasaray"] },
+      { name: "Edin Džeko", clubs: ["Manchester City","Roma","Inter","Fenerbahçe"] },
+      { name: "Cristiano Ronaldo", clubs: ["Sporting CP","Manchester United","Real Madrid","Juventus","Al-Nassr"] },
+      { name: "Lionel Messi", clubs: ["Barcelona","PSG","Inter Miami"] },
+      { name: "Kylian Mbappé", clubs: ["Monaco","PSG","Real Madrid"] },
+      { name: "Zlatan Ibrahimović", clubs: ["Ajax","Juventus","Inter","Barcelona","Milan","PSG","Manchester United","LA Galaxy"] }
     ];
 
     function normStr(s) {
@@ -820,26 +819,53 @@
     let t321Code = "", t321IsHost = false, t321Unsub = null, t321Cache = null, t321ActiveLeague = "Süper Lig", t321LocalTimer = null;
     let wikidataCommonPool = [];
     let wikidataFetchingPair = "";
+    let liveSearchTimer = null;
+    let liveSearchResults = [];
 
     function getLeagues321(scope) {
       return scope === "all" ? { ...LEAGUES_TOP5_TR, ...LEAGUES_EXTRA } : LEAGUES_TOP5_TR;
     }
 
+    // Kulüp adı için Wikidata Q-ID bulur
+    async function resolveClubQids(clubName) {
+      if (!clubName) return [];
+      const q = encodeURIComponent(clubName);
+      const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=4&format=json&origin=*`;
+      const urlEn = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=4&format=json&origin=*`;
+      try {
+        const [r1, r2] = await Promise.all([fetch(url), fetch(urlEn)]);
+        const [j1, j2] = await Promise.all([r1.json(), r2.json()]);
+        const ids = [...(j1.search || []), ...(j2.search || [])]
+          .map(x => x.id)
+          .filter((id, i, arr) => /^Q\d+$/.test(id) && arr.indexOf(id) === i);
+        return ids.slice(0, 4);
+      } catch {
+        return [];
+      }
+    }
+
+    // Seçilen iki kulüp için Wikidata SPARQL üzerinden ortak futbolcuları çeker
     async function fetchWikidataCommonPlayers(clubA, clubB) {
       if (!clubA || !clubB) return [];
       const pairKey = `${clubA}__${clubB}`;
       if (wikidataFetchingPair === pairKey && wikidataCommonPool.length) return wikidataCommonPool;
       wikidataFetchingPair = pairKey;
 
+      const [idsA, idsB] = await Promise.all([resolveClubQids(clubA), resolveClubQids(clubB)]);
+      if (!idsA.length || !idsB.length) return [];
+
+      const valsA = idsA.map(id => `wd:${id}`).join(" ");
+      const valsB = idsB.map(id => `wd:${id}`).join(" ");
+
       const sparql = `
         SELECT DISTINCT ?playerLabel WHERE {
-          ?teamA rdfs:label "${clubA.replace(/"/g, '\\"')}"@en .
-          ?teamB rdfs:label "${clubB.replace(/"/g, '\\"')}"@en .
+          VALUES ?teamA { ${valsA} }
+          VALUES ?teamB { ${valsB} }
           ?player wdt:P54 ?teamA ;
                   wdt:P54 ?teamB .
           SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en". }
         }
-        LIMIT 80
+        LIMIT 120
       `;
       const url = "https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql);
       try {
@@ -856,6 +882,57 @@
       } catch (err) {
         console.warn("Wikidata sorgu uyarısı:", err);
         return [];
+      }
+    }
+
+    // Yazılan isme göre Wikidata'da futbolcu adayı arar (altta öneri çıkması için)
+    async function searchWikidataPlayersByName(queryText) {
+      const q = encodeURIComponent(queryText.trim());
+      const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=7&format=json&origin=*`;
+      const urlEn = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=7&format=json&origin=*`;
+      try {
+        const [r1, r2] = await Promise.all([fetch(url), fetch(urlEn)]);
+        const [j1, j2] = await Promise.all([r1.json(), r2.json()]);
+        const merged = [...(j1.search || []), ...(j2.search || [])]
+          .filter(item => {
+            const desc = (item.description || "").toLowerCase();
+            return !desc.includes("film") && !desc.includes("album") && !desc.includes("song") && !desc.includes("municipality");
+          })
+          .map(item => ({ name: item.label, qid: item.id, desc: item.description || "Wikidata" }));
+        const seen = new Set();
+        return merged.filter(x => {
+          const k = normStr(x.name);
+          if (!x.name || seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        }).slice(0, 7);
+      } catch {
+        return [];
+      }
+    }
+
+    // Belirli bir futbolcu Q-ID'sinin seçilen iki kulüpte oynayıp oynamadığını doğrudan Wikidata'dan sorar
+    async function verifyPlayerPlayedForBoth(qid, clubA, clubB) {
+      if (!qid || !clubA || !clubB) return false;
+      const [idsA, idsB] = await Promise.all([resolveClubQids(clubA), resolveClubQids(clubB)]);
+      if (!idsA.length || !idsB.length) return false;
+      const valsA = idsA.map(id => `wd:${id}`).join(" ");
+      const valsB = idsB.map(id => `wd:${id}`).join(" ");
+      const sparql = `
+        ASK {
+          VALUES ?teamA { ${valsA} }
+          VALUES ?teamB { ${valsB} }
+          wd:${qid} wdt:P54 ?teamA ;
+                   wdt:P54 ?teamB .
+        }
+      `;
+      const url = "https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql);
+      try {
+        const res = await fetch(url, { headers: { "Accept": "application/sparql-results+json" } });
+        const json = await res.json();
+        return Boolean(json?.boolean);
+      } catch {
+        return false;
       }
     }
 
@@ -928,7 +1005,7 @@
         $("t321SecretStatus").textContent = `${p1n}: ${c1Done ? "Seçti ✓" : "Seçiyor..."} | ${p2n}: ${c2Done ? "Seçti ✓" : "Seçiyor..."}`;
 
         if (d.status === "guessing" && d.players?.p1?.club && d.players?.p2?.club) {
-          fetchWikidataCommonPlayers(d.players.p1.club, d.players.p2.club).then(() => update321Suggestions());
+          fetchWikidataCommonPlayers(d.players.p1.club, d.players.p2.club);
         }
         render321Boards(d);
       });
@@ -979,7 +1056,7 @@
       if (d.status === "guessing") {
         $("t321Club1Title").textContent = d.players?.p1?.club || "Seçilmedi";
         $("t321Club2Title").textContent = d.players?.p2?.club || "Seçilmedi";
-        $("t321ResultMsg").textContent = d.resultMsg || "";
+        if (d.resultMsg) $("t321ResultMsg").textContent = d.resultMsg;
       }
     }
 
@@ -997,30 +1074,76 @@
       });
     }
 
-    function update321Suggestions() {
-      const raw = normStr($("t321GuessInput").value);
-      if (!raw || raw.length < 2) { $("t321Suggestions").classList.add("hidden"); return; }
-      const c1 = t321Cache?.players?.p1?.club, c2 = t321Cache?.players?.p2?.club;
-      const common = getMergedCommon321(c1, c2);
-      const pool = common.length ? common : SHARED_DB;
-      const matches = pool.filter(p => normStr(p.name).includes(raw)).slice(0, 7);
-      if (!matches.length) { $("t321Suggestions").classList.add("hidden"); return; }
+    function renderSuggestionsList(items) {
+      if (!items.length) { $("t321Suggestions").classList.add("hidden"); return; }
       $("t321Suggestions").classList.remove("hidden");
-      $("t321Suggestions").innerHTML = matches.map(m => `<div class="suggest-item" data-name="${m.name}"><strong>${m.name}</strong><span class="muted">${m.source || m.clubs.join(", ")}</span></div>`).join("");
+      $("t321Suggestions").innerHTML = items.map(m => `
+        <div class="suggest-item" data-name="${m.name}" data-qid="${m.qid || ""}">
+          <strong>${m.name}</strong>
+          <span class="muted">${m.desc || m.source || ""}</span>
+        </div>
+      `).join("");
       $("t321Suggestions").querySelectorAll(".suggest-item").forEach(item => item.addEventListener("click", () => {
         $("t321GuessInput").value = item.dataset.name;
+        $("t321GuessInput").dataset.qid = item.dataset.qid || "";
         $("t321Suggestions").classList.add("hidden");
         submit321Guess();
       }));
     }
 
+    function update321Suggestions() {
+      const rawText = $("t321GuessInput").value.trim();
+      $("t321GuessInput").dataset.qid = "";
+      const raw = normStr(rawText);
+      if (!raw || raw.length < 2) { $("t321Suggestions").classList.add("hidden"); return; }
+
+      const c1 = t321Cache?.players?.p1?.club, c2 = t321Cache?.players?.p2?.club;
+      const commonMatches = getMergedCommon321(c1, c2).filter(p => normStr(p.name).includes(raw));
+      const localAllMatches = SHARED_DB.filter(p => normStr(p.name).includes(raw)).map(p => ({ name: p.name, desc: p.clubs.join(", ") }));
+
+      const combinedFast = [...commonMatches, ...localAllMatches, ...liveSearchResults];
+      const seen = new Set();
+      const fastUnique = combinedFast.filter(x => {
+        const k = normStr(x.name);
+        if (!x.name || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      }).slice(0, 7);
+      renderSuggestionsList(fastUnique);
+
+      clearTimeout(liveSearchTimer);
+      liveSearchTimer = setTimeout(async () => {
+        liveSearchResults = await searchWikidataPlayersByName(rawText);
+        const again = [...commonMatches, ...localAllMatches, ...liveSearchResults];
+        const s2 = new Set();
+        const u2 = again.filter(x => {
+          const k = normStr(x.name);
+          if (!x.name || s2.has(k)) return false;
+          s2.add(k);
+          return true;
+        }).slice(0, 7);
+        renderSuggestionsList(u2);
+      }, 220);
+    }
+
     async function submit321Guess() {
       if (!t321Cache || t321Cache.status !== "guessing") return;
-      const g = normStr($("t321GuessInput").value); if (!g || g.length < 2) return;
+      const rawName = $("t321GuessInput").value.trim();
+      const g = normStr(rawName);
+      if (!g || g.length < 2) return;
+
       const c1 = t321Cache.players?.p1?.club, c2 = t321Cache.players?.p2?.club;
-      if (!wikidataCommonPool.length) await fetchWikidataCommonPlayers(c1, c2);
-      const matches = getMergedCommon321(c1, c2);
-      const found = matches.find(p => normStr(p.name).includes(g));
+      const merged = getMergedCommon321(c1, c2);
+      let found = merged.find(p => normStr(p.name).includes(g));
+
+      if (!found) {
+        const qid = $("t321GuessInput").dataset.qid || (await searchWikidataPlayersByName(rawName))[0]?.qid;
+        if (qid) {
+          const ok = await verifyPlayerPlayedForBoth(qid, c1, c2);
+          if (ok) found = { name: rawName };
+        }
+      }
+
       if (found) {
         const slot = t321Cache.players?.p1?.key === myKey ? "p1" : "p2";
         const nick = t321Cache.players?.[slot]?.nick || "Oyuncu";
@@ -1031,9 +1154,11 @@
           [`scores/${slot}`]: newScore, guessEndsAt: 0,
           resultMsg: `DOĞRU! ${nick} bildi → ${found.name}${winText}`
         });
-        $("t321GuessInput").value = ""; $("t321Suggestions").classList.add("hidden");
+        $("t321GuessInput").value = "";
+        $("t321GuessInput").dataset.qid = "";
+        $("t321Suggestions").classList.add("hidden");
       } else {
-        $("t321ResultMsg").textContent = "Bu iki takımın ortak kayıtlarında eşleşmedi, devam!";
+        $("t321ResultMsg").textContent = `"${rawName}" bu ikilide eşleşmedi — başka oyuncu yaz!`;
       }
     }
 
@@ -1042,7 +1167,7 @@
       const matches = getMergedCommon321(d.players?.p1?.club, d.players?.p2?.club);
       const msg = matches.length
         ? `Bu oyuncu vardı: ${matches[0].name}`
-        : "Bu iki kulüp arasında Wikidata/yerel ortak oyuncu bulunamadı.";
+        : "Bu iki kulüp arasında ortak oyuncu kaydı bulunamadı.";
       await update(ref(db, `room321/${t321Code}`), { guessEndsAt: 0, resultMsg: msg });
     }
 
@@ -1050,6 +1175,8 @@
       if (!t321IsHost || !t321Code) return;
       wikidataCommonPool = [];
       wikidataFetchingPair = "";
+      liveSearchResults = [];
+      $("t321ResultMsg").textContent = "";
       const pickTime = Number($("t321PickTime").value);
       await update(ref(db, `room321/${t321Code}`), {
         status: "picking",
