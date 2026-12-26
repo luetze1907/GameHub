@@ -51,7 +51,7 @@
       box-shadow: 0 0 28px rgba(34, 229, 139, 0.42); cursor: pointer;
     }
 
-    .container { max-width: 1400px; margin: 0 auto; padding: 18px; }
+    .container { max-width: 1420px; margin: 0 auto; padding: 18px; }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     h2 { font-size: 1.15rem; margin-bottom: 8px; }
     h3 { font-size: 0.96rem; margin-bottom: 8px; }
@@ -64,9 +64,10 @@
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-    .box-layout { display: grid; grid-template-columns: 1fr 310px; gap: 16px; align-items: start; }
+    .box-layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+    .qa-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
     .sim-stage { display: grid; grid-template-columns: 220px 1fr 220px; gap: 14px; align-items: start; margin-top: 10px; }
-    @media (max-width: 1080px) { .sim-stage, .box-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 1080px) { .sim-stage, .box-layout, .qa-split { grid-template-columns: 1fr; } }
     @media (max-width: 980px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     input, select { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 10px; font-size: 0.9rem; outline: none; }
@@ -170,6 +171,16 @@
     @keyframes flipReveal { 0% { transform: rotateY(90deg) scale(0.85); } 100% { transform: rotateY(0deg) scale(1); } }
     .box-squad-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
     .box-squad-card.turn-active { border-color: var(--gold); box-shadow: 0 0 14px rgba(245, 158, 11, 0.25); }
+
+    .pick-line-card { background: #091613; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .result-board { background: #091613; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 12px; padding: 12px; }
+    .rank-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px;
+    }
+    .rank-row.first { border-color: var(--gold); background: rgba(245, 158, 11, 0.12); }
+    .rank-row.blocked { opacity: 0.55; border-style: dashed; border-color: var(--danger); }
   </style>
 </head>
 <body>
@@ -185,7 +196,7 @@
 
   <section id="landingScreen" class="hero">
     <div class="hero-title">GAMEHUB</div>
-    <div class="hero-sub">GameHub by Luetze</div>
+    <div class="hero-sub">GameHub by Luetze • Aralık 2026</div>
     <button id="enterHubBtn" class="hero-play-btn">OYNA ▸</button>
   </section>
 
@@ -198,7 +209,7 @@
           <div>
             <span class="badge">ONLINE • FİREBASE</span>
             <h3 style="margin-top: 8px; font-size: 1.15rem;">Açık Artırma & FM 2D Sim</h3>
-            <p class="muted" style="margin-top: 4px;">Güncel / Efsane / Karışık havuz, alternatif mevkiler, +5 sn gerilim, 4 diziliş ve oklu 2D maç motoru.</p>
+            <p class="muted" style="margin-top: 4px;">Aralık 2026 güncel kadrolu havuz, alternatif mevkiler, +5 sn gerilim, 4 diziliş ve oklu 2D maç motoru.</p>
           </div>
           <button id="openAuctionLoginBtn">Moda Gir ▸</button>
         </div>
@@ -216,7 +227,7 @@
           <div>
             <span class="badge gold">DISCORD EKRAN PAYLAŞIMI</span>
             <h3 style="margin-top: 8px; font-size: 1.15rem;">Kapalı Kutular</h3>
-            <p class="muted" style="margin-top: 4px;">60 tekil kutuluk yılan draft, 16 farklı niş soru, istatistikli cevap ekranı, 2 blok hakkı ve 3-2-1 / 4-3-2-1 puanlama.</p>
+            <p class="muted" style="margin-top: 4px;">60 tekil kutuluk yılan draft, 12 yaratıcı niş soru, 2 blok hakkı ve sağda 1-2-3-4 sıralı sonuç ekranı.</p>
           </div>
           <button id="openBoxesBtn">Moda Gir ▸</button>
         </div>
@@ -414,7 +425,7 @@
             <div class="duel-side"><div class="muted" id="t321P2Label">Oyuncu 2</div><h3 id="t321Club2Title" style="font-size:1.25rem; margin-top:4px; color:var(--accent-2);">-</h3></div>
           </div>
           <div class="row" style="margin-top: 12px;">
-            <input id="t321GuessInput" type="text" placeholder="İsim yazmaya başla (örn. sergen yalçın, vlahovic)..." style="flex: 1; min-width: 240px;" autocomplete="off" />
+            <input id="t321GuessInput" type="text" placeholder="İsim yazmaya başla (örn. sergen yalçın, richarlison)..." style="flex: 1; min-width: 240px;" autocomplete="off" />
             <button id="t321SubmitGuessBtn">Tahmin Gönder</button>
           </div>
           <div id="t321Suggestions" class="suggest-list hidden"></div>
@@ -425,16 +436,15 @@
 
     <section id="boxesScreen" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
-        <div><span class="badge gold">3. OYUN • KAPALI KUTULAR</span><h2>Discord Ekran Paylaşım Modu</h2></div>
+        <div><span class="badge gold">3. OYUN • KAPALI KUTULAR</span><h2>Discord Ekran Paylaşım Modu (Aralık 2026)</h2></div>
         <button class="secondary backHubBtn">← Oyunlar</button>
       </div>
 
       <div id="boxesSetupArea">
         <div class="settings-grid">
-          <div class="setting-item"><label>Havuz Seçimi</label><select id="boxPoolMode"><option value="mixed" selected>Karışık</option><option value="current">Güncel</option><option value="legends">Efsaneler</option></select></div>
           <div class="setting-item"><label>Oyuncu Sayısı</label><select id="boxPlayerCount"><option value="3">3 Oyuncu (3-2-1 Puan)</option><option value="4" selected>4 Oyuncu (4-3-2-1 Puan)</option></select></div>
           <div class="setting-item"><label>1. Part Kutu Sayısı</label><select id="boxCountSelect"><option value="60" selected>60 Kutu</option><option value="40">40 Kutu</option></select></div>
-          <div class="setting-item"><label>2. Part Soru Kutusu</label><select id="boxQuestionCount"><option value="16" selected>16 Soru</option><option value="24">24 Soru</option></select></div>
+          <div class="setting-item"><label>2. Part Yaratıcı Soru Kutusu</label><select id="boxQuestionCount"><option value="12" selected>12 Soru</option><option value="8">8 Soru</option></select></div>
         </div>
         <div class="row" style="margin-top: 10px;">
           <input id="boxP1Name" value="Oyuncu 1" style="width:140px;" />
@@ -460,14 +470,29 @@
         <div class="box-layout">
           <div>
             <div id="boxGrid" class="mystery-grid"></div>
+
             <div id="boxQuestionPanel" class="card hidden" style="margin-top: 12px; background: var(--panel-2); border-color: var(--gold);">
               <h3 id="boxCurrentQ" style="color: var(--gold); font-size: 1.15rem;">Soru seç!</h3>
-              <p class="muted" style="margin-top: 4px;">Her oyuncu kendi kadrosundan bir isim söyler. İsterseniz rakibin seçtiği isme <strong>BLOK</strong> atabilirsiniz (herkesin 2 blok hakkı var).</p>
-              <div id="boxAnswerRows" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
-              <div class="row" style="margin-top: 10px;"><button id="boxScoreRoundBtn">Bu Soruyu Puanla</button></div>
-              <div id="boxRoundResult" class="muted" style="margin-top: 8px; font-weight: 700; color: var(--accent);"></div>
+              <p class="muted" style="margin-top: 4px;">Soldan herkes kendi kadrosundan bir oyuncu seçsin, ardından <strong>Sonuç Göster</strong>'e basıp sağda 1-2-3-4 sıralamasını gör.</p>
+
+              <div class="qa-split">
+                <div class="pick-line-card">
+                  <strong style="display:block; margin-bottom:8px; color:var(--accent);">Oyuncu Seçimleri</strong>
+                  <div id="boxAnswerRows" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                  <div class="row" style="margin-top: 12px;">
+                    <button id="boxShowResultBtn" class="gold">Sonuç Göster</button>
+                    <button id="boxNextQuestionBtn" class="secondary hidden">Sonraki Soruya Geç ▸</button>
+                  </div>
+                </div>
+
+                <div class="result-board">
+                  <strong style="display:block; margin-bottom:8px; color:var(--gold);">Sıralı Sonuçlar</strong>
+                  <div id="boxResultList" class="muted">Henüz "Sonuç Göster" basılmadı.</div>
+                </div>
+              </div>
             </div>
           </div>
+
           <div id="boxSquadsSidebar"></div>
         </div>
       </div>
@@ -516,30 +541,31 @@
 
     // ============ 1. AÇIK ARTIRMA & FM 2D SİM ============
     const AUCTION_POOL = [
-      { name: "Kylian Mbappé", positions: ["ST", "LW"], club: "Real Madrid", ovr: 92, base: 46, tier: "Süperstar", goals: 360, assists: 135, cs: 0 },
-      { name: "Erling Haaland", positions: ["ST"], club: "Man City", ovr: 92, base: 45, tier: "Süperstar", goals: 295, assists: 60, cs: 0 },
-      { name: "Lamine Yamal", positions: ["RW", "CAM"], club: "Barcelona", ovr: 90, base: 40, tier: "Süperstar", goals: 42, assists: 50, cs: 0 },
-      { name: "Jude Bellingham", positions: ["CAM", "CM"], club: "Real Madrid", ovr: 90, base: 39, tier: "Süperstar", goals: 75, assists: 62, cs: 0 },
-      { name: "Vinícius Júnior", positions: ["LW", "ST"], club: "Real Madrid", ovr: 90, base: 38, tier: "Süperstar", goals: 120, assists: 98, cs: 0 },
-      { name: "Mohamed Salah", positions: ["RW", "ST"], club: "Liverpool", ovr: 89, base: 34, tier: "Süperstar", goals: 325, assists: 155, cs: 0 },
-      { name: "Harry Kane", positions: ["ST", "CAM"], club: "Bayern", ovr: 89, base: 34, tier: "Süperstar", goals: 430, assists: 112, cs: 0 },
-      { name: "Lionel Messi", positions: ["RW", "CAM", "ST"], club: "Inter Miami", ovr: 95, base: 54, tier: "İkon", goals: 870, assists: 390, cs: 0 },
-      { name: "Cristiano Ronaldo", positions: ["ST", "LW"], club: "Al-Nassr", ovr: 94, base: 52, tier: "İkon", goals: 930, assists: 260, cs: 0 },
+      { name: "Kylian Mbappé", positions: ["ST", "LW"], club: "Real Madrid", ovr: 92, base: 46, tier: "Süperstar", goals: 365, assists: 138, cs: 0 },
+      { name: "Erling Haaland", positions: ["ST"], club: "Man City", ovr: 92, base: 45, tier: "Süperstar", goals: 310, assists: 64, cs: 0 },
+      { name: "Richarlison", positions: ["ST", "LW"], club: "Trabzonspor", ovr: 84, base: 20, tier: "Yıldız", goals: 112, assists: 46, cs: 0 },
+      { name: "Mohamed Salah", positions: ["RW", "ST"], club: "Trabzonspor", ovr: 89, base: 35, tier: "Süperstar", goals: 380, assists: 162, cs: 0 },
+      { name: "Lamine Yamal", positions: ["RW", "CAM"], club: "Barcelona", ovr: 90, base: 40, tier: "Süperstar", goals: 48, assists: 56, cs: 0 },
+      { name: "Jude Bellingham", positions: ["CAM", "CM"], club: "Real Madrid", ovr: 90, base: 39, tier: "Süperstar", goals: 82, assists: 66, cs: 0 },
+      { name: "Vinícius Júnior", positions: ["LW", "ST"], club: "Real Madrid", ovr: 90, base: 38, tier: "Süperstar", goals: 128, assists: 102, cs: 0 },
+      { name: "Harry Kane", positions: ["ST", "CAM"], club: "Bayern", ovr: 89, base: 34, tier: "Süperstar", goals: 445, assists: 116, cs: 0 },
+      { name: "Lionel Messi", positions: ["RW", "CAM", "ST"], club: "Inter Miami", ovr: 95, base: 54, tier: "İkon", goals: 880, assists: 395, cs: 0 },
+      { name: "Cristiano Ronaldo", positions: ["ST", "LW"], club: "Al-Nassr", ovr: 94, base: 52, tier: "İkon", goals: 940, assists: 264, cs: 0 },
       { name: "Zinedine Zidane", positions: ["CAM", "CM"], club: "İkon", ovr: 93, base: 48, tier: "İkon", goals: 156, assists: 175, cs: 0 },
       { name: "Ronaldinho", positions: ["LW", "CAM"], club: "İkon", ovr: 93, base: 48, tier: "İkon", goals: 280, assists: 220, cs: 0 },
       { name: "Thierry Henry", positions: ["ST", "LW"], club: "İkon", ovr: 92, base: 46, tier: "İkon", goals: 411, assists: 185, cs: 0 },
       { name: "Paolo Maldini", positions: ["CB", "LB"], club: "İkon", ovr: 92, base: 45, tier: "İkon", goals: 33, assists: 43, cs: 0 },
       { name: "Alex de Souza", positions: ["CAM", "CM"], club: "Fenerbahçe Efsanesi", ovr: 90, base: 38, tier: "İkon", goals: 320, assists: 250, cs: 0 },
-      { name: "Victor Osimhen", positions: ["ST"], club: "Galatasaray", ovr: 87, base: 27, tier: "Yıldız", goals: 145, assists: 35, cs: 0 },
-      { name: "Hakan Çalhanoğlu", positions: ["CDM", "CM"], club: "Inter", ovr: 86, base: 24, tier: "Yıldız", goals: 98, assists: 118, cs: 0 },
-      { name: "Ederson", positions: ["GK"], club: "Fenerbahçe", ovr: 86, base: 22, tier: "Yıldız", goals: 0, assists: 6, cs: 165 },
-      { name: "Thibaut Courtois", positions: ["GK"], club: "Real Madrid", ovr: 90, base: 32, tier: "Süperstar", goals: 0, assists: 4, cs: 210 },
-      { name: "Alisson Becker", positions: ["GK"], club: "Liverpool", ovr: 89, base: 28, tier: "Yıldız", goals: 1, assists: 5, cs: 195 },
-      { name: "Abdülkerim Bardakcı", positions: ["CB"], club: "Galatasaray", ovr: 81, base: 14, tier: "Orta", goals: 28, assists: 12, cs: 0 },
-      { name: "Arda Güler", positions: ["CAM", "RW"], club: "Real Madrid", ovr: 84, base: 20, tier: "Yıldız", goals: 24, assists: 26, cs: 0 },
-      { name: "Kenan Yıldız", positions: ["LW", "ST"], club: "Juventus", ovr: 83, base: 18, tier: "Orta", goals: 22, assists: 18, cs: 0 },
-      { name: "Mert Müldür", positions: ["RB", "LB"], club: "Fenerbahçe", ovr: 74, base: 4, tier: "Düşük", goals: 10, assists: 18, cs: 0 },
-      { name: "Serdar Dursun", positions: ["ST"], club: "Süper Lig", ovr: 70, base: 3, tier: "Düşük", goals: 145, assists: 32, cs: 0 }
+      { name: "Victor Osimhen", positions: ["ST"], club: "Galatasaray", ovr: 87, base: 27, tier: "Yıldız", goals: 155, assists: 38, cs: 0 },
+      { name: "Hakan Çalhanoğlu", positions: ["CDM", "CM"], club: "Inter", ovr: 86, base: 24, tier: "Yıldız", goals: 105, assists: 122, cs: 0 },
+      { name: "Ederson", positions: ["GK"], club: "Fenerbahçe", ovr: 86, base: 22, tier: "Yıldız", goals: 0, assists: 6, cs: 172 },
+      { name: "Thibaut Courtois", positions: ["GK"], club: "Real Madrid", ovr: 90, base: 32, tier: "Süperstar", goals: 0, assists: 4, cs: 215 },
+      { name: "Alisson Becker", positions: ["GK"], club: "Liverpool", ovr: 89, base: 28, tier: "Yıldız", goals: 1, assists: 5, cs: 200 },
+      { name: "Abdülkerim Bardakcı", positions: ["CB"], club: "Galatasaray", ovr: 81, base: 14, tier: "Orta", goals: 32, assists: 14, cs: 0 },
+      { name: "Arda Güler", positions: ["CAM", "RW"], club: "Real Madrid", ovr: 84, base: 20, tier: "Yıldız", goals: 28, assists: 30, cs: 0 },
+      { name: "Kenan Yıldız", positions: ["LW", "ST"], club: "Juventus", ovr: 83, base: 18, tier: "Orta", goals: 25, assists: 20, cs: 0 },
+      { name: "Mert Müldür", positions: ["RB", "LB"], club: "Fenerbahçe", ovr: 74, base: 4, tier: "Düşük", goals: 11, assists: 19, cs: 0 },
+      { name: "Serdar Dursun", positions: ["ST"], club: "Süper Lig", ovr: 70, base: 3, tier: "Düşük", goals: 148, assists: 33, cs: 0 }
     ];
 
     const FORMATIONS = {
@@ -919,54 +945,22 @@
       $("playerRatingsBody").innerHTML = rArr.map(x => `<tr><td>${x.name}</td><td>${x.team}</td><td>${x.g}</td><td>${x.a}</td><td><strong>${x.avg}</strong></td></tr>`).join("");
     }
 
-    // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU (TAM LİGLER + GELİŞMİŞ WIKIDATA) ============
+    // ============ 2. OYUN: "3 2 1" ORTAK FUTBOLCU ============
     const LEAGUES_TOP5_TR = {
-      "Süper Lig": [
-        "Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor", "Başakşehir", "Samsunspor",
-        "Konyaspor", "Antalyaspor", "Kasımpaşa", "Göztepe", "Eyüpspor", "Rizespor",
-        "Alanyaspor", "Sivasspor", "Gaziantep FK", "Kayserispor", "Hatayspor", "Adana Demirspor"
-      ],
-      "Premier Lig": [
-        "Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton", "Chelsea",
-        "Crystal Palace", "Everton", "Fulham", "Ipswich Town", "Leicester City", "Liverpool",
-        "Manchester City", "Manchester United", "Newcastle United", "Nottingham Forest",
-        "Southampton", "Tottenham Hotspur", "West Ham United", "Wolverhampton"
-      ],
-      "LaLiga": [
-        "Real Madrid", "Barcelona", "Atlético Madrid", "Athletic Club", "Real Sociedad", "Real Betis",
-        "Villarreal", "Sevilla", "Valencia", "Celta Vigo", "Girona", "Osasuna",
-        "Mallorca", "Getafe", "Rayo Vallecano", "Alavés", "Espanyol", "Las Palmas",
-        "Leganés", "Valladolid"
-      ],
-      "Serie A": [
-        "Inter", "Milan", "Juventus", "Napoli", "Roma", "Lazio",
-        "Atalanta", "Fiorentina", "Bologna", "Torino", "Udinese", "Genoa",
-        "Monza", "Cagliari", "Verona", "Empoli", "Parma", "Lecce",
-        "Como", "Venezia"
-      ],
-      "Bundesliga": [
-        "Bayern Munich", "Borussia Dortmund", "RB Leipzig", "Bayer Leverkusen", "VfB Stuttgart",
-        "Eintracht Frankfurt", "SC Freiburg", "TSG Hoffenheim", "1. FC Heidenheim", "Werder Bremen",
-        "VfL Wolfsburg", "FC Augsburg", "Borussia Mönchengladbach", "1. FC Union Berlin",
-        "VfL Bochum", "FC St. Pauli", "Holstein Kiel", "Schalke 04"
-      ],
-      "Ligue 1": [
-        "PSG", "Monaco", "Brest", "Lille", "Lyon", "Marseille",
-        "Lens", "Rennes", "Reims", "Nice", "Toulouse", "Auxerre",
-        "Angers", "Nantes", "Le Havre", "Montpellier", "Saint-Étienne", "Strasbourg"
-      ]
+      "Süper Lig": ["Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor", "Başakşehir", "Samsunspor", "Konyaspor", "Antalyaspor", "Kasımpaşa", "Göztepe", "Eyüpspor", "Rizespor", "Alanyaspor", "Sivasspor", "Gaziantep FK", "Kayserispor", "Hatayspor", "Adana Demirspor"],
+      "Premier Lig": ["Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton", "Chelsea", "Crystal Palace", "Everton", "Fulham", "Ipswich Town", "Leicester City", "Liverpool", "Manchester City", "Manchester United", "Newcastle United", "Nottingham Forest", "Southampton", "Tottenham Hotspur", "West Ham United", "Wolverhampton"],
+      "LaLiga": ["Real Madrid", "Barcelona", "Atlético Madrid", "Athletic Club", "Real Sociedad", "Real Betis", "Villarreal", "Sevilla", "Valencia", "Celta Vigo", "Girona", "Osasuna", "Mallorca", "Getafe", "Rayo Vallecano", "Alavés", "Espanyol", "Las Palmas", "Leganés", "Valladolid"],
+      "Serie A": ["Inter", "Milan", "Juventus", "Napoli", "Roma", "Lazio", "Atalanta", "Fiorentina", "Bologna", "Torino", "Udinese", "Genoa", "Monza", "Cagliari", "Verona", "Empoli", "Parma", "Lecce", "Como", "Venezia"],
+      "Bundesliga": ["Bayern Munich", "Borussia Dortmund", "RB Leipzig", "Bayer Leverkusen", "VfB Stuttgart", "Eintracht Frankfurt", "SC Freiburg", "TSG Hoffenheim", "1. FC Heidenheim", "Werder Bremen", "VfL Wolfsburg", "FC Augsburg", "Borussia Mönchengladbach", "1. FC Union Berlin", "VfL Bochum", "FC St. Pauli", "Holstein Kiel", "Schalke 04"],
+      "Ligue 1": ["PSG", "Monaco", "Brest", "Lille", "Lyon", "Marseille", "Lens", "Rennes", "Reims", "Nice", "Toulouse", "Auxerre", "Angers", "Nantes", "Le Havre", "Montpellier", "Saint-Étienne", "Strasbourg"]
     };
-
     const LEAGUES_EXTRA = {
-      "Diğer Ligler": [
-        "Ajax", "PSV", "Feyenoord", "Porto", "Benfica", "Sporting CP",
-        "Celtic", "Rangers", "Club Brugge", "Anderlecht", "Red Bull Salzburg", "Basel",
-        "Al-Nassr", "Al-Hilal", "Al-Ahli", "Al-Ittihad", "Inter Miami", "LA Galaxy",
-        "River Plate", "Boca Juniors", "Flamengo", "Palmeiras", "São Paulo", "Corinthians"
-      ]
+      "Diğer Ligler": ["Ajax", "PSV", "Feyenoord", "Porto", "Benfica", "Sporting CP", "Celtic", "Rangers", "Club Brugge", "Anderlecht", "Red Bull Salzburg", "Basel", "Al-Nassr", "Al-Hilal", "Al-Ahli", "Al-Ittihad", "Inter Miami", "LA Galaxy", "River Plate", "Boca Juniors", "Flamengo", "Palmeiras", "São Paulo", "Corinthians"]
     };
-
     const SHARED_DB = [
+      { name: "Richarlison", clubs: ["Tottenham Hotspur", "Everton", "Watford", "Fluminense", "Trabzonspor"] },
+      { name: "Mohamed Salah", clubs: ["Liverpool", "Trabzonspor", "Roma", "Fiorentina", "Chelsea", "Basel"] },
+      { name: "Karim Benzema", clubs: ["Real Madrid", "Lyon", "Al-Ittihad", "Al-Hilal"] },
       { name: "Sergen Yalçın", clubs: ["Beşiktaş", "Fenerbahçe", "Galatasaray", "Trabzonspor"] },
       { name: "Dušan Vlahović", clubs: ["Fiorentina", "Juventus"] },
       { name: "Federico Chiesa", clubs: ["Fiorentina", "Juventus", "Liverpool"] },
@@ -991,69 +985,40 @@
     ];
 
     function normStr(s) {
-      return (s || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[ıi]/g, "i")
-        .replace(/\b(fc|cf|ac|as|ssc|rc|sv|vfb|vfl|1\.|sc|fk|sk)\b/g, "")
-        .replace(/[^a-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[ıi]/g, "i").replace(/\b(fc|cf|ac|as|ssc|rc|sv|vfb|vfl|1\.|sc|fk|sk)\b/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     }
-
     function clubMatchesLabel(clubName, candidateLabel) {
-      const a = normStr(clubName);
-      const b = normStr(candidateLabel);
+      const a = normStr(clubName), b = normStr(candidateLabel);
       if (!a || !b) return false;
       if (a === b || b.includes(a) || a.includes(b)) return true;
       const aliases = {
-        "psg": ["paris saint germain", "paris sg"],
-        "inter": ["internazionale", "inter milan", "fc internazionale milano"],
-        "milan": ["ac milan", "milan"],
-        "atletico madrid": ["atletico madrid", "atletico de madrid"],
-        "athletic club": ["athletic bilbao", "athletic club"],
-        "tottenham hotspur": ["tottenham", "tottenham hotspur"],
-        "manchester united": ["manchester united", "man utd"],
-        "manchester city": ["manchester city", "man city"],
-        "bayern munich": ["bayern munich", "fc bayern munchen", "bayern munchen"],
-        "borussia dortmund": ["borussia dortmund", "bvb"],
-        "bayer leverkusen": ["bayer leverkusen", "leverkusen"],
-        "rb leipzig": ["rb leipzig", "rasenballsport leipzig"],
-        "besiktas": ["besiktas", "besiktas jk"],
-        "fenerbahce": ["fenerbahce", "fenerbahce sk"],
-        "galatasaray": ["galatasaray", "galatasaray sk"],
-        "trabzonspor": ["trabzonspor", "trabzonspor kulubu"]
+        "psg": ["paris saint germain", "paris sg"], "inter": ["internazionale", "inter milan"], "milan": ["ac milan", "milan"],
+        "atletico madrid": ["atletico madrid", "atletico de madrid"], "athletic club": ["athletic bilbao", "athletic club"],
+        "tottenham hotspur": ["tottenham", "tottenham hotspur"], "manchester united": ["manchester united", "man utd"],
+        "manchester city": ["manchester city", "man city"], "bayern munich": ["bayern munich", "fc bayern munchen"],
+        "borussia dortmund": ["borussia dortmund", "bvb"], "bayer leverkusen": ["bayer leverkusen", "leverkusen"],
+        "rb leipzig": ["rb leipzig", "rasenballsport leipzig"], "besiktas": ["besiktas", "besiktas jk"],
+        "fenerbahce": ["fenerbahce", "fenerbahce sk"], "galatasaray": ["galatasaray", "galatasaray sk"], "trabzonspor": ["trabzonspor"]
       };
-      const list = aliases[a] || [];
-      return list.some(al => b.includes(al) || al.includes(b));
+      return (aliases[a] || []).some(al => b.includes(al) || al.includes(b));
     }
 
     let t321Code = "", t321IsHost = false, t321Unsub = null, t321Cache = null, t321ActiveLeague = "Süper Lig", t321LocalTimer = null;
-    let wikidataCommonPool = [];
-    let wikidataFetchingPair = "";
-    let liveSearchTimer = null;
-    let liveSearchResults = [];
+    let wikidataCommonPool = [], wikidataFetchingPair = "", liveSearchTimer = null, liveSearchResults = [];
 
-    function getLeagues321(scope) {
-      return scope === "all" ? { ...LEAGUES_TOP5_TR, ...LEAGUES_EXTRA } : LEAGUES_TOP5_TR;
-    }
+    function getLeagues321(scope) { return scope === "all" ? { ...LEAGUES_TOP5_TR, ...LEAGUES_EXTRA } : LEAGUES_TOP5_TR; }
 
     async function resolveClubQids(clubName) {
       if (!clubName) return [];
       const q = encodeURIComponent(clubName);
-      const urlTr = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=5&format=json&origin=*`;
-      const urlEn = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=5&format=json&origin=*`;
       try {
-        const [r1, r2] = await Promise.all([fetch(urlTr), fetch(urlEn)]);
+        const [r1, r2] = await Promise.all([
+          fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=5&format=json&origin=*`),
+          fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=5&format=json&origin=*`)
+        ]);
         const [j1, j2] = await Promise.all([r1.json(), r2.json()]);
-        return [...(j1.search || []), ...(j2.search || [])]
-          .map(x => x.id)
-          .filter((id, i, arr) => /^Q\d+$/.test(id) && arr.indexOf(id) === i)
-          .slice(0, 5);
-      } catch {
-        return [];
-      }
+        return [...(j1.search || []), ...(j2.search || [])].map(x => x.id).filter((id, i, arr) => /^Q\d+$/.test(id) && arr.indexOf(id) === i).slice(0, 5);
+      } catch { return []; }
     }
 
     async function fetchWikidataCommonPlayers(clubA, clubB) {
@@ -1061,102 +1026,50 @@
       const pairKey = `${clubA}__${clubB}`;
       if (wikidataFetchingPair === pairKey && wikidataCommonPool.length) return wikidataCommonPool;
       wikidataFetchingPair = pairKey;
-
       const [idsA, idsB] = await Promise.all([resolveClubQids(clubA), resolveClubQids(clubB)]);
       if (!idsA.length || !idsB.length) return [];
-
-      const valsA = idsA.map(id => `wd:${id}`).join(" ");
-      const valsB = idsB.map(id => `wd:${id}`).join(" ");
-
-      const sparql = `
-        SELECT DISTINCT ?playerLabel WHERE {
-          VALUES ?teamA { ${valsA} }
-          VALUES ?teamB { ${valsB} }
-          ?player wdt:P54 ?teamA ;
-                  wdt:P54 ?teamB .
-          SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en,it,es,de,fr". }
-        }
-        LIMIT 140
-      `;
-      const url = "https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql);
+      const sparql = `SELECT DISTINCT ?playerLabel WHERE { VALUES ?teamA { ${idsA.map(id => `wd:${id}`).join(" ")} } VALUES ?teamB { ${idsB.map(id => `wd:${id}`).join(" ")} } ?player wdt:P54 ?teamA ; wdt:P54 ?teamB . SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en,it,es,de,fr". } } LIMIT 140`;
       try {
-        const res = await fetch(url, { headers: { "Accept": "application/sparql-results+json" } });
-        if (!res.ok) throw new Error("Wikidata HTTP " + res.status);
+        const res = await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql), { headers: { "Accept": "application/sparql-results+json" } });
         const json = await res.json();
-        const rows = json?.results?.bindings || [];
-        const names = rows
-          .map(r => r.playerLabel?.value)
-          .filter(Boolean)
-          .filter((name, idx, arr) => !/^Q\d+$/.test(name) && arr.indexOf(name) === idx);
+        const names = (json?.results?.bindings || []).map(r => r.playerLabel?.value).filter(Boolean).filter((name, idx, arr) => !/^Q\d+$/.test(name) && arr.indexOf(name) === idx);
         wikidataCommonPool = names.map(name => ({ name, clubs: [clubA, clubB], source: "Wikidata" }));
         return wikidataCommonPool;
-      } catch (err) {
-        console.warn("Wikidata sorgu uyarısı:", err);
-        return [];
-      }
+      } catch { return []; }
     }
 
     async function searchWikidataPlayersByName(queryText) {
       const q = encodeURIComponent(queryText.trim());
-      const urlTr = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=8&format=json&origin=*`;
-      const urlEn = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=8&format=json&origin=*`;
       try {
-        const [r1, r2] = await Promise.all([fetch(urlTr), fetch(urlEn)]);
+        const [r1, r2] = await Promise.all([
+          fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=tr&uselang=tr&type=item&limit=8&format=json&origin=*`),
+          fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${q}&language=en&uselang=en&type=item&limit=8&format=json&origin=*`)
+        ]);
         const [j1, j2] = await Promise.all([r1.json(), r2.json()]);
         const merged = [...(j1.search || []), ...(j2.search || [])]
-          .filter(item => {
-            const desc = (item.description || "").toLowerCase();
-            return !desc.includes("film") && !desc.includes("album") && !desc.includes("song") && !desc.includes("municipality");
-          })
+          .filter(item => !/film|album|song|municipality/i.test(item.description || ""))
           .map(item => ({ name: item.label, qid: item.id, desc: item.description || "Wikidata" }));
         const seen = new Set();
-        return merged.filter(x => {
-          const k = normStr(x.name);
-          if (!x.name || seen.has(k)) return false;
-          seen.add(k);
-          return true;
-        }).slice(0, 8);
-      } catch {
-        return [];
-      }
+        return merged.filter(x => { const k = normStr(x.name); if (!x.name || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+      } catch { return []; }
     }
 
     async function verifyPlayerPlayedForBoth(qid, clubA, clubB) {
       if (!qid || !clubA || !clubB) return false;
-      const sparql = `
-        SELECT DISTINCT ?teamLabel WHERE {
-          wd:${qid} wdt:P54 ?team .
-          SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en,it,es,de,fr". }
-        }
-        LIMIT 80
-      `;
-      const url = "https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql);
+      const sparql = `SELECT DISTINCT ?teamLabel WHERE { wd:${qid} wdt:P54 ?team . SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en,it,es,de,fr". } } LIMIT 80`;
       try {
-        const res = await fetch(url, { headers: { "Accept": "application/sparql-results+json" } });
+        const res = await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql), { headers: { "Accept": "application/sparql-results+json" } });
         const json = await res.json();
         const teamLabels = (json?.results?.bindings || []).map(r => r.teamLabel?.value).filter(Boolean);
-        const hitA = teamLabels.some(lbl => clubMatchesLabel(clubA, lbl));
-        const hitB = teamLabels.some(lbl => clubMatchesLabel(clubB, lbl));
-        return hitA && hitB;
-      } catch {
-        return false;
-      }
+        return teamLabels.some(lbl => clubMatchesLabel(clubA, lbl)) && teamLabels.some(lbl => clubMatchesLabel(clubB, lbl));
+      } catch { return false; }
     }
 
     function getMergedCommon321(c1, c2) {
       if (!c1 || !c2) return [];
-      const localMatches = SHARED_DB.filter(p =>
-        p.clubs.some(cl => clubMatchesLabel(c1, cl)) &&
-        p.clubs.some(cl => clubMatchesLabel(c2, cl))
-      );
-      const combined = [...wikidataCommonPool, ...localMatches];
+      const localMatches = SHARED_DB.filter(p => p.clubs.some(cl => clubMatchesLabel(c1, cl)) && p.clubs.some(cl => clubMatchesLabel(c2, cl)));
       const seen = new Set();
-      return combined.filter(item => {
-        const key = normStr(item.name);
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      });
+      return [...wikidataCommonPool, ...localMatches].filter(item => { const k = normStr(item.name); if (seen.has(k)) return false; seen.add(k); return true; });
     }
 
     async function create321Room() {
@@ -1167,12 +1080,8 @@
       await set(ref(db, `room321/${code}`), {
         code, hostKey: myKey, status: "picking",
         settings: { goal: 5, pickTime: 10, guessTime: 10, leagueScope: "top5tr" },
-        scores: { p1: 0, p2: 0 },
-        players: { p1: { key: myKey, nick, club: "" }, p2: null },
-        roundEndsAt: Date.now() + 10000,
-        countdownStart: 0,
-        guessEndsAt: 0,
-        resultMsg: ""
+        scores: { p1: 0, p2: 0 }, players: { p1: { key: myKey, nick, club: "" }, p2: null },
+        roundEndsAt: Date.now() + 10000, countdownStart: 0, guessEndsAt: 0, resultMsg: ""
       });
       listen321(code);
     }
@@ -1184,11 +1093,8 @@
       if (!snap.exists()) { $("t321AuthErr").textContent = "Böyle bir oda bulunamadı!"; return; }
       const d = snap.val();
       t321Code = code; t321IsHost = d.hostKey === myKey;
-      if (d.players?.p1?.key === myKey) {
-        await update(ref(db, `room321/${code}/players/p1`), { nick });
-      } else {
-        await update(ref(db, `room321/${code}/players/p2`), { key: myKey, nick, club: d.players?.p2?.club || "" });
-      }
+      if (d.players?.p1?.key === myKey) await update(ref(db, `room321/${code}/players/p1`), { nick });
+      else await update(ref(db, `room321/${code}/players/p2`), { key: myKey, nick, club: d.players?.p2?.club || "" });
       listen321(code);
     }
 
@@ -1210,16 +1116,10 @@
         $("t321Goal").value = st.goal; $("t321PickTime").value = st.pickTime; $("t321GuessTime").value = st.guessTime; $("t321LeagueScope").value = st.leagueScope;
         ["t321Goal","t321PickTime","t321GuessTime","t321LeagueScope"].forEach(id => $(id).disabled = !t321IsHost);
         $("t321StartRoundBtn").disabled = !t321IsHost;
-
-        const c1Done = Boolean(d.players?.p1?.club), c2Done = Boolean(d.players?.p2?.club);
-        $("t321SecretStatus").textContent = `${p1n}: ${c1Done ? "Seçti ✓" : "Seçiyor..."} | ${p2n}: ${c2Done ? "Seçti ✓" : "Seçiyor..."}`;
-
-        if (d.status === "guessing" && d.players?.p1?.club && d.players?.p2?.club) {
-          fetchWikidataCommonPlayers(d.players.p1.club, d.players.p2.club);
-        }
+        $("t321SecretStatus").textContent = `${p1n}: ${d.players?.p1?.club ? "Seçti ✓" : "Seçiyor..."} | ${p2n}: ${d.players?.p2?.club ? "Seçti ✓" : "Seçiyor..."}`;
+        if (d.status === "guessing" && d.players?.p1?.club && d.players?.p2?.club) fetchWikidataCommonPlayers(d.players.p1.club, d.players.p2.club);
         render321Boards(d);
       });
-
       clearInterval(t321LocalTimer);
       t321LocalTimer = setInterval(() => {
         if (!t321Cache) return;
@@ -1229,13 +1129,9 @@
           $("t321PickTimer").textContent = left;
           if (t321IsHost && left === 0 && d.roundEndsAt > 0) trigger321Countdown(d);
         } else if (d.status === "countdown") {
-          const elapsed = Math.floor((Date.now() - d.countdownStart) / 900);
-          const n = 3 - elapsed;
+          const n = 3 - Math.floor((Date.now() - d.countdownStart) / 900);
           if (n > 0) $("t321BigNum").textContent = n;
-          else if (t321IsHost) {
-            const gDur = (d.settings?.guessTime || 10) * 1000;
-            update(ref(db, `room321/${t321Code}`), { status: "guessing", guessEndsAt: Date.now() + gDur, resultMsg: "" });
-          }
+          else if (t321IsHost) update(ref(db, `room321/${t321Code}`), { status: "guessing", guessEndsAt: Date.now() + (d.settings?.guessTime || 10) * 1000, resultMsg: "" });
         } else if (d.status === "guessing") {
           const left = Math.max(0, Math.ceil((d.guessEndsAt - Date.now()) / 1000));
           $("t321GuessTimer").textContent = left;
@@ -1251,10 +1147,8 @@
       $("t321PickArea").classList.toggle("hidden", d.status !== "picking");
       $("t321CountdownArea").classList.toggle("hidden", d.status !== "countdown");
       $("t321GuessArea").classList.toggle("hidden", d.status !== "guessing");
-
       $("t321LeagueTabs").innerHTML = names.map(l => `<button class="tab-btn ${l===t321ActiveLeague?"active":""}" data-l="${l}">${l}</button>`).join("");
       $("t321LeagueTabs").querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => { t321ActiveLeague = b.dataset.l; render321Boards(d); }));
-
       const mySlot = d.players?.p1?.key === myKey ? "p1" : (d.players?.p2?.key === myKey ? "p2" : null);
       const myPickedClub = mySlot ? (d.players?.[mySlot]?.club || "") : "";
       $("t321ClubGrid").innerHTML = (leagues[t321ActiveLeague] || []).map(c => `<button class="club-btn ${myPickedClub===c?"picked":""}" data-c="${c}"><span class="club-badge-ico">⚽</span><span>${c}</span></button>`).join("");
@@ -1262,7 +1156,6 @@
         if (!mySlot || d.status !== "picking") return;
         await update(ref(db, `room321/${t321Code}/players/${mySlot}`), { club: b.dataset.c });
       }));
-
       if (d.status === "guessing") {
         $("t321Club1Title").textContent = d.players?.p1?.club || "Seçilmedi";
         $("t321Club2Title").textContent = d.players?.p2?.club || "Seçilmedi";
@@ -1271,33 +1164,21 @@
     }
 
     async function trigger321Countdown(d) {
-      const leagues = getLeagues321(d.settings?.leagueScope || "top5tr");
-      const allClubs = Object.values(leagues).flat();
+      const allClubs = Object.values(getLeagues321(d.settings?.leagueScope || "top5tr")).flat();
       const c1 = d.players?.p1?.club || allClubs[Math.floor(Math.random() * allClubs.length)];
       const c2 = d.players?.p2?.club || allClubs[Math.floor(Math.random() * allClubs.length)];
-      wikidataCommonPool = [];
-      wikidataFetchingPair = "";
+      wikidataCommonPool = []; wikidataFetchingPair = "";
       fetchWikidataCommonPlayers(c1, c2);
-      await update(ref(db, `room321/${t321Code}`), {
-        "players/p1/club": c1, "players/p2/club": c2,
-        status: "countdown", countdownStart: Date.now(), roundEndsAt: 0
-      });
+      await update(ref(db, `room321/${t321Code}`), { "players/p1/club": c1, "players/p2/club": c2, status: "countdown", countdownStart: Date.now(), roundEndsAt: 0 });
     }
 
     function renderSuggestionsList(items) {
       if (!items.length) { $("t321Suggestions").classList.add("hidden"); return; }
       $("t321Suggestions").classList.remove("hidden");
-      $("t321Suggestions").innerHTML = items.map(m => `
-        <div class="suggest-item" data-name="${m.name}" data-qid="${m.qid || ""}">
-          <strong>${m.name}</strong>
-          <span class="muted">${m.desc || m.source || ""}</span>
-        </div>
-      `).join("");
+      $("t321Suggestions").innerHTML = items.map(m => `<div class="suggest-item" data-name="${m.name}" data-qid="${m.qid || ""}"><strong>${m.name}</strong><span class="muted">${m.desc || m.source || ""}</span></div>`).join("");
       $("t321Suggestions").querySelectorAll(".suggest-item").forEach(item => item.addEventListener("click", () => {
-        $("t321GuessInput").value = item.dataset.name;
-        $("t321GuessInput").dataset.qid = item.dataset.qid || "";
-        $("t321Suggestions").classList.add("hidden");
-        submit321Guess();
+        $("t321GuessInput").value = item.dataset.name; $("t321GuessInput").dataset.qid = item.dataset.qid || "";
+        $("t321Suggestions").classList.add("hidden"); submit321Guess();
       }));
     }
 
@@ -1306,67 +1187,36 @@
       $("t321GuessInput").dataset.qid = "";
       const raw = normStr(rawText);
       if (!raw || raw.length < 2) { $("t321Suggestions").classList.add("hidden"); return; }
-
       const c1 = t321Cache?.players?.p1?.club, c2 = t321Cache?.players?.p2?.club;
       const commonMatches = getMergedCommon321(c1, c2).filter(p => normStr(p.name).includes(raw));
       const localAllMatches = SHARED_DB.filter(p => normStr(p.name).includes(raw)).map(p => ({ name: p.name, desc: p.clubs.join(", ") }));
-
-      const combinedFast = [...commonMatches, ...localAllMatches, ...liveSearchResults];
       const seen = new Set();
-      const fastUnique = combinedFast.filter(x => {
-        const k = normStr(x.name);
-        if (!x.name || seen.has(k)) return false;
-        seen.add(k);
-        return true;
-      }).slice(0, 8);
-      renderSuggestionsList(fastUnique);
-
+      renderSuggestionsList([...commonMatches, ...localAllMatches, ...liveSearchResults].filter(x => { const k = normStr(x.name); if (!x.name || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8));
       clearTimeout(liveSearchTimer);
       liveSearchTimer = setTimeout(async () => {
         liveSearchResults = await searchWikidataPlayersByName(rawText);
-        const again = [...commonMatches, ...localAllMatches, ...liveSearchResults];
         const s2 = new Set();
-        const u2 = again.filter(x => {
-          const k = normStr(x.name);
-          if (!x.name || s2.has(k)) return false;
-          s2.add(k);
-          return true;
-        }).slice(0, 8);
-        renderSuggestionsList(u2);
+        renderSuggestionsList([...commonMatches, ...localAllMatches, ...liveSearchResults].filter(x => { const k = normStr(x.name); if (!x.name || s2.has(k)) return false; s2.add(k); return true; }).slice(0, 8));
       }, 220);
     }
 
     async function submit321Guess() {
       if (!t321Cache || t321Cache.status !== "guessing") return;
-      const rawName = $("t321GuessInput").value.trim();
-      const g = normStr(rawName);
+      const rawName = $("t321GuessInput").value.trim(), g = normStr(rawName);
       if (!g || g.length < 2) return;
-
       const c1 = t321Cache.players?.p1?.club, c2 = t321Cache.players?.p2?.club;
-      const merged = getMergedCommon321(c1, c2);
-      let found = merged.find(p => normStr(p.name).includes(g));
-
+      let found = getMergedCommon321(c1, c2).find(p => normStr(p.name).includes(g));
       if (!found) {
         const qid = $("t321GuessInput").dataset.qid || (await searchWikidataPlayersByName(rawName))[0]?.qid;
-        if (qid) {
-          const ok = await verifyPlayerPlayedForBoth(qid, c1, c2);
-          if (ok) found = { name: rawName };
-        }
+        if (qid && await verifyPlayerPlayedForBoth(qid, c1, c2)) found = { name: rawName };
       }
-
       if (found) {
         const slot = t321Cache.players?.p1?.key === myKey ? "p1" : "p2";
         const nick = t321Cache.players?.[slot]?.nick || "Oyuncu";
         const newScore = (t321Cache.scores?.[slot] || 0) + 1;
-        const goal = Number(t321Cache.settings?.goal || 5);
-        const winText = newScore >= goal ? ` 🏆 ŞAMPİYON ${nick}!` : "";
-        await update(ref(db, `room321/${t321Code}`), {
-          [`scores/${slot}`]: newScore, guessEndsAt: 0,
-          resultMsg: `DOĞRU! ${nick} bildi → ${found.name}${winText}`
-        });
-        $("t321GuessInput").value = "";
-        $("t321GuessInput").dataset.qid = "";
-        $("t321Suggestions").classList.add("hidden");
+        const winText = newScore >= Number(t321Cache.settings?.goal || 5) ? ` 🏆 ŞAMPİYON ${nick}!` : "";
+        await update(ref(db, `room321/${t321Code}`), { [`scores/${slot}`]: newScore, guessEndsAt: 0, resultMsg: `DOĞRU! ${nick} bildi → ${found.name}${winText}` });
+        $("t321GuessInput").value = ""; $("t321GuessInput").dataset.qid = ""; $("t321Suggestions").classList.add("hidden");
       } else {
         $("t321ResultMsg").textContent = `"${rawName}" bu ikilide eşleşmedi — başka oyuncu yaz!`;
       }
@@ -1375,127 +1225,114 @@
     async function finish321Timeout(d) {
       if (!wikidataCommonPool.length) await fetchWikidataCommonPlayers(d.players?.p1?.club, d.players?.p2?.club);
       const matches = getMergedCommon321(d.players?.p1?.club, d.players?.p2?.club);
-      const msg = matches.length
-        ? `Bu oyuncu vardı: ${matches[0].name}`
-        : "Bu iki kulüp arasında ortak oyuncu kaydı bulunamadı.";
-      await update(ref(db, `room321/${t321Code}`), { guessEndsAt: 0, resultMsg: msg });
+      await update(ref(db, `room321/${t321Code}`), { guessEndsAt: 0, resultMsg: matches.length ? `Bu oyuncu vardı: ${matches[0].name}` : "Ortak oyuncu kaydı bulunamadı." });
     }
 
     async function start321NewRound() {
       if (!t321IsHost || !t321Code) return;
-      wikidataCommonPool = [];
-      wikidataFetchingPair = "";
-      liveSearchResults = [];
+      wikidataCommonPool = []; wikidataFetchingPair = ""; liveSearchResults = [];
       $("t321ResultMsg").textContent = "";
       const pickTime = Number($("t321PickTime").value);
       await update(ref(db, `room321/${t321Code}`), {
-        status: "picking",
-        settings: {
-          goal: Number($("t321Goal").value), pickTime,
-          guessTime: Number($("t321GuessTime").value), leagueScope: $("t321LeagueScope").value
-        },
-        "players/p1/club": "", "players/p2/club": "",
-        roundEndsAt: Date.now() + pickTime * 1000,
-        countdownStart: 0, guessEndsAt: 0, resultMsg: ""
+        status: "picking", settings: { goal: Number($("t321Goal").value), pickTime, guessTime: Number($("t321GuessTime").value), leagueScope: $("t321LeagueScope").value },
+        "players/p1/club": "", "players/p2/club": "", roundEndsAt: Date.now() + pickTime * 1000, countdownStart: 0, guessEndsAt: 0, resultMsg: ""
       });
     }
 
-    // ============ 3. OYUN: "KAPALI KUTULAR" (60 TEKİL KUTU + 16 FARKLI NİŞ SORU + İSTATİSTİKLİ CEVAP) ============
+    // ============ 3. OYUN: "KAPALI KUTULAR" (ARALIK 2026 + YARATICI SORULAR + SIRALI SONUÇ EKRANI) ============
     const BOX_PLAYER_POOL = [
-      { name: "Lionel Messi", club: "Inter Miami", ovr: 95, careerGoals: 880, intlGoals: 112, maxTransferM: 0, clubChanges: 3, birthCity: "Rosario", lat: -32.9468, lon: -60.6393, apps: 1120, yellow: 95, red: 3 },
-      { name: "Cristiano Ronaldo", club: "Al-Nassr", ovr: 94, careerGoals: 940, intlGoals: 138, maxTransferM: 100, clubChanges: 5, birthCity: "Funchal", lat: 32.6669, lon: -16.9241, apps: 1260, yellow: 140, red: 11 },
-      { name: "Kylian Mbappé", club: "Real Madrid", ovr: 92, careerGoals: 460, intlGoals: 67, maxTransferM: 180, clubChanges: 3, birthCity: "Paris", lat: 48.8566, lon: 2.3522, apps: 495, yellow: 44, red: 4 },
-      { name: "Erling Haaland", club: "Man City", ovr: 92, careerGoals: 315, intlGoals: 42, maxTransferM: 60, clubChanges: 4, birthCity: "Leeds", lat: 53.8008, lon: -1.5491, apps: 365, yellow: 28, red: 1 },
-      { name: "Lamine Yamal", club: "Barcelona", ovr: 90, careerGoals: 48, intlGoals: 8, maxTransferM: 0, clubChanges: 1, birthCity: "Esplugues de Llobregat", lat: 41.3772, lon: 2.0889, apps: 150, yellow: 15, red: 0 },
-      { name: "Jude Bellingham", club: "Real Madrid", ovr: 90, careerGoals: 82, intlGoals: 12, maxTransferM: 103, clubChanges: 3, birthCity: "Stourbridge", lat: 52.4575, lon: -2.1475, apps: 290, yellow: 50, red: 3 },
-      { name: "Vinícius Júnior", club: "Real Madrid", ovr: 90, careerGoals: 128, intlGoals: 8, maxTransferM: 45, clubChanges: 2, birthCity: "São Gonçalo", lat: -22.8268, lon: -43.0539, apps: 370, yellow: 66, red: 3 },
-      { name: "Mohamed Salah", club: "Liverpool", ovr: 89, careerGoals: 335, intlGoals: 62, maxTransferM: 42, clubChanges: 6, birthCity: "Nagrig", lat: 30.8500, lon: 31.1167, apps: 650, yellow: 26, red: 1 },
-      { name: "Harry Kane", club: "Bayern", ovr: 89, careerGoals: 445, intlGoals: 72, maxTransferM: 95, clubChanges: 5, birthCity: "Londra", lat: 51.5072, lon: -0.1276, apps: 635, yellow: 45, red: 0 },
-      { name: "Kevin De Bruyne", club: "Napoli", ovr: 90, careerGoals: 165, intlGoals: 30, maxTransferM: 76, clubChanges: 5, birthCity: "Gent", lat: 51.0543, lon: 3.7174, apps: 720, yellow: 78, red: 1 },
-      { name: "Rodri", club: "Man City", ovr: 91, careerGoals: 55, intlGoals: 4, maxTransferM: 70, clubChanges: 3, birthCity: "Madrid", lat: 40.4168, lon: -3.7038, apps: 440, yellow: 86, red: 2 },
-      { name: "Luka Modrić", club: "Milan", ovr: 88, careerGoals: 110, intlGoals: 27, maxTransferM: 35, clubChanges: 5, birthCity: "Zadar", lat: 44.1194, lon: 15.2314, apps: 910, yellow: 112, red: 1 },
-      { name: "Toni Kroos", club: "Emekli", ovr: 89, careerGoals: 74, intlGoals: 17, maxTransferM: 25, clubChanges: 3, birthCity: "Greifswald", lat: 54.0865, lon: 13.3923, apps: 750, yellow: 88, red: 1 },
-      { name: "Neymar Jr", club: "Santos", ovr: 88, careerGoals: 445, intlGoals: 79, maxTransferM: 222, clubChanges: 4, birthCity: "Mogi das Cruzes", lat: -23.5228, lon: -46.1883, apps: 740, yellow: 145, red: 6 },
-      { name: "Zlatan Ibrahimović", club: "Emekli", ovr: 89, careerGoals: 573, intlGoals: 62, maxTransferM: 70, clubChanges: 9, birthCity: "Malmö", lat: 55.6050, lon: 13.0038, apps: 988, yellow: 138, red: 14 },
-      { name: "Sergio Ramos", club: "Monterrey", ovr: 88, careerGoals: 122, intlGoals: 23, maxTransferM: 27, clubChanges: 4, birthCity: "Camas", lat: 37.4000, lon: -6.0333, apps: 905, yellow: 288, red: 29 },
-      { name: "Virgil van Dijk", club: "Liverpool", ovr: 89, careerGoals: 48, intlGoals: 9, maxTransferM: 85, clubChanges: 4, birthCity: "Breda", lat: 51.5719, lon: 4.7683, apps: 540, yellow: 56, red: 4 },
-      { name: "Alisson Becker", club: "Liverpool", ovr: 89, careerGoals: 1, intlGoals: 0, maxTransferM: 62, clubChanges: 3, birthCity: "Novo Hamburgo", lat: -29.6783, lon: -51.1308, apps: 470, yellow: 16, red: 2 },
-      { name: "Thibaut Courtois", club: "Real Madrid", ovr: 90, careerGoals: 0, intlGoals: 0, maxTransferM: 35, clubChanges: 4, birthCity: "Bree", lat: 51.1417, lon: 5.5969, apps: 580, yellow: 24, red: 1 },
-      { name: "Bukayo Saka", club: "Arsenal", ovr: 88, careerGoals: 78, intlGoals: 12, maxTransferM: 0, clubChanges: 1, birthCity: "Londra", lat: 51.5072, lon: -0.1276, apps: 260, yellow: 28, red: 0 },
-      { name: "Martin Ødegaard", club: "Arsenal", ovr: 88, careerGoals: 64, intlGoals: 4, maxTransferM: 35, clubChanges: 5, birthCity: "Drammen", lat: 59.7441, lon: 10.2045, apps: 340, yellow: 31, red: 0 },
-      { name: "Florian Wirtz", club: "Liverpool", ovr: 89, careerGoals: 68, intlGoals: 6, maxTransferM: 125, clubChanges: 2, birthCity: "Pulheim", lat: 50.9969, lon: 6.7989, apps: 215, yellow: 20, red: 0 },
-      { name: "Jamal Musiala", club: "Bayern", ovr: 89, careerGoals: 66, intlGoals: 7, maxTransferM: 0, clubChanges: 2, birthCity: "Stuttgart", lat: 48.7758, lon: 9.1829, apps: 210, yellow: 18, red: 0 },
-      { name: "Cole Palmer", club: "Chelsea", ovr: 88, careerGoals: 56, intlGoals: 2, maxTransferM: 47, clubChanges: 2, birthCity: "Manchester", lat: 53.4808, lon: -2.2426, apps: 145, yellow: 22, red: 0 },
-      { name: "Antoine Griezmann", club: "Atlético Madrid", ovr: 87, careerGoals: 298, intlGoals: 44, maxTransferM: 120, clubChanges: 4, birthCity: "Mâcon", lat: 46.3066, lon: 4.8287, apps: 810, yellow: 96, red: 2 },
-      { name: "Robert Lewandowski", club: "Barcelona", ovr: 89, careerGoals: 665, intlGoals: 85, maxTransferM: 45, clubChanges: 5, birthCity: "Varşova", lat: 52.2297, lon: 21.0122, apps: 940, yellow: 92, red: 2 },
-      { name: "Karim Benzema", club: "Al-Ittihad", ovr: 88, careerGoals: 485, intlGoals: 37, maxTransferM: 35, clubChanges: 3, birthCity: "Lyon", lat: 45.7640, lon: 4.8357, apps: 880, yellow: 42, red: 0 },
-      { name: "Son Heung-min", club: "Tottenham", ovr: 87, careerGoals: 235, intlGoals: 51, maxTransferM: 30, clubChanges: 4, birthCity: "Chuncheon", lat: 37.8813, lon: 127.7298, apps: 650, yellow: 40, red: 3 },
-      { name: "Victor Osimhen", club: "Galatasaray", ovr: 87, careerGoals: 155, intlGoals: 25, maxTransferM: 75, clubChanges: 5, birthCity: "Lagos", lat: 6.5244, lon: 3.3792, apps: 275, yellow: 41, red: 4 },
-      { name: "Hakan Çalhanoğlu", club: "Inter", ovr: 86, careerGoals: 105, intlGoals: 21, maxTransferM: 22, clubChanges: 5, birthCity: "Mannheim", lat: 49.4875, lon: 8.4660, apps: 535, yellow: 75, red: 2 },
-      { name: "Arda Güler", club: "Real Madrid", ovr: 84, careerGoals: 28, intlGoals: 5, maxTransferM: 20, clubChanges: 2, birthCity: "Ankara", lat: 39.9334, lon: 32.8597, apps: 125, yellow: 13, red: 0 },
-      { name: "Kenan Yıldız", club: "Juventus", ovr: 83, careerGoals: 25, intlGoals: 3, maxTransferM: 0, clubChanges: 2, birthCity: "Regensburg", lat: 49.0134, lon: 12.1016, apps: 118, yellow: 15, red: 1 },
-      { name: "Ederson", club: "Fenerbahçe", ovr: 86, careerGoals: 0, intlGoals: 0, maxTransferM: 40, clubChanges: 4, birthCity: "Osasco", lat: -23.5329, lon: -46.7918, apps: 465, yellow: 23, red: 2 },
-      { name: "Alex de Souza", club: "Emekli", ovr: 90, careerGoals: 410, intlGoals: 69, maxTransferM: 12, clubChanges: 5, birthCity: "Curitiba", lat: -25.4284, lon: -49.2733, apps: 890, yellow: 82, red: 4 },
-      { name: "Gheorghe Hagi", club: "Emekli", ovr: 90, careerGoals: 283, intlGoals: 35, maxTransferM: 4, clubChanges: 7, birthCity: "Săcele", lat: 45.6197, lon: 25.6914, apps: 680, yellow: 96, red: 11 },
-      { name: "Ronaldinho", club: "Emekli", ovr: 93, careerGoals: 313, intlGoals: 33, maxTransferM: 32, clubChanges: 7, birthCity: "Porto Alegre", lat: -30.0346, lon: -51.2177, apps: 750, yellow: 88, red: 6 },
-      { name: "Ronaldo Nazário", club: "Emekli", ovr: 94, careerGoals: 414, intlGoals: 62, maxTransferM: 28, clubChanges: 7, birthCity: "Rio de Janeiro", lat: -22.9068, lon: -43.1729, apps: 616, yellow: 45, red: 2 },
-      { name: "Zinedine Zidane", club: "Emekli", ovr: 93, careerGoals: 156, intlGoals: 31, maxTransferM: 77, clubChanges: 4, birthCity: "Marsilya", lat: 43.2965, lon: 5.3698, apps: 790, yellow: 118, red: 14 },
-      { name: "Paolo Maldini", club: "Emekli", ovr: 92, careerGoals: 44, intlGoals: 7, maxTransferM: 0, clubChanges: 1, birthCity: "Milano", lat: 45.4642, lon: 9.1900, apps: 902, yellow: 64, red: 3 },
-      { name: "Thierry Henry", club: "Emekli", ovr: 92, careerGoals: 411, intlGoals: 51, maxTransferM: 24, clubChanges: 5, birthCity: "Les Ulis", lat: 48.6656, lon: 2.1678, apps: 917, yellow: 62, red: 2 },
-      { name: "Roberto Carlos", club: "Emekli", ovr: 91, careerGoals: 105, intlGoals: 11, maxTransferM: 7, clubChanges: 7, birthCity: "Garça", lat: -22.2156, lon: -49.6533, apps: 940, yellow: 102, red: 7 },
-      { name: "Didier Drogba", club: "Emekli", ovr: 89, careerGoals: 368, intlGoals: 65, maxTransferM: 37, clubChanges: 8, birthCity: "Abidjan", lat: 5.3600, lon: -4.0083, apps: 790, yellow: 104, red: 5 },
-      { name: "Wesley Sneijder", club: "Emekli", ovr: 88, careerGoals: 165, intlGoals: 31, maxTransferM: 27, clubChanges: 6, birthCity: "Utrecht", lat: 52.0907, lon: 5.1214, apps: 640, yellow: 84, red: 4 },
-      { name: "Mesut Özil", club: "Emekli", ovr: 88, careerGoals: 114, intlGoals: 23, maxTransferM: 47, clubChanges: 5, birthCity: "Gelsenkirchen", lat: 51.5177, lon: 7.0857, apps: 645, yellow: 68, red: 2 },
-      { name: "Burak Yılmaz", club: "Emekli", ovr: 84, careerGoals: 318, intlGoals: 31, maxTransferM: 8, clubChanges: 9, birthCity: "Antalya", lat: 36.8969, lon: 30.7133, apps: 610, yellow: 114, red: 6 },
-      { name: "Sergen Yalçın", club: "Emekli", ovr: 85, careerGoals: 152, intlGoals: 5, maxTransferM: 3, clubChanges: 10, birthCity: "İstanbul", lat: 41.0082, lon: 28.9784, apps: 480, yellow: 92, red: 7 },
-      { name: "Emre Belözoğlu", club: "Emekli", ovr: 84, careerGoals: 68, intlGoals: 9, maxTransferM: 7, clubChanges: 6, birthCity: "İstanbul", lat: 41.0082, lon: 28.9784, apps: 560, yellow: 128, red: 8 },
-      { name: "Caner Erkin", club: "Emekli", ovr: 80, careerGoals: 36, intlGoals: 2, maxTransferM: 4, clubChanges: 8, birthCity: "Balıkesir", lat: 39.6484, lon: 27.8826, apps: 540, yellow: 135, red: 9 },
-      { name: "Abdülkerim Bardakcı", club: "Galatasaray", ovr: 81, careerGoals: 32, intlGoals: 1, maxTransferM: 3, clubChanges: 7, birthCity: "Konya", lat: 37.8746, lon: 32.4932, apps: 350, yellow: 70, red: 3 },
-      { name: "Barış Alper Yılmaz", club: "Galatasaray", ovr: 80, careerGoals: 48, intlGoals: 2, maxTransferM: 2, clubChanges: 4, birthCity: "Rize", lat: 41.0201, lon: 40.5234, apps: 240, yellow: 38, red: 2 },
-      { name: "Kerem Aktürkoğlu", club: "Fenerbahçe", ovr: 81, careerGoals: 92, intlGoals: 11, maxTransferM: 12, clubChanges: 4, birthCity: "İzmit", lat: 40.7654, lon: 29.9408, apps: 320, yellow: 35, red: 2 },
-      { name: "Romelu Lukaku", club: "Napoli", ovr: 84, careerGoals: 330, intlGoals: 85, maxTransferM: 113, clubChanges: 8, birthCity: "Anvers", lat: 51.2194, lon: 4.4025, apps: 695, yellow: 42, red: 1 },
-      { name: "Mauro Icardi", club: "Galatasaray", ovr: 84, careerGoals: 255, intlGoals: 1, maxTransferM: 50, clubChanges: 4, birthCity: "Rosario", lat: -32.9468, lon: -60.6393, apps: 450, yellow: 54, red: 2 },
-      { name: "Michy Batshuayi", club: "Eintracht Frankfurt", ovr: 80, careerGoals: 168, intlGoals: 27, maxTransferM: 39, clubChanges: 9, birthCity: "Brüksel", lat: 50.8503, lon: 4.3517, apps: 420, yellow: 48, red: 1 },
-      { name: "Nicolas Anelka", club: "Emekli", ovr: 86, careerGoals: 215, intlGoals: 14, maxTransferM: 35, clubChanges: 12, birthCity: "Le Chesnay", lat: 48.8239, lon: 2.1322, apps: 685, yellow: 58, red: 3 },
-      { name: "Dušan Vlahović", club: "Juventus", ovr: 85, careerGoals: 142, intlGoals: 13, maxTransferM: 81, clubChanges: 3, birthCity: "Belgrad", lat: 44.7866, lon: 20.4489, apps: 285, yellow: 34, red: 2 },
-      { name: "Federico Chiesa", club: "Liverpool", ovr: 83, careerGoals: 76, intlGoals: 7, maxTransferM: 44, clubChanges: 4, birthCity: "Cenova", lat: 44.4056, lon: 8.9463, apps: 270, yellow: 28, red: 1 },
-      { name: "Pedri", club: "Barcelona", ovr: 88, careerGoals: 32, intlGoals: 3, maxTransferM: 22, clubChanges: 3, birthCity: "Tegueste", lat: 28.5236, lon: -16.3367, apps: 215, yellow: 19, red: 0 },
-      { name: "Gavi", club: "Barcelona", ovr: 86, careerGoals: 18, intlGoals: 5, maxTransferM: 0, clubChanges: 1, birthCity: "Los Palacios y Villafranca", lat: 37.1603, lon: -5.9233, apps: 155, yellow: 44, red: 1 },
-      { name: "Achraf Hakimi", club: "PSG", ovr: 87, careerGoals: 54, intlGoals: 10, maxTransferM: 68, clubChanges: 5, birthCity: "Madrid", lat: 40.4168, lon: -3.7038, apps: 340, yellow: 56, red: 2 }
+      { name: "Richarlison", club: "Trabzonspor", firstClub: "América Mineiro", careerGoals: 112, intlGoals: 20, maxTransferM: 58, clubChanges: 5, birthCity: "Nova Venécia", lat: -18.7161, lon: -40.4008 },
+      { name: "Mohamed Salah", club: "Trabzonspor", firstClub: "El Mokawloon", careerGoals: 380, intlGoals: 70, maxTransferM: 42, clubChanges: 7, birthCity: "Nagrig", lat: 30.8500, lon: 31.1167 },
+      { name: "Karim Benzema", club: "Kulüpsüz", firstClub: "Lyon", careerGoals: 500, intlGoals: 37, maxTransferM: 35, clubChanges: 4, birthCity: "Lyon", lat: 45.7640, lon: 4.8357 },
+      { name: "Lionel Messi", club: "Inter Miami", firstClub: "Barcelona", careerGoals: 880, intlGoals: 112, maxTransferM: 0, clubChanges: 3, birthCity: "Rosario", lat: -32.9468, lon: -60.6393 },
+      { name: "Cristiano Ronaldo", club: "Al-Nassr", firstClub: "Sporting CP", careerGoals: 940, intlGoals: 138, maxTransferM: 100, clubChanges: 5, birthCity: "Funchal", lat: 32.6669, lon: -16.9241 },
+      { name: "Kylian Mbappé", club: "Real Madrid", firstClub: "Monaco", careerGoals: 465, intlGoals: 67, maxTransferM: 180, clubChanges: 3, birthCity: "Paris", lat: 48.8566, lon: 2.3522 },
+      { name: "Erling Haaland", club: "Man City", firstClub: "Bryne", careerGoals: 315, intlGoals: 42, maxTransferM: 60, clubChanges: 4, birthCity: "Leeds", lat: 53.8008, lon: -1.5491 },
+      { name: "Lamine Yamal", club: "Barcelona", firstClub: "Barcelona", careerGoals: 48, intlGoals: 8, maxTransferM: 0, clubChanges: 1, birthCity: "Esplugues de Llobregat", lat: 41.3772, lon: 2.0889 },
+      { name: "Jude Bellingham", club: "Real Madrid", firstClub: "Birmingham City", careerGoals: 82, intlGoals: 12, maxTransferM: 103, clubChanges: 3, birthCity: "Stourbridge", lat: 52.4575, lon: -2.1475 },
+      { name: "Vinícius Júnior", club: "Real Madrid", firstClub: "Flamengo", careerGoals: 128, intlGoals: 8, maxTransferM: 45, clubChanges: 2, birthCity: "São Gonçalo", lat: -22.8268, lon: -43.0539 },
+      { name: "Harry Kane", club: "Bayern", firstClub: "Tottenham", careerGoals: 445, intlGoals: 72, maxTransferM: 95, clubChanges: 5, birthCity: "Londra", lat: 51.5072, lon: -0.1276 },
+      { name: "Kevin De Bruyne", club: "Napoli", firstClub: "Genk", careerGoals: 165, intlGoals: 30, maxTransferM: 76, clubChanges: 5, birthCity: "Gent", lat: 51.0543, lon: 3.7174 },
+      { name: "Rodri", club: "Man City", firstClub: "Villarreal", careerGoals: 55, intlGoals: 4, maxTransferM: 70, clubChanges: 3, birthCity: "Madrid", lat: 40.4168, lon: -3.7038 },
+      { name: "Luka Modrić", club: "Milan", firstClub: "Dinamo Zagreb", careerGoals: 110, intlGoals: 27, maxTransferM: 35, clubChanges: 5, birthCity: "Zadar", lat: 44.1194, lon: 15.2314 },
+      { name: "Toni Kroos", club: "Emekli", firstClub: "Bayern", careerGoals: 74, intlGoals: 17, maxTransferM: 25, clubChanges: 3, birthCity: "Greifswald", lat: 54.0865, lon: 13.3923 },
+      { name: "Neymar Jr", club: "Santos", firstClub: "Santos", careerGoals: 445, intlGoals: 79, maxTransferM: 222, clubChanges: 4, birthCity: "Mogi das Cruzes", lat: -23.5228, lon: -46.1883 },
+      { name: "Zlatan Ibrahimović", club: "Emekli", firstClub: "Malmö", careerGoals: 573, intlGoals: 62, maxTransferM: 70, clubChanges: 9, birthCity: "Malmö", lat: 55.6050, lon: 13.0038 },
+      { name: "Sergio Ramos", club: "Monterrey", firstClub: "Sevilla", careerGoals: 122, intlGoals: 23, maxTransferM: 27, clubChanges: 4, birthCity: "Camas", lat: 37.4000, lon: -6.0333 },
+      { name: "Virgil van Dijk", club: "Liverpool", firstClub: "Groningen", careerGoals: 48, intlGoals: 9, maxTransferM: 85, clubChanges: 4, birthCity: "Breda", lat: 51.5719, lon: 4.7683 },
+      { name: "Alisson Becker", club: "Liverpool", firstClub: "Internacional", careerGoals: 1, intlGoals: 0, maxTransferM: 62, clubChanges: 3, birthCity: "Novo Hamburgo", lat: -29.6783, lon: -51.1308 },
+      { name: "Thibaut Courtois", club: "Real Madrid", firstClub: "Genk", careerGoals: 0, intlGoals: 0, maxTransferM: 35, clubChanges: 4, birthCity: "Bree", lat: 51.1417, lon: 5.5969 },
+      { name: "Bukayo Saka", club: "Arsenal", firstClub: "Arsenal", careerGoals: 78, intlGoals: 12, maxTransferM: 0, clubChanges: 1, birthCity: "Londra", lat: 51.5072, lon: -0.1276 },
+      { name: "Martin Ødegaard", club: "Arsenal", firstClub: "Strømsgodset", careerGoals: 64, intlGoals: 4, maxTransferM: 35, clubChanges: 5, birthCity: "Drammen", lat: 59.7441, lon: 10.2045 },
+      { name: "Florian Wirtz", club: "Liverpool", firstClub: "Köln", careerGoals: 68, intlGoals: 6, maxTransferM: 125, clubChanges: 2, birthCity: "Pulheim", lat: 50.9969, lon: 6.7989 },
+      { name: "Jamal Musiala", club: "Bayern", firstClub: "Bayern", careerGoals: 66, intlGoals: 7, maxTransferM: 0, clubChanges: 2, birthCity: "Stuttgart", lat: 48.7758, lon: 9.1829 },
+      { name: "Cole Palmer", club: "Chelsea", firstClub: "Man City", careerGoals: 56, intlGoals: 2, maxTransferM: 47, clubChanges: 2, birthCity: "Manchester", lat: 53.4808, lon: -2.2426 },
+      { name: "Antoine Griezmann", club: "Atlético Madrid", firstClub: "Real Sociedad", careerGoals: 298, intlGoals: 44, maxTransferM: 120, clubChanges: 4, birthCity: "Mâcon", lat: 46.3066, lon: 4.8287 },
+      { name: "Robert Lewandowski", club: "Barcelona", firstClub: "Lech Poznań", careerGoals: 665, intlGoals: 85, maxTransferM: 45, clubChanges: 5, birthCity: "Varşova", lat: 52.2297, lon: 21.0122 },
+      { name: "Son Heung-min", club: "Tottenham", firstClub: "Hamburg", careerGoals: 235, intlGoals: 51, maxTransferM: 30, clubChanges: 4, birthCity: "Chuncheon", lat: 37.8813, lon: 127.7298 },
+      { name: "Victor Osimhen", club: "Galatasaray", firstClub: "Wolfsburg", careerGoals: 155, intlGoals: 25, maxTransferM: 75, clubChanges: 5, birthCity: "Lagos", lat: 6.5244, lon: 3.3792 },
+      { name: "Hakan Çalhanoğlu", club: "Inter", firstClub: "Karlsruhe", careerGoals: 105, intlGoals: 21, maxTransferM: 22, clubChanges: 5, birthCity: "Mannheim", lat: 49.4875, lon: 8.4660 },
+      { name: "Arda Güler", club: "Real Madrid", firstClub: "Fenerbahçe", careerGoals: 28, intlGoals: 5, maxTransferM: 20, clubChanges: 2, birthCity: "Ankara", lat: 39.9334, lon: 32.8597 },
+      { name: "Kenan Yıldız", club: "Juventus", firstClub: "Juventus", careerGoals: 25, intlGoals: 3, maxTransferM: 0, clubChanges: 2, birthCity: "Regensburg", lat: 49.0134, lon: 12.1016 },
+      { name: "Ederson", club: "Fenerbahçe", firstClub: "Benfica", careerGoals: 0, intlGoals: 0, maxTransferM: 40, clubChanges: 4, birthCity: "Osasco", lat: -23.5329, lon: -46.7918 },
+      { name: "Alex de Souza", club: "Emekli", firstClub: "Coritiba", careerGoals: 410, intlGoals: 69, maxTransferM: 12, clubChanges: 5, birthCity: "Curitiba", lat: -25.4284, lon: -49.2733 },
+      { name: "Gheorghe Hagi", club: "Emekli", firstClub: "Farul", careerGoals: 283, intlGoals: 35, maxTransferM: 4, clubChanges: 7, birthCity: "Săcele", lat: 45.6197, lon: 25.6914 },
+      { name: "Ronaldinho", club: "Emekli", firstClub: "Grêmio", careerGoals: 313, intlGoals: 33, maxTransferM: 32, clubChanges: 7, birthCity: "Porto Alegre", lat: -30.0346, lon: -51.2177 },
+      { name: "Ronaldo Nazário", club: "Emekli", firstClub: "Cruzeiro", careerGoals: 414, intlGoals: 62, maxTransferM: 28, clubChanges: 7, birthCity: "Rio de Janeiro", lat: -22.9068, lon: -43.1729 },
+      { name: "Zinedine Zidane", club: "Emekli", firstClub: "Cannes", careerGoals: 156, intlGoals: 31, maxTransferM: 77, clubChanges: 4, birthCity: "Marsilya", lat: 43.2965, lon: 5.3698 },
+      { name: "Paolo Maldini", club: "Emekli", firstClub: "Milan", careerGoals: 44, intlGoals: 7, maxTransferM: 0, clubChanges: 1, birthCity: "Milano", lat: 45.4642, lon: 9.1900 },
+      { name: "Thierry Henry", club: "Emekli", firstClub: "Monaco", careerGoals: 411, intlGoals: 51, maxTransferM: 24, clubChanges: 5, birthCity: "Les Ulis", lat: 48.6656, lon: 2.1678 },
+      { name: "Roberto Carlos", club: "Emekli", firstClub: "União São João", careerGoals: 105, intlGoals: 11, maxTransferM: 7, clubChanges: 7, birthCity: "Garça", lat: -22.2156, lon: -49.6533 },
+      { name: "Didier Drogba", club: "Emekli", firstClub: "Le Mans", careerGoals: 368, intlGoals: 65, maxTransferM: 37, clubChanges: 8, birthCity: "Abidjan", lat: 5.3600, lon: -4.0083 },
+      { name: "Wesley Sneijder", club: "Emekli", firstClub: "Ajax", careerGoals: 165, intlGoals: 31, maxTransferM: 27, clubChanges: 6, birthCity: "Utrecht", lat: 52.0907, lon: 5.1214 },
+      { name: "Mesut Özil", club: "Emekli", firstClub: "Schalke 04", careerGoals: 114, intlGoals: 23, maxTransferM: 47, clubChanges: 5, birthCity: "Gelsenkirchen", lat: 51.5177, lon: 7.0857 },
+      { name: "Burak Yılmaz", club: "Emekli", firstClub: "Antalyaspor", careerGoals: 318, intlGoals: 31, maxTransferM: 8, clubChanges: 9, birthCity: "Antalya", lat: 36.8969, lon: 30.7133 },
+      { name: "Sergen Yalçın", club: "Emekli", firstClub: "Beşiktaş", careerGoals: 152, intlGoals: 5, maxTransferM: 3, clubChanges: 10, birthCity: "İstanbul", lat: 41.0082, lon: 28.9784 },
+      { name: "Emre Belözoğlu", club: "Emekli", firstClub: "Galatasaray", careerGoals: 68, intlGoals: 9, maxTransferM: 7, clubChanges: 6, birthCity: "İstanbul", lat: 41.0082, lon: 28.9784 },
+      { name: "Caner Erkin", club: "Emekli", firstClub: "Manisaspor", careerGoals: 36, intlGoals: 2, maxTransferM: 4, clubChanges: 8, birthCity: "Balıkesir", lat: 39.6484, lon: 27.8826 },
+      { name: "Abdülkerim Bardakcı", club: "Galatasaray", firstClub: "Konyaspor", careerGoals: 32, intlGoals: 1, maxTransferM: 3, clubChanges: 7, birthCity: "Konya", lat: 37.8746, lon: 32.4932 },
+      { name: "Barış Alper Yılmaz", club: "Galatasaray", firstClub: "Keçiörengücü", careerGoals: 48, intlGoals: 2, maxTransferM: 2, clubChanges: 4, birthCity: "Rize", lat: 41.0201, lon: 40.5234 },
+      { name: "Kerem Aktürkoğlu", club: "Fenerbahçe", firstClub: "Erzincanspor", careerGoals: 92, intlGoals: 11, maxTransferM: 12, clubChanges: 4, birthCity: "İzmit", lat: 40.7654, lon: 29.9408 },
+      { name: "Romelu Lukaku", club: "Napoli", firstClub: "Anderlecht", careerGoals: 330, intlGoals: 85, maxTransferM: 113, clubChanges: 8, birthCity: "Anvers", lat: 51.2194, lon: 4.4025 },
+      { name: "Mauro Icardi", club: "Galatasaray", firstClub: "Sampdoria", careerGoals: 255, intlGoals: 1, maxTransferM: 50, clubChanges: 4, birthCity: "Rosario", lat: -32.9468, lon: -60.6393 },
+      { name: "Michy Batshuayi", club: "Eintracht Frankfurt", firstClub: "Standard Liège", careerGoals: 168, intlGoals: 27, maxTransferM: 39, clubChanges: 9, birthCity: "Brüksel", lat: 50.8503, lon: 4.3517 },
+      { name: "Nicolas Anelka", club: "Emekli", firstClub: "PSG", careerGoals: 215, intlGoals: 14, maxTransferM: 35, clubChanges: 12, birthCity: "Le Chesnay", lat: 48.8239, lon: 2.1322 },
+      { name: "Dušan Vlahović", club: "Juventus", firstClub: "Partizan", careerGoals: 142, intlGoals: 13, maxTransferM: 81, clubChanges: 3, birthCity: "Belgrad", lat: 44.7866, lon: 20.4489 },
+      { name: "Federico Chiesa", club: "Liverpool", firstClub: "Fiorentina", careerGoals: 76, intlGoals: 7, maxTransferM: 44, clubChanges: 4, birthCity: "Cenova", lat: 44.4056, lon: 8.9463 },
+      { name: "Pedri", club: "Barcelona", firstClub: "Las Palmas", careerGoals: 32, intlGoals: 3, maxTransferM: 22, clubChanges: 3, birthCity: "Tegueste", lat: 28.5236, lon: -16.3367 },
+      { name: "Gavi", club: "Barcelona", firstClub: "Barcelona", careerGoals: 18, intlGoals: 5, maxTransferM: 0, clubChanges: 1, birthCity: "Los Palacios y Villafranca", lat: 37.1603, lon: -5.9233 },
+      { name: "Achraf Hakimi", club: "PSG", firstClub: "Real Madrid", careerGoals: 54, intlGoals: 10, maxTransferM: 68, clubChanges: 5, birthCity: "Madrid", lat: 40.4168, lon: -3.7038 }
     ];
 
-    const DUBLIN_COORDS = { lat: 53.3498, lon: -6.2603 };
-    const ISTANBUL_COORDS = { lat: 41.0082, lon: 28.9784 };
-    const MADRID_COORDS = { lat: 40.4168, lon: -3.7038 };
+    const CITY_COORDS = {
+      dublin: { lat: 53.3498, lon: -6.2603, label: "Dublin" },
+      istanbul: { lat: 41.0082, lon: 28.9784, label: "İstanbul" },
+      madrid: { lat: 40.4168, lon: -3.7038, label: "Madrid" },
+      tokyo: { lat: 35.6762, lon: 139.6503, label: "Tokyo" },
+      sao_paulo: { lat: -23.5505, lon: -46.6333, label: "São Paulo" }
+    };
 
     function haversineKm(lat1, lon1, lat2, lon2) {
       const toRad = d => (d * Math.PI) / 180;
       const R = 6371;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
-    const BOX_QUESTIONS_16 = [
-      { id: "career_goals", q: "1. Seçtiğin oyuncular içinde KARİYERİNDE EN ÇOK GOL ATAN kim?", metricLabel: "Kariyer Golü", mode: "max", getVal: p => p.careerGoals, fmt: p => `${p.careerGoals} gol` },
-      { id: "intl_goals", q: "2. Seçtiğin oyuncular içinde MİLLİ TAKIM GOLÜ EN YÜKSEK olan kim?", metricLabel: "Milli Takım Golü", mode: "max", getVal: p => p.intlGoals, fmt: p => `${p.intlGoals} gol` },
-      { id: "max_transfer", q: "3. Seçtiğin oyuncular içinde TEK SEFERDE EN YÜKSEK BONSERVİS ödenen kim?", metricLabel: "En Yüksek Bonservis", mode: "max", getVal: p => p.maxTransferM, fmt: p => p.maxTransferM > 0 ? `${p.maxTransferM}M€` : "Bonservis kaydı yok / altyapı" },
-      { id: "club_changes", q: "4. Seçtiğin oyuncular içinde KARİYERİNDE EN FAZLA TAKIM DEĞİŞTİREN kim?", metricLabel: "Takım Değişimi", mode: "max", getVal: p => p.clubChanges, fmt: p => `${p.clubChanges} farklı kulüp` },
-      { id: "near_dublin", q: "5. Seçtiğin oyuncular içinde DOĞUM YERİ DUBLİN'E EN YAKIN olan kim?", metricLabel: "Dublin Mesafesi", mode: "min", getVal: p => haversineKm(p.lat, p.lon, DUBLIN_COORDS.lat, DUBLIN_COORDS.lon), fmt: p => `${p.birthCity} (${haversineKm(p.lat, p.lon, DUBLIN_COORDS.lat, DUBLIN_COORDS.lon)} km)` },
-      { id: "near_istanbul", q: "6. Seçtiğin oyuncular içinde DOĞUM YERİ İSTANBUL'A EN YAKIN olan kim?", metricLabel: "İstanbul Mesafesi", mode: "min", getVal: p => haversineKm(p.lat, p.lon, ISTANBUL_COORDS.lat, ISTANBUL_COORDS.lon), fmt: p => `${p.birthCity} (${haversineKm(p.lat, p.lon, ISTANBUL_COORDS.lat, ISTANBUL_COORDS.lon)} km)` },
-      { id: "near_madrid", q: "7. Seçtiğin oyuncular içinde DOĞUM YERİ MADRİD'E EN YAKIN olan kim?", metricLabel: "Madrid Mesafesi", mode: "min", getVal: p => haversineKm(p.lat, p.lon, MADRID_COORDS.lat, MADRID_COORDS.lon), fmt: p => `${p.birthCity} (${haversineKm(p.lat, p.lon, MADRID_COORDS.lat, MADRID_COORDS.lon)} km)` },
-      { id: "highest_ovr", q: "8. Seçtiğin oyuncular içinde GENEL REYTİNGİ (OVR) EN YÜKSEK olan kim?", metricLabel: "OVR", mode: "max", getVal: p => p.ovr, fmt: p => `${p.ovr} OVR` },
-      { id: "lowest_ovr", q: "9. Seçtiğin oyuncular içinde GENEL REYTİNGİ (OVR) EN DÜŞÜK olan kim?", metricLabel: "OVR", mode: "min", getVal: p => p.ovr, fmt: p => `${p.ovr} OVR` },
-      { id: "most_apps", q: "10. Seçtiğin oyuncular içinde KARİYER MAÇ SAYISI EN FAZLA olan kim?", metricLabel: "Kariyer Maçı", mode: "max", getVal: p => p.apps, fmt: p => `${p.apps} maç` },
-      { id: "fewest_apps", q: "11. Seçtiğin oyuncular içinde KARİYER MAÇ SAYISI EN AZ olan kim?", metricLabel: "Kariyer Maçı", mode: "min", getVal: p => p.apps, fmt: p => `${p.apps} maç` },
-      { id: "most_yellows", q: "12. Seçtiğin oyuncular içinde EN ÇOK SARI KART gören kim?", metricLabel: "Sarı Kart", mode: "max", getVal: p => p.yellow, fmt: p => `${p.yellow} sarı kart` },
-      { id: "most_reds", q: "13. Seçtiğin oyuncular içinde EN ÇOK KIRMIZI KART gören kim?", metricLabel: "Kırmızı Kart", mode: "max", getVal: p => p.red, fmt: p => `${p.red} kırmızı kart` },
-      { id: "best_goal_per_app", q: "14. Seçtiğin oyuncular içinde MAÇ BAŞINA GOL ORTALAMASI EN YÜKSEK olan kim?", metricLabel: "Maç Başı Gol", mode: "max", getVal: p => p.apps > 0 ? p.careerGoals / p.apps : 0, fmt: p => `${(p.apps > 0 ? p.careerGoals / p.apps : 0).toFixed(2)} gol/maç (${p.careerGoals}/${p.apps})` },
-      { id: "loyalty_fewest_changes", q: "15. Seçtiğin oyuncular içinde EN AZ TAKIM DEĞİŞTİREN (en sadık/az kulüplü) kim?", metricLabel: "Kulüp Sayısı", mode: "min", getVal: p => p.clubChanges, fmt: p => `${p.clubChanges} kulüp` },
-      { id: "southern_birth", q: "16. Seçtiğin oyuncular içinde EKVATORA / GÜNEYE EN YAKIN YERDE DOĞAN kim?", metricLabel: "Enlem", mode: "min", getVal: p => p.lat, fmt: p => `${p.birthCity} (Enlem: ${p.lat.toFixed(1)}°)` }
+    const CREATIVE_BOX_QUESTIONS = [
+      { id: "max_transfer", q: "Seçilen oyuncular içinde TEK SEFERDE EN YÜKSEK BONSERVİS ödenen kim?", mode: "max", getVal: p => p.maxTransferM, fmt: p => p.maxTransferM > 0 ? `${p.maxTransferM}M€ bonservis` : "0M€ (Altyapı / Bedelsiz)" },
+      { id: "career_goals", q: "Seçilen oyuncular içinde KARİYERİNDE EN ÇOK GOL ATAN kim?", mode: "max", getVal: p => p.careerGoals, fmt: p => `${p.careerGoals} kariyer golü` },
+      { id: "intl_goals", q: "Seçilen oyuncular içinde MİLLİ TAKIM GOLÜ EN YÜKSEK olan kim?", mode: "max", getVal: p => p.intlGoals, fmt: p => `${p.intlGoals} milli gol` },
+      { id: "club_hops", q: "Seçilen oyuncular içinde KARİYERİNDE EN FAZLA TAKIM DEĞİŞTİREN kim?", mode: "max", getVal: p => p.clubChanges, fmt: p => `${p.clubChanges} farklı kulüp` },
+      { id: "loyalty_hops", q: "Seçilen oyuncular içinde EN AZ TAKIM DEĞİŞTİREN kim?", mode: "min", getVal: p => p.clubChanges, fmt: p => `${p.clubChanges} kulüp` },
+      { id: "near_dublin", q: "Seçilen oyuncular içinde DOĞUM YERİ DUBLİN'E EN YAKIN olan kim?", mode: "min", getVal: p => haversineKm(p.lat, p.lon, CITY_COORDS.dublin.lat, CITY_COORDS.dublin.lon), fmt: p => `${p.birthCity} • Dublin'e ${haversineKm(p.lat, p.lon, CITY_COORDS.dublin.lat, CITY_COORDS.dublin.lon)} km` },
+      { id: "near_istanbul", q: "Seçilen oyuncular içinde DOĞUM YERİ İSTANBUL'A EN YAKIN olan kim?", mode: "min", getVal: p => haversineKm(p.lat, p.lon, CITY_COORDS.istanbul.lat, CITY_COORDS.istanbul.lon), fmt: p => `${p.birthCity} • İstanbul'a ${haversineKm(p.lat, p.lon, CITY_COORDS.istanbul.lat, CITY_COORDS.istanbul.lon)} km` },
+      { id: "near_madrid", q: "Seçilen oyuncular içinde DOĞUM YERİ MADRİD'E EN YAKIN olan kim?", mode: "min", getVal: p => haversineKm(p.lat, p.lon, CITY_COORDS.madrid.lat, CITY_COORDS.madrid.lon), fmt: p => `${p.birthCity} • Madrid'e ${haversineKm(p.lat, p.lon, CITY_COORDS.madrid.lat, CITY_COORDS.madrid.lon)} km` },
+      { id: "near_tokyo", q: "Seçilen oyuncular içinde DOĞUM YERİ TOKYO'YA EN YAKIN olan kim?", mode: "min", getVal: p => haversineKm(p.lat, p.lon, CITY_COORDS.tokyo.lat, CITY_COORDS.tokyo.lon), fmt: p => `${p.birthCity} • Tokyo'ya ${haversineKm(p.lat, p.lon, CITY_COORDS.tokyo.lat, CITY_COORDS.tokyo.lon)} km` },
+      { id: "south_birth", q: "Seçilen oyuncular içinde DOĞUM YERİ EN GÜNEYDE olan kim?", mode: "min", getVal: p => p.lat, fmt: p => `${p.birthCity} (${p.lat.toFixed(1)}° enlem)` },
+      { id: "north_birth", q: "Seçilen oyuncular içinde DOĞUM YERİ EN KUZEYDE olan kim?", mode: "max", getVal: p => p.lat, fmt: p => `${p.birthCity} (${p.lat.toFixed(1)}° enlem)` },
+      { id: "first_to_now", q: "İlk kulübünden (${p.firstClub}) bugünkü durumuna (${p.club}) yolculuğunda en çok gol atan kim?", mode: "max", getVal: p => p.careerGoals, fmt: p => `${p.firstClub} → ${p.club} (${p.careerGoals} gol)` }
     ];
 
     let boxState = null;
@@ -1526,30 +1363,18 @@
     function startBoxesPart1() {
       const pCount = Number($("boxPlayerCount").value);
       const totalBoxes = Number($("boxCountSelect").value);
-      const qCount = Math.min(Number($("boxQuestionCount").value), BOX_QUESTIONS_16.length);
+      const qCount = Math.min(Number($("boxQuestionCount").value), CREATIVE_BOX_QUESTIONS.length);
 
       const uniquePlayers = shuffleArray(BOX_PLAYER_POOL).slice(0, totalBoxes);
-      const boxes = uniquePlayers.map((pl, idx) => ({
-        id: idx + 1,
-        opened: false,
-        openedBy: null,
-        player: pl
-      }));
-
-      const uniqueQuestions = shuffleArray(BOX_QUESTIONS_16).slice(0, qCount);
-      const names = [$("boxP1Name").value.trim() || "Oyuncu 1", $("boxP2Name").value.trim() || "Oyuncu 2", $("boxP3Name").value.trim() || "Oyuncu 3", $("boxP4Name").value.trim() || "Oyuncu 4"].slice(0, pCount);
+      const boxes = uniquePlayers.map((pl, idx) => ({ id: idx + 1, opened: false, openedBy: null, player: pl }));
+      const uniqueQuestions = shuffleArray(CREATIVE_BOX_QUESTIONS).slice(0, qCount);
+      const names = [$("boxP1Name").value.trim() || "Ali", $("boxP2Name").value.trim() || "Veli", $("boxP3Name").value.trim() || "Memo", $("boxP4Name").value.trim() || "Can"].slice(0, pCount);
       const players = names.map((name, i) => ({ id: i, name, squad: [], blocksLeft: 2, points: 0 }));
 
       boxState = {
-        phase: "part1",
-        pCount,
-        players,
-        boxes,
-        snakeOrder: buildSnakeOrder(pCount, totalBoxes),
-        draftStep: 0,
-        questions: uniqueQuestions,
-        usedQuestionIds: [],
-        activeQuestion: null
+        phase: "part1", pCount, players, boxes,
+        snakeOrder: buildSnakeOrder(pCount, totalBoxes), draftStep: 0,
+        questions: uniqueQuestions, usedQuestionIds: [], activeQuestion: null
       };
 
       $("boxesSetupArea").classList.add("hidden");
@@ -1557,10 +1382,17 @@
       renderBoxesGame();
     }
 
+    function formatQuestionText(qObj, samplePlayer) {
+      if (qObj.id === "first_to_now" && samplePlayer) {
+        return `İlk kulübü (${samplePlayer.firstClub}) ile güncel durumu (${samplePlayer.club}) arasında KARİYER GOLÜ en yüksek olan kim?`;
+      }
+      return qObj.q;
+    }
+
     function renderBoxesGame() {
       if (!boxState) return;
       const isPart1 = boxState.phase === "part1";
-      $("boxPhaseBadge").textContent = isPart1 ? `PART 1: YILAN DRAFT (${boxState.boxes.length} TEKİL KUTU)` : "PART 2: SORU KUTULARI";
+      $("boxPhaseBadge").textContent = isPart1 ? `PART 1: YILAN DRAFT (${boxState.boxes.length} TEKİL KUTU)` : "PART 2: YARATICI SORU KUTULARI";
 
       if (isPart1) {
         const curPlayerIdx = boxState.snakeOrder[boxState.draftStep] ?? 0;
@@ -1569,14 +1401,9 @@
         $("boxQuestionPanel").classList.add("hidden");
 
         $("boxGrid").innerHTML = boxState.boxes.map(b => {
-          if (!b.opened) {
-            return `<div class="m-box" data-box="${b.id}"><span>#${b.id}</span></div>`;
-          }
+          if (!b.opened) return `<div class="m-box" data-box="${b.id}"><span>#${b.id}</span></div>`;
           const goldCls = b.player.ovr >= 90 ? "gold-card" : "";
-          return `<div class="m-box opened ${goldCls}">
-            <strong>${b.player.name}</strong>
-            <span class="muted">${b.player.ovr} OVR • ${b.player.club}</span>
-          </div>`;
+          return `<div class="m-box opened ${goldCls}"><strong>${b.player.name}</strong><span class="muted">${b.player.club}</span></div>`;
         }).join("");
 
         $("boxGrid").querySelectorAll(".m-box:not(.opened)").forEach(el => {
@@ -1609,9 +1436,11 @@
             const qObj = boxState.questions.find(x => x.id === el.dataset.qid);
             if (!qObj) return;
             boxState.activeQuestion = qObj;
-            $("boxCurrentQ").textContent = qObj.q;
-            $("boxRoundResult").textContent = "";
-            renderQuestionAnswerRows(qObj);
+            $("boxCurrentQ").textContent = formatQuestionText(qObj, boxState.players[0]?.squad?.[0]);
+            $("boxResultList").innerHTML = 'Seçimleri yapıp <strong>Sonuç Göster</strong> butonuna bas.';
+            $("boxShowResultBtn").classList.remove("hidden");
+            $("boxNextQuestionBtn").classList.add("hidden");
+            renderQuestionAnswerRows();
             $("boxQuestionPanel").classList.remove("hidden");
           });
         });
@@ -1626,19 +1455,18 @@
           </div>
           <div class="muted" style="margin-top:4px;">Blok Hakkı: ${pl.blocksLeft}/2 • Kadro: ${pl.squad.length} kişi</div>
           <div class="pill-list" style="margin-top:6px;">
-            ${pl.squad.map(s => `<span class="pill">${s.name} (${s.ovr})</span>`).join("") || '<span class="muted">Henüz oyuncu yok</span>'}
+            ${pl.squad.map(s => `<span class="pill">${s.name} (${s.club})</span>`).join("") || '<span class="muted">Henüz oyuncu yok</span>'}
           </div>
         </div>`;
       }).join("");
     }
 
-    function renderQuestionAnswerRows(qObj) {
+    function renderQuestionAnswerRows() {
       $("boxAnswerRows").innerHTML = boxState.players.map(pl => {
-        const opts = pl.squad.length
-          ? pl.squad.map(s => `<option value="${s.name}">${s.name} (${s.ovr} OVR)</option>`).join("")
-          : BOX_PLAYER_POOL.map(s => `<option value="${s.name}">${s.name} (${s.ovr} OVR)</option>`).join("");
+        const poolList = pl.squad.length ? pl.squad : BOX_PLAYER_POOL;
+        const opts = poolList.map(s => `<option value="${s.name}">${s.name} (${s.club})</option>`).join("");
         return `<div class="row" data-pid="${pl.id}">
-          <strong style="min-width:95px;">${pl.name}:</strong>
+          <strong style="min-width:85px;">${pl.name}:</strong>
           <select class="box-ans-select" style="flex:1;">${opts}</select>
           <label class="muted" style="display:flex;align-items:center;gap:4px;cursor:pointer;">
             <input type="checkbox" class="box-block-chk" ${pl.blocksLeft <= 0 ? "disabled" : ""} /> Blok (${pl.blocksLeft})
@@ -1647,7 +1475,7 @@
       }).join("");
     }
 
-    function scoreBoxesQuestion() {
+    function showQuestionResultBoard() {
       if (!boxState || !boxState.activeQuestion) return;
       const qObj = boxState.activeQuestion;
       const rows = Array.from($("boxAnswerRows").querySelectorAll("[data-pid]"));
@@ -1666,36 +1494,61 @@
         }
       });
 
-      const entries = [];
+      const allItems = [];
       rows.forEach(r => {
         const pid = Number(r.dataset.pid);
         const pl = boxState.players[pid];
         const chosenName = r.querySelector(".box-ans-select").value;
         const pData = BOX_PLAYER_POOL.find(x => x.name === chosenName) || pl.squad.find(x => x.name === chosenName);
-        if (!pData || blockedPlayerIds.has(pid)) return;
-        entries.push({ pid, nick: pl.name, player: pData, val: qObj.getVal(pData) });
+        if (!pData) return;
+        const isBlocked = blockedPlayerIds.has(pid);
+        allItems.push({
+          pid,
+          nick: pl.name,
+          player: pData,
+          val: qObj.getVal(pData),
+          isBlocked
+        });
       });
 
-      entries.sort((a, b) => qObj.mode === "min" ? a.val - b.val : b.val - a.val);
+      const activeSorted = allItems
+        .filter(x => !x.isBlocked)
+        .sort((a, b) => qObj.mode === "min" ? a.val - b.val : b.val - a.val);
 
+      const blockedItems = allItems.filter(x => x.isBlocked);
       const scale = boxState.pCount === 3 ? [3, 2, 1] : [4, 3, 2, 1];
-      const breakdownLines = [];
 
-      entries.forEach((item, idx) => {
+      let html = "";
+      activeSorted.forEach((item, idx) => {
         const pts = scale[idx] || 0;
         boxState.players[item.pid].points += pts;
-        breakdownLines.push(`${item.nick} → ${item.player.name} [${qObj.fmt(item.player)}] (+${pts}p)`);
+        html += `<div class="rank-row ${idx === 0 ? "first" : ""}">
+          <div>
+            <strong>${idx + 1}. ${item.nick} — ${item.player.name}</strong>
+            <div class="muted">${qObj.fmt(item.player)}</div>
+          </div>
+          <span class="badge ${idx === 0 ? "gold" : ""}">+${pts} puan</span>
+        </div>`;
       });
 
+      blockedItems.forEach(item => {
+        html += `<div class="rank-row blocked">
+          <div>
+            <strong>⛔ ${item.nick} — ${item.player.name}</strong>
+            <div class="muted">Bloklandı (0 puan)</div>
+          </div>
+          <span class="badge red">BLOK</span>
+        </div>`;
+      });
+
+      $("boxResultList").innerHTML = html || `<div class="muted">Gösterilecek sonuç bulunamadı.</div>`;
       if (!boxState.usedQuestionIds.includes(qObj.id)) {
         boxState.usedQuestionIds.push(qObj.id);
       }
-      boxState.activeQuestion = null;
-      $("boxQuestionPanel").classList.add("hidden");
-      $("boxRoundResult").textContent = breakdownLines.length
-        ? `Sonuçlar (${qObj.metricLabel}): ` + breakdownLines.join(" | ")
-        : "Bu tur puanlanacak geçerli cevap kalmadı.";
+      $("boxShowResultBtn").classList.add("hidden");
+      $("boxNextQuestionBtn").classList.remove("hidden");
       renderBoxesGame();
+      $("boxQuestionPanel").classList.remove("hidden");
     }
 
     // ============ ORTAK OLAY DİNLEYİCİLERİ ============
@@ -1758,7 +1611,13 @@
       $("boxQuestionPanel").classList.add("hidden");
       renderBoxesGame();
     });
-    $("boxScoreRoundBtn")?.addEventListener("click", scoreBoxesQuestion);
+    $("boxShowResultBtn")?.addEventListener("click", showQuestionResultBoard);
+    $("boxNextQuestionBtn")?.addEventListener("click", () => {
+      if (!boxState) return;
+      boxState.activeQuestion = null;
+      $("boxQuestionPanel").classList.add("hidden");
+      renderBoxesGame();
+    });
     $("boxResetBtn")?.addEventListener("click", () => {
       boxState = null;
       $("boxesGameArea").classList.add("hidden");
